@@ -108,11 +108,11 @@ const stops=[
 {time:"21.00",title:"Safe trip home 🌙",place:"Perjalanan pulang",short:"Pulang dengan cerita baru.",text:"Setelah seharian bersama, waktunya pulang dengan aman. Semoga hari ini meninggalkan banyak cerita kecil yang nanti ingin kita ulang lagi. Terima kasih sudah jadi bagian terbaik dari perjalanan ini.",pos:[-5.55,0,5.25]}
 ];
 const timeline=document.getElementById("timeline");
-let active=0,chooseStop=null;
+let active=0,chooseStop=null,pendingStop=0;
 stops.forEach(function(s,i){
  const li=document.createElement("li");li.className="stop"+(i===0?" active":"");li.tabIndex=0;
  li.innerHTML='<div class="time">'+s.time+'</div><div><div class="stop-title"><span>'+s.title+'</span><span class="stop-num">'+String(i+1).padStart(2,"0")+'</span></div><div class="place">'+s.place+'</div><div class="detail">'+s.short+'</div></div>';
- const pick=function(){if(chooseStop)chooseStop(i);};
+ const pick=function(){if(chooseStop)chooseStop(i);else{pendingStop=i;updatePanel(i);}};
  li.addEventListener("click",pick);li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
  timeline.appendChild(li);
 });
@@ -421,7 +421,7 @@ function startScene(){
   });
   animateTo(i);
  };
- chooseStop(0);
+ chooseStop(pendingStop);
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let pointerDown=null;
  canvas.addEventListener("pointerdown",function(e){pointerDown={x:e.clientX,y:e.clientY};});
  canvas.addEventListener("pointerup",function(e){
@@ -453,7 +453,7 @@ function startScene(){
    const t=1-Math.pow(1-raw,3);
    couple.position.copy(movement.curve.getPoint(t));
    const tangent=movement.curve.getTangent(Math.max(.001,Math.min(.999,t)));
-   if(tangent.lengthSq()>.0001)couple.rotation.y=Math.atan2(tangent.x,-tangent.z);
+   if(tangent.lengthSq()>.0001)couple.rotation.y=Math.atan2(-tangent.x,-tangent.z);
    if(raw>=1){couple.position.copy(movement.target);movement=null;walking=false;}
   }
   const stride=walking?Math.sin(time*9.5):Math.sin(time*1.7)*.035;
