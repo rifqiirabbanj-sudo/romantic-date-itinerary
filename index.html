@@ -25,7 +25,7 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
 .primary{border:1px solid #c96d6d;background:linear-gradient(135deg,#e88b88,#c85f6b);color:#fffaf4;box-shadow:0 8px 20px #c66e6a35}.primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px #c66e6a44}
 .secondary{border:1px solid #dfc7b6;background:#f7eadc;color:#886a5b}.secondary:hover{background:#f2e1d2;transform:translateY(-1px)}
 .signature{position:relative;z-index:1;margin-top:23px;color:#967865;font:italic 14px/1.6 Georgia,serif}.signature strong{font:italic 24px Georgia,serif;color:#bd7472}
-#declined{display:none}#declined.visible{display:block}
+#declined{display:none}#declined.visible{display:block}.quiz-paper[hidden],.result-paper[hidden]{display:none!important}
 #itinerary{display:none;max-width:1120px;margin:0 auto;padding:28px 18px 60px;animation:rise .55s ease both}#itinerary.visible{display:block}
 .menu-header{position:relative;text-align:center;padding:26px 18px 32px;border-bottom:1px solid #d9bda6}.menu-kicker{font-size:9px;letter-spacing:.28em;color:#b97770;font-weight:900}
 .menu-title{font:500 clamp(43px,7vw,76px)/.98 Georgia,serif;color:#704c3e;margin:13px 0 9px}.menu-title em{color:#bd7776}
@@ -74,7 +74,95 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
 .official-link:hover{background:#c66d6c}
 .map-link{padding:10px 13px;border:1px solid #e1c6b2;border-radius:30px;background:#fff6e9}
 @media(max-width:560px){.modal-overlay{padding:8px}.destination-modal{max-height:93vh;padding:22px 16px;border-radius:18px}.recommendation-list{grid-template-columns:1fr}.recommendation-card{padding:13px}.modal-actions{align-items:stretch;flex-direction:column}.official-link,.map-link{text-align:center}}
-.click-hint{margin:9px auto 0;max-width:600px;color:#9a806d;font-size:10px;line-height:1.6;text-align:center}.click-hint strong{color:#b66f6c;font-weight:850}</style></head><body>
+.click-hint{margin:9px auto 0;max-width:600px;color:#9a806d;font-size:10px;line-height:1.6;text-align:center}.click-hint strong{color:#b66f6c;font-weight:850}
+/* Better breathing room between the time column and activity details. */
+.menu-row{grid-template-columns:148px minmax(0,1fr) 36px;gap:22px;padding:20px 0}
+.menu-time{font-size:13px;line-height:1.5;white-space:normal}
+.menu-time span{margin-top:5px;line-height:1.45;font-size:9px}
+.menu-info{min-width:0;padding-left:2px}
+.menu-info h3{margin:0 0 7px;font-size:21px;line-height:1.32}
+.menu-place{margin-top:6px;line-height:1.55;font-size:11px}
+.menu-description{margin:10px 0 0;line-height:1.78;font-size:12px}
+.menu-suggestions{margin-top:13px;gap:8px}
+.menu-index{margin-top:2px}
+@media(max-width:650px){
+ .menu-row{grid-template-columns:82px minmax(0,1fr) 26px;gap:11px;padding:17px 0}
+ .menu-time{font-size:10px;line-height:1.45;white-space:normal}
+ .menu-time span{font-size:8px;margin-top:5px}
+ .menu-info{padding-left:0}
+ .menu-info h3{font-size:18px;line-height:1.34;margin-bottom:6px}
+ .menu-place{font-size:10px;margin-top:5px}
+ .menu-description{font-size:10px;line-height:1.7;margin-top:8px}
+ .menu-suggestions{margin-top:10px;gap:6px}
+}
+
+.quiz-paper{text-align:left}
+.quiz-paper-top{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;color:#b17d68;font-size:8px;font-weight:900;letter-spacing:.16em}
+.quiz-progress{position:relative;z-index:1;display:flex;gap:7px;margin:21px 0 24px}
+.quiz-progress i{height:5px;flex:1;border-radius:8px;background:#ead8c7;transition:background .2s}
+.quiz-progress i.active,.quiz-progress i.done{background:#d77977}
+.quiz-heading{position:relative;z-index:1;font:500 clamp(28px,5vw,40px)/1.15 Georgia,serif;color:#704c3e;margin:10px 0}
+.quiz-intro{position:relative;z-index:1;color:#927968;font:13px/1.7 Georgia,serif;margin:0 0 22px}
+.quiz-question-number{position:relative;z-index:1;color:#bd7773;font-size:9px;font-weight:900;letter-spacing:.16em;margin-bottom:8px}
+.quiz-question-title{position:relative;z-index:1;color:#674b3d;font:500 22px/1.38 Georgia,serif;margin:0 0 17px}
+.quiz-options{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quiz-option{border:1px solid #e5cbb7;border-radius:14px;background:#fff8ed;color:#785e4f;text-align:left;min-height:56px;padding:13px 15px;font:700 12px/1.5 Inter,system-ui,sans-serif;cursor:pointer;transition:background .16s,border .16s,transform .16s}
+.quiz-option:hover{background:#fff0e6;border-color:#dca096;transform:translateY(-1px)}
+.quiz-option.selected{border-color:#d37e7b;background:#f8e2dd;color:#98585a;box-shadow:inset 0 0 0 1px #e4a39b}
+.quiz-option .option-letter{display:inline-grid;place-items:center;width:23px;height:23px;margin-right:8px;border:1px solid #e7cdb9;border-radius:50%;color:#b97973;font:italic 12px Georgia,serif}
+.quiz-option.selected .option-letter{background:#cf7d79;border-color:#cf7d79;color:white}
+.quiz-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.quiz-footer span{color:#aa8c78;font-size:10px}
+.quiz-footer button:disabled{opacity:.42;cursor:not-allowed}
+.result-paper{text-align:center}
+.result-heart{position:relative;z-index:1;width:66px;height:66px;display:grid;place-items:center;margin:0 auto 18px;border-radius:50%;background:#f5d9d0;color:#c46e71;font:34px Georgia,serif;box-shadow:0 0 0 8px #f9e9df}
+.score-number{position:relative;z-index:1;margin:9px 0 2px;color:#c96f73;font:500 clamp(56px,10vw,86px)/1 Georgia,serif}
+.result-heading{position:relative;z-index:1;color:#704c3e;font:500 clamp(23px,4vw,32px)/1.2 Georgia,serif;margin:10px 0}
+.result-copy{position:relative;z-index:1;max-width:510px;margin:0 auto 18px;color:#927968;font:14px/1.75 Georgia,serif}
+.score-meter{position:relative;z-index:1;max-width:420px;height:10px;margin:17px auto 8px;border-radius:20px;background:#ecd9c8;overflow:hidden}
+.score-meter span{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#e5a08d,#c96c73);transition:width .55s}
+.score-caption{position:relative;z-index:1;color:#a78a76;font-size:9px;letter-spacing:.09em;font-weight:800}
+.answer-review{position:relative;z-index:1;display:grid;gap:8px;max-width:550px;margin:22px auto;text-align:left}
+.review-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:9px;align-items:start;padding:10px 12px;border:1px solid #e8d5c3;border-radius:12px;background:#fff7eb}
+.review-check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#f5e1da;color:#bb6e6e;font-size:12px}
+.review-row.correct .review-check{background:#e6eee0;color:#63835d}
+.review-main{min-width:0;color:#846a59;font-size:10px;line-height:1.55}
+.review-main strong{display:block;margin-bottom:2px;color:#6b4c3e;font-size:10px}
+.review-main small{display:block;color:#a88976;font-size:9px;margin-top:2px}
+.result-unlock{margin-top:4px}
+@media(max-width:600px){
+ .quiz-paper,.result-paper{padding:25px 18px}
+ .quiz-options{grid-template-columns:1fr;gap:8px}
+ .quiz-option{min-height:48px;padding:11px 12px;font-size:11px}
+ .quiz-question-title{font-size:20px}
+ .quiz-footer{align-items:stretch;flex-direction:column}
+ .quiz-footer button{width:100%}
+ .quiz-footer span{text-align:center}
+ .review-row{padding:9px}
+}
+
+.destination-modal-wide{width:min(100%,930px)}
+.food-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.food-menu-card{border:1px solid #e7d0bb;border-radius:16px;background:linear-gradient(145deg,#fff9ef,#fff4e7);padding:15px;box-shadow:0 5px 16px #936b4b0b;min-width:0}
+.food-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.food-kind{color:#b87970;font-size:8px;font-weight:900;letter-spacing:.13em}
+.food-floor{padding:4px 7px;border-radius:20px;background:#f3e2d5;color:#9b7b68;font-size:8px;font-weight:800}
+.food-menu-card h3{margin:8px 0 5px;color:#6e4c3e;font:500 22px/1.16 Georgia,serif}
+.food-blurb{margin:0;color:#927968;font:12px/1.6 Georgia,serif}
+.food-menu-label{margin-top:13px;margin-bottom:7px;color:#b17b6c;font-size:8px;font-weight:900;letter-spacing:.17em}
+.food-chips{display:flex;flex-wrap:wrap;gap:6px}
+.food-chips span{display:inline-block;padding:6px 8px;border:1px solid #e7d7c5;border-radius:9px;background:#fffaf2;color:#816553;font-size:9px;line-height:1.35}
+.food-card-note{margin-top:11px;padding:9px 10px;border-left:2px solid #dca49a;background:#f9ece2;color:#947966;font-size:9px;line-height:1.6}
+.food-card-note a{color:#a76662;font-weight:850;text-decoration:none;white-space:nowrap}
+.food-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.food-card-actions a{padding:7px 10px;border:1px solid #e2c6b1;border-radius:22px;background:#fff9ef;color:#a56560;font-size:9px;font-weight:850;text-decoration:none}
+.food-card-actions a:first-child{background:#d7827d;border-color:#d7827d;color:#fffaf3}
+.kurasu-feature{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #e8d2bf;border-radius:13px;background:#fff6e9}
+.kurasu-feature-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#f3e0d3;font-size:20px}
+.kurasu-feature b{display:block;color:#765543;font:500 15px Georgia,serif}
+.kurasu-feature small{display:block;margin-top:4px;color:#9a806c;font-size:9px;line-height:1.5}
+@media(max-width:680px){.food-menu-grid{grid-template-columns:1fr}.food-menu-card{padding:13px}.destination-modal-wide{max-height:94vh}}
+</style></head><body>
 <div id="invite">
  <button class="audio-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Musik: Off</button>
  <section class="paper" id="envelopeScreen">
@@ -144,6 +232,30 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
   <p class="copy">Kalau kamu belum mau, aku mengerti. Terima kasih sudah membaca surat kecil ini. Undangan ini akan tetap menunggu sampai kamu siap. ♡</p>
   <button class="secondary" id="returnLetter" type="button">Kembali ke surat</button>
  </section>
+
+ <section class="paper quiz-paper" id="quizScreen" hidden>
+  <div class="quiz-paper-top"><span>♡ LITTLE LOVE QUIZ ♡</span><span id="quizCounter">01 / 05</span></div>
+  <div class="quiz-progress" id="quizProgress"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+  <div class="eyebrow">FIVE QUESTIONS ABOUT BANI</div>
+  <h2 class="quiz-heading">Seberapa baik kamu mengenal Bani?</h2>
+  <p class="quiz-intro">Setiap jawaban benar bernilai 20%. Yuk, buktikan seberapa banyak cerita kecil tentang Bani yang masih kamu ingat. ♡</p>
+  <div class="quiz-question-number" id="quizQuestionNumber">PERTANYAAN 1 DARI 5</div>
+  <h3 class="quiz-question-title" id="quizQuestionTitle"></h3>
+  <div class="quiz-options" id="quizOptions"></div>
+  <div class="quiz-footer"><span id="quizHint">Pilih satu jawaban untuk melanjutkan.</span><button class="primary" id="quizNext" type="button" disabled>Selanjutnya →</button></div>
+ </section>
+ <section class="paper result-paper" id="quizResult" hidden>
+  <div class="result-heart">♡</div>
+  <div class="eyebrow">YOUR LOVE SCORE</div>
+  <div class="score-number" id="loveScore">0%</div>
+  <h2 class="result-heading" id="loveHeadline">A little more to remember</h2>
+  <p class="result-copy" id="loveMessage"></p>
+  <div class="score-meter"><span id="scoreMeterFill"></span></div>
+  <div class="score-caption" id="scoreCaption">0 dari 5 jawaban benar · 0 / 100 poin</div>
+  <div class="answer-review" id="answerReview"></div>
+  <button class="primary result-unlock" id="showItinerary" type="button">Buka itinerary date kita ♡</button>
+  <div class="signature">Whatever the score, I'm happy it's you.<br><strong>Bani ♡</strong></div>
+ </section>
 </div>
 <main id="itinerary" aria-label="Menu itinerary sehari bersama">
  <header class="menu-header">
@@ -152,7 +264,7 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
   <p class="menu-subtitle">Satu hari di Jakarta: mulai dari jogging pagi, window shopping, ngopi cantik, sampai jajan malam dan menikmati city lights.</p>
   <div class="menu-meta"><span class="meta-chip">08 AGENDA</span><span class="meta-chip">08.00 — TBA</span><span class="meta-chip">JAKARTA</span></div>
   <div id="itineraryAudio"><button id="itineraryMusicToggle" type="button" aria-pressed="false">♫ Musik: Off</button></div>
-  <p class="click-hint">Tip: klik <strong>Grand Indonesia</strong> atau <strong>Blok M</strong> untuk membuka rekomendasi tempat. Klik <strong>Kurasu Gunawarman</strong> untuk melihat menu.</p>
+  <p class="click-hint">Tip: klik <strong>ASHTA District 8</strong> atau <strong>Blok M</strong> untuk membuka rekomendasi tempat dan menu. Klik <strong>Kurasu Kissaten</strong> untuk melihat pilihan minumannya.</p>
  </header>
  <section class="menu-sheet">
   <section class="menu-section">
@@ -163,7 +275,7 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
    </article>
    <article class="menu-row">
     <div class="menu-time">10.30–10.45<span>02 · Travel time</span></div>
-    <div class="menu-info"><h3>On the Way to Grand Indonesia</h3><div class="menu-place">GBK → <button class="place-button" type="button" data-open-popup="giModal">Grand Indonesia</button></div><p class="menu-description">Perjalanan dari GBK menuju Grand Indonesia. Estimasi waktu perjalanan dapat berubah mengikuti kondisi lalu lintas.</p><div class="menu-suggestions"><span class="menu-tag">Transit</span><span class="menu-tag">Get ready to explore</span></div></div><span class="menu-index">02</span>
+    <div class="menu-info"><h3>On the Way to ASHTA District 8</h3><div class="menu-place">GBK → <button class="place-button" type="button" data-open-popup="ashtaModal">ASHTA District 8</button></div><p class="menu-description">Perjalanan dari GBK menuju ASHTA District 8 di kawasan SCBD. Waktu tempuh dapat berubah mengikuti kondisi lalu lintas.</p><div class="menu-suggestions"><span class="menu-tag">Transit</span><span class="menu-tag">Get ready to explore</span></div></div><span class="menu-index">02</span>
    </article>
   </section>
 
@@ -172,15 +284,15 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
    <div class="section-heading"><span class="ornament">✦</span><h2>Midday — Window Shopping & Little Treats</h2><small>11.00 — 15.15</small></div>
    <article class="menu-row">
     <div class="menu-time">11.00–14.45<span>03 · Shopping time</span></div>
-    <div class="menu-info"><h3>Window Shopping at <button class="place-button" type="button" data-open-popup="giModal">Grand Indonesia</button></h3><div class="menu-place">East Mall & West Mall · Thamrin</div><p class="menu-description">Jelajahi toko-toko, cari barang yang menarik, mampir untuk makan siang atau dessert, dan nikmati waktu santai di mall. Klik nama Grand Indonesia untuk melihat rekomendasi tempat makan, café, dan dessert.</p><div class="menu-suggestions"><span class="menu-tag">Window shopping</span><span class="menu-tag">Lunch break</span><span class="menu-tag">Dessert stop</span><button class="menu-tag menu-action" type="button" data-open-popup="giModal">Lihat rekomendasi GI ↗</button></div></div><span class="menu-index">03</span>
+    <div class="menu-info"><h3>Window Shopping at <button class="place-button" type="button" data-open-popup="ashtaModal">ASHTA District 8</button></h3><div class="menu-place">East Mall & West Mall · Thamrin</div><p class="menu-description">Jelajahi tenant, cari barang menarik, lalu pilih tempat makan atau café untuk istirahat. Klik nama ASHTA District 8 untuk melihat rekomendasi restoran beserta menu pilihan.</p><div class="menu-suggestions"><span class="menu-tag">Window shopping</span><span class="menu-tag">Lunch break</span><span class="menu-tag">Dessert stop</span><button class="menu-tag menu-action" type="button" data-open-popup="ashtaModal">Lihat rekomendasi ASHTA ↗</button></div></div><span class="menu-index">03</span>
    </article>
    <article class="menu-row">
     <div class="menu-time">14.45–15.15<span>04 · Travel time</span></div>
-    <div class="menu-info"><h3>On the Way to <button class="place-button" type="button" data-open-popup="kurasuModal">Kurasu Gunawarman</button></h3><div class="menu-place">Grand Indonesia → Gunawarman · Senopati</div><p class="menu-description">Lanjut menuju Kurasu Gunawarman untuk coffee break. Klik nama Kurasu untuk melihat pilihan menu minuman dan tautan menu resminya.</p><div class="menu-suggestions"><span class="menu-tag">Coffee date ahead</span><button class="menu-tag menu-action" type="button" data-open-popup="kurasuModal">Lihat menu Kurasu ↗</button></div></div><span class="menu-index">04</span>
+    <div class="menu-info"><h3>On the Way to <button class="place-button" type="button" data-open-popup="kurasuModal">Kurasu Kissaten</button></h3><div class="menu-place">ASHTA District 8 → Melawai · Blok M</div><p class="menu-description">Lanjut menuju Kurasu Kissaten di kawasan Melawai, Blok M, untuk coffee break. Klik nama Kurasu untuk melihat pilihan menu minuman dan tautan menu resminya.</p><div class="menu-suggestions"><span class="menu-tag">Coffee date ahead</span><button class="menu-tag menu-action" type="button" data-open-popup="kurasuModal">Lihat menu Kurasu ↗</button></div></div><span class="menu-index">04</span>
    </article>
    <article class="menu-row">
     <div class="menu-time">15.15–16.45<span>05 · Coffee date</span></div>
-    <div class="menu-info"><h3>Ngopi Cantik at <button class="place-button" type="button" data-open-popup="kurasuModal">Kurasu Gunawarman</button> ♡</h3><div class="menu-place">Jl. Taman Gunawarman Barat No. 23 · Senopati</div><p class="menu-description">Waktunya duduk santai, menikmati kopi atau matcha, ngobrol, dan mengambil beberapa foto. Tekan nama Kurasu untuk membuka pilihan menu.</p><div class="menu-suggestions"><span class="menu-tag">Specialty coffee</span><span class="menu-tag">Matcha break</span><span class="menu-tag">Slow afternoon</span><button class="menu-tag menu-action" type="button" data-open-popup="kurasuModal">Buka menu Kurasu ↗</button></div></div><span class="menu-index">05</span>
+    <div class="menu-info"><h3>Ngopi Cantik at <button class="place-button" type="button" data-open-popup="kurasuModal">Kurasu Kissaten</button> ♡</h3><div class="menu-place">Jl. Iskandarsyah I No. 9 · Melawai, Blok M</div><p class="menu-description">Waktunya duduk santai, menikmati kopi, matcha, atau hojicha di Japanese-style kissaten. Tekan nama Kurasu Kissaten untuk membuka pilihan menu.</p><div class="menu-suggestions"><span class="menu-tag">Specialty coffee</span><span class="menu-tag">Matcha break</span><span class="menu-tag">Slow afternoon</span><button class="menu-tag menu-action" type="button" data-open-popup="kurasuModal">Buka menu Kurasu ↗</button></div></div><span class="menu-index">05</span>
    </article>
   </section>
 
@@ -189,7 +301,7 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
    <div class="section-heading"><span class="ornament">✦</span><h2>Evening — Dinner, Street Food & City Lights</h2><small>17.00 — TBA</small></div>
    <article class="menu-row">
     <div class="menu-time">17.00–17.20<span>06 · Travel time</span></div>
-    <div class="menu-info"><h3>On the Way to <button class="place-button" type="button" data-open-popup="blokmModal">Blok M</button></h3><div class="menu-place">Gunawarman → Blok M · Jakarta Selatan</div><p class="menu-description">Berangkat menuju kawasan Blok M untuk makan malam dan berburu jajanan. Klik Blok M untuk melihat pilihan kuliner dan tempat nongkrong.</p><div class="menu-suggestions"><span class="menu-tag">Transit</span><button class="menu-tag menu-action" type="button" data-open-popup="blokmModal">Lihat rekomendasi Blok M ↗</button></div></div><span class="menu-index">06</span>
+    <div class="menu-info"><h3>On the Way to <button class="place-button" type="button" data-open-popup="blokmModal">Blok M</button></h3><div class="menu-place">Kurasu Kissaten → area kuliner Blok M</div><p class="menu-description">Dari Kurasu Kissaten, lanjutkan ke spot makan dan jajanan lain di sekitar Blok M. Klik Blok M untuk melihat pilihan kuliner dan tempat nongkrong.</p><div class="menu-suggestions"><span class="menu-tag">Transit</span><button class="menu-tag menu-action" type="button" data-open-popup="blokmModal">Lihat rekomendasi Blok M ↗</button></div></div><span class="menu-index">06</span>
    </article>
    <article class="menu-row">
     <div class="menu-time">17.20–19.00<span>07 · Dinner & food hunting</span></div>
@@ -200,60 +312,171 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
     <div class="menu-info"><h3>Strolling Around City Lights</h3><div class="menu-place">Blok M · perjalanan pulang</div><p class="menu-description">Mulai jalan balik sambil menikmati suasana kota malam. Tidak perlu terburu-buru—nikmati lampu kota, suasana jalan, dan obrolan sepanjang perjalanan pulang.</p><div class="menu-suggestions"><span class="menu-tag">Night stroll</span><span class="menu-tag">City lights</span><span class="menu-tag">Take it slow ♡</span></div></div><span class="menu-index">08</span>
    </article>
   </section>
-  <p class="menu-note"><strong>Little reminder:</strong> Jadwal perjalanan mengikuti waktu yang kamu tentukan. Estimasi perjalanan ke Grand Indonesia, Kurasu, dan Blok M dapat berubah karena lalu lintas. Pilihan rekomendasi di popup adalah alternatif—tidak wajib dikunjungi semuanya. Menu dan harga dapat berubah; cek tautan resmi atau konfirmasi ke tempatnya sebelum datang.</p>
+  <p class="menu-note"><strong>Little reminder:</strong> Jadwal perjalanan mengikuti waktu yang kamu tentukan. Estimasi perjalanan ke ASHTA District 8, Kurasu, dan Blok M dapat berubah karena lalu lintas. Rekomendasi menu di popup merupakan pilihan untuk dipertimbangkan, tidak harus dicoba semuanya. Menu dan harga dapat berubah; cek tautan resmi atau konfirmasi ke tempatnya sebelum datang.</p>
  </section>
 
  <footer class="menu-footer">FROM MORNING JOGGING TO CITY LIGHTS, A DAY TO REMEMBER<strong>With love, Bani ♡</strong></footer>
 </main>
-<div class="modal-overlay" id="giModal" hidden role="dialog" aria-modal="true" aria-labelledby="giModalTitle">
- <div class="destination-modal">
+
+<div class="modal-overlay" id="ashtaModal" hidden role="dialog" aria-modal="true" aria-labelledby="ashtaModalTitle">
+ <div class="destination-modal destination-modal-wide">
   <button class="modal-close" type="button" data-close-popup aria-label="Tutup">×</button>
-  <div class="modal-kicker">DESTINATION GUIDE · THAMRIN</div>
-  <h2 id="giModalTitle">Grand Indonesia</h2>
-  <p class="modal-intro">Pilihan tempat untuk istirahat, makan, ngopi, atau dessert selama window shopping.</p>
-  <div class="recommendation-list">
-   <article class="recommendation-card"><div class="recommendation-type">JAPANESE CAFÉ · EAST MALL, GROUND FLOOR</div><h3>Café Kissa</h3><p>Tempat bergaya Japanese café untuk makan santai dan menikmati makanan atau dessert. Contoh menu yang disebut pengunjung termasuk salmon pizza, nori combo fries, dan hibiscus lemon sorbet.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cafe+Kissa+Grand+Indonesia+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
-   <article class="recommendation-card"><div class="recommendation-type">ALL-DAY DINING · EAST MALL, GROUND FLOOR</div><h3>Markette</h3><p>Alternatif untuk makan lebih mengenyangkan dengan pilihan hidangan bergaya western dan menu all-day dining.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Markette+Grand+Indonesia+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
-   <article class="recommendation-card"><div class="recommendation-type">SPECIALTY COFFEE · WEST MALL, LEVEL 1</div><h3>Kurasu Coffee — Grand Indonesia</h3><p>Alternatif ngopi jika ingin tetap di dalam mall. Cabang ini berbeda dari tujuan utama kita, Kurasu Gunawarman.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kurasu+Coffee+Grand+Indonesia+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
-   <article class="recommendation-card"><div class="recommendation-type">RESTAURANT & LOUNGE · EAST MALL, LEVEL 1</div><h3>Social House</h3><p>Pilihan untuk duduk lebih lama dengan suasana restoran dan menu internasional. Cocok sebagai alternatif makan atau tempat istirahat.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Social+House+Grand+Indonesia+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+  <div class="modal-kicker">FOOD & CAFÉ GUIDE · SCBD</div>
+  <h2 id="ashtaModalTitle">ASHTA District 8</h2>
+  <p class="modal-intro">Pilihan makan dan minum yang bisa kamu pertimbangkan saat window shopping. Aku pilihkan menu yang memang ditemukan di menu outlet, direktori, atau publikasi tenant—bukan sekadar nama restorannya.</p>
+  <div class="food-menu-grid">
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">JAPANESE TEISHOKU</span><span class="food-floor">UG · 01</span></div>
+    <h3>Hiyoko 2.0</h3><p class="food-blurb">Pilihan Japanese set meal dan donburi untuk makan siang yang lebih proper.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Chicken Karaage Teishoku</span><span>Katsu & Teriyaki</span><span>Gyudon</span><span>Smoked Shortplate Teishoku</span><span>Salmon / King Prawn</span><span>Unagi</span></div>
+    <div class="food-card-note">Menu yang diangkat ASHTA termasuk 8 Hours Smoked Shortplate with Garlic Butter. <a target="_blank" rel="noopener" href="https://ashta.co.id/hiyoko-2-0-a-fresh-take-on-japanese-comfort/">Baca menu feature ↗</a></div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://msha.ke/hiyoko2.0/">Menu & reservasi ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hiyoko+2.0+ASHTA+District+8">Maps ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">SLOW-ROASTED COMFORT FOOD</span><span class="food-floor">MARKETPLACE · L1</span></div>
+    <h3>ROAST by COOK’S</h3><p class="food-blurb">Roast beef wagyu dan roast chicken dengan pilihan side dan saus.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Green Garlic Beef</span><span>Chipotle Chicken</span><span>Roast Beef Wagyu</span><span>Roast Chicken</span><span>Rice / Fries</span></div>
+    <div class="food-card-note">Pilihan saus: Green Garlic, Umami, Golden Gravy, Cheddar Bechamel, dan Hot Hot Shallot. <a target="_blank" rel="noopener" href="https://ashta.co.id/roast-by-cooks-slow-roast-big-flavour/">Lihat feature resmi ↗</a></div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://www.instagram.com/roastbycooks/">Menu / update tenant ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Roast+by+Cooks+ASHTA+District+8">Maps ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">JAPANESE SUSHI BAR</span><span class="food-floor">UG · 26</span></div>
+    <h3>Shori Sushi Bar</h3><p class="food-blurb">Menu Jepang yang lebih lengkap: sashimi, sushi, sukiyaki, donburi, dan grilled items.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Shori Favorite Sashimi</span><span>Special Bomb</span><span>Sukiyaki</span><span>Beef Don with Steak Sauce</span><span>Mix Kushiyaki</span></div>
+    <div class="food-card-note">Sashimi picks mencakup otoro, hotate, kanpachi, uni, ikura, maguro, salmon, dan tamago.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://www.jittlada.com/shori">Menu resmi Shori ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shori+Sushi+Bar+ASHTA+District+8">Maps ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">WAGYU SMASH BURGER</span><span class="food-floor">MARKETPLACE · L1</span></div>
+    <h3>Bobby’s Burger</h3><p class="food-blurb">Kalau ingin makanan yang lebih casual, ini pilihan burger dengan opsi wagyu.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Bobby’s Double</span><span>Bobby’s Deluxe (Wagyu)</span><span>Filthy Fries</span><span>Beef-Tallow Fries</span></div>
+    <div class="food-card-note">Menu guide publik menyebut Bobby’s Double, Bobby’s Deluxe, dan Filthy Fries sebagai signature picks. Harga dapat berubah.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://burgergowhere.com/burgers/indonesia/jakarta/senopati-scbd/bobby-s-burgers-jakarta">Menu & menu guide ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bobbys+Burger+ASHTA+District+8">Maps ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">BAKERY & CAFÉ</span><span class="food-floor">GROUND FLOOR</span></div>
+    <h3>Paris Baguette</h3><p class="food-blurb">Lebih cocok untuk pastry, cake, sandwich, atau coffee break.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Almond Cream Cheese Pastry</span><span>Cheese Ball</span><span>Chocolate Mousse Cake</span><span>Chicken Spaghetti</span><span>Sandwich & Coffee</span></div>
+    <div class="food-card-note">Almond cream cheese pastry dan chocolate mousse cake termasuk item yang disebut dalam menu listing ASHTA. Ketersediaan mengikuti stok.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://eatout.id/tempat/paris-baguette-ashta-district-8-scbd">Menu & info outlet ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Paris+Baguette+ASHTA+District+8">Maps ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">THAI NOODLES & COMFORT FOOD</span><span class="food-floor">UG · 05</span></div>
+    <h3>Saap Thai</h3><p class="food-blurb">Pilihan Thai noodle shop dengan broth yang dimasak lama dan rasa rempah yang hangat.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Australian Sirloin Dry Noodle</span><span>Thai-style Noodle Soup</span><span>Rich Curry / Broth Noodles</span></div>
+    <div class="food-card-note">Australian Sirloin Dry Noodle muncul dalam program menu/tenant ASHTA; cek menu saat datang untuk ketersediaan.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://ashta.co.id/tenant/saap-thai/">Info tenant ASHTA ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Saap+Thai+ASHTA+District+8">Maps ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">CURRY, NOODLES & YAKITORI</span><span class="food-floor">ASHTA DISTRICT 8</span></div>
+    <h3>Curry Up</h3><p class="food-blurb">Alternatif untuk menu bercita rasa kari dan pilihan lauk Jepang.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Malaysian Curry Noodle</span><span>Zesty Cheese Chicken</span><span>Yakitori</span><span>Chicken Nanban</span><span>Noodles Series</span></div>
+    <div class="food-card-note">Menu resmi Curry Up menampilkan Noodles Series, Yakitori, dan Chicken Nanban. Ada juga Malaysian Curry Noodle with Zesty Cheese Chicken pada materi tenant ASHTA.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://linktr.ee/eatcurryup">Menu resmi & GoFood / GrabFood ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Curry+Up+ASHTA+District+8">Maps ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">ITALIAN COMFORT FOOD</span><span class="food-floor">UG</span></div>
+    <h3>Nonna Bona</h3><p class="food-blurb">Pilihan makan lebih santai dengan pasta dan sajian Italian-style.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Lasagna</span><span>Shrimp Pasta</span><span>Meatballs</span><span>Pizza</span><span>Tiramisu</span></div>
+    <div class="food-card-note">Pilihan ini dirangkum dari daftar sajian dan review publik untuk outlet ASHTA; tanyakan menu tersedia saat datang.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nonna+Bona+ASHTA+District+8">Menu / lokasi ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nonna+Bona+ASHTA+District+8">Maps ↗</a></div>
+   </article>
   </div>
-  <p class="modal-footnote">Lokasi tenant dan ketersediaan menu dapat berubah. Cek direktori Grand Indonesia sebelum berkunjung.</p>
-  <a class="official-link" target="_blank" rel="noopener" href="https://www.grand-indonesia.com/">Buka direktori resmi Grand Indonesia ↗</a>
+  <p class="modal-footnote">Pilihan menu di atas disusun dari menu resmi, direktori tenant, dan publikasi kuliner. Item dan harga dapat berubah; gunakan tautan menu/delivery untuk mengecek daftar terbaru sebelum memesan.</p>
+  <a class="official-link" target="_blank" rel="noopener" href="https://ashta.co.id/tenant/">Buka direktori resmi ASHTA ↗</a>
  </div>
 </div>
+
 
 <div class="modal-overlay" id="kurasuModal" hidden role="dialog" aria-modal="true" aria-labelledby="kurasuModalTitle">
  <div class="destination-modal">
   <button class="modal-close" type="button" data-close-popup aria-label="Tutup">×</button>
-  <div class="modal-kicker">COFFEE DATE · SENOPATI</div>
-  <h2 id="kurasuModalTitle">Kurasu Gunawarman</h2>
-  <p class="modal-intro">Specialty coffee dengan pilihan kopi, matcha, dan minuman non-kopi. Pilih menu yang ingin dicoba saat coffee date kita.</p>
-  <div class="kurasu-address">Jl. Taman Gunawarman Barat No. 23, Selong, Kebayoran Baru, Jakarta Selatan.</div>
-  <div class="menu-category"><h3>Filter Coffee</h3><div class="menu-items"><span>Hand Drip Coffee</span><span>Today's Coffee</span></div></div>
-  <div class="menu-category"><h3>Espresso Based</h3><div class="menu-items"><span>Espresso</span><span>Black — hot / iced</span><span>White — hot / iced</span><span>Small White</span><span>Mocha — hot / iced</span></div></div>
-  <div class="menu-category"><h3>Matcha & Japanese Tea</h3><div class="menu-items"><span>Kurasu Signature Matcha Latte</span><span>Matcha Latte Espresso</span><span>Ceremonial Grade Matcha</span><span>Hojicha Latte</span></div></div>
-  <div class="menu-category"><h3>Non-Coffee & Refreshment</h3><div class="menu-items"><span>Chocolate</span><span>Chocolate Earl Grey</span><span>Matcha Yuzu Soda</span><span>Honey Ginger Lemonade</span><span>Cascara Cola</span></div></div>
-  <p class="modal-footnote">Daftar ini merupakan contoh pilihan menu Kurasu Indonesia dari publikasi menu yang tersedia online, bukan jaminan menu atau harga terkini khusus cabang Gunawarman. Seasonal menu dan stok dapat berubah.</p>
-  <div class="modal-actions"><a class="official-link" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1JB1P1f1l9bh4ezdw6IW7f3E0xjP-8pJv/view?usp=drive_link">Buka menu online Kurasu ↗</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kurasu+Gunawarman+Jakarta">Lihat Kurasu Gunawarman di Maps ↗</a></div>
+  <div class="modal-kicker">JAPANESE KISSA · BLOK M</div>
+  <h2 id="kurasuModalTitle">Kurasu Kissaten</h2>
+  <p class="modal-intro">Coffee date di Japanese-inspired kissaten. Pilihan yang dapat ditemukan pada listing publik mencakup kopi, matcha, ceremonial matcha, dan hojicha.</p>
+  <div class="kurasu-address">Jl. Iskandarsyah I No. 9, Melawai, Kebayoran Baru, Jakarta Selatan.</div>
+  <div class="kurasu-feature"><span class="kurasu-feature-icon">☕</span><div><b>Specialty Coffee</b><small>Japanese-style coffeehouse, coffee-based drinks, and matcha.</small></div></div>
+  <div class="menu-category"><h3>Menu yang bisa dicari</h3><div class="menu-items"><span>Matcha Latte</span><span>Ceremonial Matcha</span><span>Hojicha</span><span>Coffee</span></div></div>
+  <p class="modal-footnote">Menu ini ditulis berdasarkan pilihan yang tercantum pada listing Kurasu Kissaten. Varian dan harga terbaru tidak tersedia secara lengkap pada sumber publik yang berhasil diakses, jadi periksa menu langsung sebelum memesan.</p>
+  <div class="modal-actions"><a class="official-link" target="_blank" rel="noopener" href="https://linktr.ee/kurasuindonesia">Menu resmi Kurasu Indonesia ↗</a><a class="map-link" target="_blank" rel="noopener" href="https://restaurantguru.com/Kurasu-Kissaten-South-Jakarta/menu">Lihat foto menu Kissaten ↗</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kurasu+Kissaten+Jl+Iskandarsyah+I+No+9+Jakarta">Lokasi di Maps ↗</a></div>
  </div>
 </div>
 
 <div class="modal-overlay" id="blokmModal" hidden role="dialog" aria-modal="true" aria-labelledby="blokmModalTitle">
- <div class="destination-modal">
+ <div class="destination-modal destination-modal-wide">
   <button class="modal-close" type="button" data-close-popup aria-label="Tutup">×</button>
-  <div class="modal-kicker">DESTINATION GUIDE · JAKARTA SELATAN</div>
-  <h2 id="blokmModalTitle">Blok M Food & Snack Spots</h2>
-  <p class="modal-intro">Beberapa pilihan untuk makan malam, jajan, kopi, dan dessert di sekitar Melawai dan Blok M.</p>
-  <div class="recommendation-list">
-   <article class="recommendation-card"><div class="recommendation-type">LOCAL STREET FOOD · BULUNGAN</div><h3>Gultik Blok M Plaza — Pak Agus Budi</h3><p>Gulai tikungan khas Blok M dengan pilihan sate dan jajanan malam. Suasananya street food dan cocok untuk makan santai setelah sore.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gultik+Blok+M+Plaza+Pak+Agus+Budi+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
-   <article class="recommendation-card"><div class="recommendation-type">CAFÉ & BISTRO · MELAWAI RAYA</div><h3>Mattea Social Space</h3><p>Tempat nongkrong dengan pilihan makanan dan minuman, cocok untuk duduk lebih santai sebelum atau sesudah berburu jajanan.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mattea+Social+Space+Blok+M+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
-   <article class="recommendation-card"><div class="recommendation-type">MATCHA & BAKEHOUSE · MELAWAI</div><h3>Maru + Bodas</h3><p>Alternatif untuk matcha dan pastry jika ingin menambah satu dessert stop.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maru+Bodas+Matcha+Bakehouse+Blok+M+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
-   <article class="recommendation-card"><div class="recommendation-type">CLASSIC NIGHT SNACK · BLOK M</div><h3>Roti Bakar Eddy</h3><p>Pilihan jajanan klasik untuk menutup malam dengan roti bakar dan menu comfort food.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Roti+Bakar+Eddy+Blok+M+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+  <div class="modal-kicker">FOOD CRAWL GUIDE · MELAWAI</div>
+  <h2 id="blokmModalTitle">Blok M — Dinner & Jajan List</h2>
+  <p class="modal-intro">Tujuh tempat yang kamu pilih, lengkap dengan menu yang bisa dijadikan patokan. Aku rapikan menjadi mini menu guide supaya gampang memilih mana yang mau dicoba dulu.</p>
+  <div class="food-menu-grid">
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">JAPANESE RICE BOWL</span><span class="food-floor">MELAWAI 5</span></div>
+    <h3>Obihiro Nikudon</h3><p class="food-blurb">Pilihan donburi Jepang, unagi, dan hidangan panggang.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Tori Kabayaki Don</span><span>Tori Truffle Don</span><span>Kabayaki Unagi Hitsumabushi</span><span>Gyu-niku Kushiyaki</span><span>Negi Yakitori</span><span>Niku Tamago Miso Soup</span><span>Caramel Milk Pudding</span><span>Kakigori</span></div>
+    <div class="food-card-note">Direkomendasikan untuk makan berat: rice bowl ayam atau unagi, lalu sharing side dish.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://obihironikudon.com/menu/">Katalog menu ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Obihiro+Nikudon+Melawai+5+Blok+M">Lokasi ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">MOCHI DONUT & DESSERT</span><span class="food-floor">SAMPIT I</span></div>
+    <h3>Cloudcakes Blok M</h3><p class="food-blurb">Donat mochi yang chewy dengan pilihan bomboloni dan dessert manis.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Ubee Cheese Brulee</span><span>Choco Mochi Bomb</span><span>Ferrero Mochi Bomb</span><span>Bomboloni Thai Tea</span><span>Rose Lychee Bomboloni</span><span>Mochi Donut Taro</span><span>Mochi Donut Original</span><span>Mochi Donut Vanilla</span></div>
+    <div class="food-card-note">Menu katalog online menampilkan harga contoh sekitar Rp25.000–Rp35.000 untuk item yang tercantum; cek ulang harga dan stok saat order.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://cloudcakein.web.app/">Katalog resmi Cloudcakes ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cloudcakes+Blok+M+Jl+Sampit+I+59">Lokasi ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">AYAM PANGGANG & SAMBAL</span><span class="food-floor">BLOK M HUB</span></div>
+    <h3>Ayam Becek Legendaris</h3><p class="food-blurb">Ayam panggang dengan pilihan sambal yang menjadi ciri khasnya.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Ayam Paha Panggang</span><span>Ayam Fillet Panggang</span><span>Sambal Rica</span><span>Sambal Mayo Ketumbar</span><span>Sambal Hijau Mayo</span></div>
+    <div class="food-card-note">Menu guide publik menyoroti paha panggang jumbo dan sambal rica, mayo ketumbar, serta sambal hijau bermayones. Tempat dapat ramai saat jam makan.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://linktr.ee/AyamBecekLegendaris">Menu & GoFood resmi ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ayam+Becek+Legendaris+Blok+M+Hub">Lokasi ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">PUFF PASTRY & COFFEE</span><span class="food-floor">BLOK M MALL</span></div>
+    <h3>Pony Puff & Coffee</h3><p class="food-blurb">Pastry renyah dengan pilihan rasa gurih maupun manis, plus kopi.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Dirty Piscok</span><span>Original Butter</span><span>Coffee Crust</span><span>Kari Beef</span><span>Truffle Shroom</span><span>Matcha Strawberry</span><span>Apple Pie</span><span>Dirty Hojicha</span><span>Special Dirty Coffee</span></div>
+    <div class="food-card-note">Daftar menu yang terpublikasi juga mencantumkan long black iced. Harga dari artikel 2025 hanya acuan lama, bukan harga terkini.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://kumparan.com/jendela-dunia/pony-puff-and-coffee-blok-m-lokasi-menu-dan-harga-serta-cara-ke-sana-25eDqOrPZmY">Daftar menu & harga acuan ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pony+Puff+Coffee+Blok+M+Mall">Lokasi ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">CEREMONIAL MATCHA BAR</span><span class="food-floor">SULTAN HASANUDIN</span></div>
+    <h3>Matchaman</h3><p class="food-blurb">Matcha Uji, signature latte, dan dorayaki untuk snack manis atau gurih.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Matchaman Latte</span><span>Honey Seasalt Cream Matcha Latte</span><span>Signature Dirty Matcha</span><span>Strawberry Matcha Latte</span><span>Maple Butter Dorayaki</span><span>Crème Brûlée Dorayaki</span><span>Quattro Formaggi Truffle Dorayaki</span></div>
+    <div class="food-card-note">Menu Matchaman yang dipublikasikan juga memuat pilihan oat matchalatte, matcha water, dan coconut matcha cloud.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://linktr.ee/matchaman____">Menu PDF · GoFood · GrabFood ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Matchaman+Blok+M+Jakarta">Lokasi ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">FRESH MILK & FLAVOURED MILK</span><span class="food-floor">BLOK M HUB</span></div>
+    <h3>Susu Murni Bahagia</h3><p class="food-blurb">Minuman susu dengan pilihan rasa manis untuk selingan setelah makan.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Susu Pisang</span><span>Susu Melon</span><span>Susu Coklat</span><span>Susu Gula Aren</span><span>Susu Regal</span></div>
+    <div class="food-card-note">Varian rasa tersebut disebut pada panduan kuliner Blok M Hub. Cek stok rasa yang tersedia di outlet pada saat pembelian.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://batampena.com/29-kuliner-di-blok-m-hub-terbaru-2026-harga-mulai-rp-15-000/">Menu & varian rasa ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Susu+Murni+Bahagia+Blok+M+Hub">Lokasi ↗</a></div>
+   </article>
+   <article class="food-menu-card">
+    <div class="food-card-top"><span class="food-kind">AYAM NUSANTARA</span><span class="food-floor">DISTRICT BLOK M HUB</span></div>
+    <h3>Ayam Renald</h3><p class="food-blurb">Ayam dengan beberapa racikan bumbu Nusantara, tersedia dalam pilihan sayap atau paha.</p>
+    <div class="food-menu-label">MENU PICKS</div>
+    <div class="food-chips"><span>Sayap Pedas Manis</span><span>Paha Pedas Manis</span><span>Sayap Woku Manado</span><span>Paha Woku Manado</span><span>Sayap Bumbu Bali</span><span>Paha Bumbu Bali</span><span>Sayap Kuning Sunda</span><span>Paha Kuning Sunda</span></div>
+    <div class="food-card-note">Daftar GoFood yang ditemukan mencantumkan paket sayap isi 3 dan paha isi 2 sekitar Rp38.000 pada saat halaman diperbarui; harga dapat berubah.</div>
+    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://alpha.gofood.co.id/jakarta/restaurant/ayam-renald-blok-m-district-blok-m-4b5ddb21-545d-4120-a211-6f2aa4189bfa">Menu GoFood ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ayam+Renald+Blok+M+Hub">Lokasi ↗</a></div>
+   </article>
   </div>
-  <p class="modal-footnote">Jam buka dapat berbeda menurut hari dan tenant. Periksa informasi terbaru di Maps atau hubungi tempat sebelum datang.</p>
+  <p class="modal-footnote">Menu disusun dari katalog outlet, halaman GoFood/Linktree, dan publikasi kuliner yang berhasil ditemukan. Harga dan ketersediaan dapat berubah; periksa menu terbaru sebelum checkout.</p>
  </div>
 </div>
-
 <script>
 (function(){
 "use strict";
@@ -308,7 +531,92 @@ document.querySelectorAll(".modal-overlay").forEach(function(modal){
 document.addEventListener("keydown",function(event){if(event.key==="Escape")closePopup();});
 
 document.getElementById("openLetter").addEventListener("click",async()=>{await startMusic();envelope.hidden=true;proposal.hidden=false;});
-document.getElementById("acceptDate").addEventListener("click",async()=>{await startMusic();invite.style.display="none";itinerary.classList.add("visible");window.scrollTo({top:0,behavior:"smooth"});});
+
+document.getElementById("acceptDate").addEventListener("click",async()=>{
+ await startMusic();
+ proposal.hidden=true;declined.classList.remove("visible");
+ quizIndex=0;quizAnswers=Array(5).fill(null);
+ document.getElementById("quizResult").hidden=true;
+ document.getElementById("quizScreen").hidden=false;
+ renderQuiz();
+});
+
+const quizQuestions=[
+ {title:"Tanggal berapa Bani lahir?",options:["14 Februari 2002","13 Februari 2002","13 Februari 2001","17 Februari 2012"],correct:1},
+ {title:"Apa makanan yang pertama kali Bani kasih ke Zhifa?",options:["Luna's Doughnut","Harvest","McDonald's","Ayam penyet"],correct:0},
+ {title:"Berapa tinggi Bani?",options:["171 cm","170 cm","169 cm","175 cm"],correct:1},
+ {title:"Apa brand favorit Bani?",options:["Lacoste","Fred Perry","Carhartt","Adidas"],correct:1},
+ {title:"Kapan tanggal kita jadian?",options:["9 Agustus 2025","9 Agustus 2024","8 Agustus 2025","19 Agustus 2025"],correct:0}
+];
+let quizIndex=0,quizAnswers=Array(5).fill(null);
+function renderQuiz(){
+ const q=quizQuestions[quizIndex];
+ document.getElementById("quizCounter").textContent=String(quizIndex+1).padStart(2,"0")+" / 05";
+ document.getElementById("quizQuestionNumber").textContent="PERTANYAAN "+(quizIndex+1)+" DARI 5";
+ document.getElementById("quizQuestionTitle").textContent=q.title;
+ const progress=document.querySelectorAll("#quizProgress i");
+ progress.forEach((p,i)=>{p.classList.toggle("active",i===quizIndex);p.classList.toggle("done",i<quizIndex);});
+ const options=document.getElementById("quizOptions");options.innerHTML="";
+ q.options.forEach((option,i)=>{
+  const button=document.createElement("button");button.type="button";button.className="quiz-option"+(quizAnswers[quizIndex]===i?" selected":"");
+  const letter=document.createElement("span");letter.className="option-letter";letter.textContent=String.fromCharCode(65+i);
+  const label=document.createElement("span");label.textContent=option;button.append(letter,label);
+  button.setAttribute("aria-pressed",String(quizAnswers[quizIndex]===i));
+  button.addEventListener("click",()=>{
+   quizAnswers[quizIndex]=i;
+   options.querySelectorAll(".quiz-option").forEach((el,j)=>{el.classList.toggle("selected",j===i);el.setAttribute("aria-pressed",String(j===i));});
+   document.getElementById("quizHint").textContent="Jawaban tersimpan ♡";
+   const next=document.getElementById("quizNext");next.disabled=false;
+   next.textContent=quizIndex===4?"Lihat hasil cintamu ♡":"Selanjutnya →";
+  });
+  options.appendChild(button);
+ });
+ const next=document.getElementById("quizNext");next.disabled=quizAnswers[quizIndex]===null;
+ next.textContent=quizIndex===4?"Lihat hasil cintamu ♡":"Selanjutnya →";
+ document.getElementById("quizHint").textContent=quizAnswers[quizIndex]===null?"Pilih satu jawaban untuk melanjutkan.":"Jawaban tersimpan ♡";
+}
+function showQuizResult(){
+ const correctCount=quizQuestions.reduce((n,q,i)=>n+(quizAnswers[i]===q.correct?1:0),0);
+ const score=correctCount*20;
+ let headline="",message="";
+ if(score===100){headline="100% CINTA (TRUE LOVE) ♡";message="Wah, kamu ingat semua cerita kecil tentang Bani! Sepertinya Bani benar-benar punya tempat spesial di hatimu. Siap menjalani satu hari penuh bersama?";}
+ else if(score===80){headline="80% CINTA — ALMOST TRUE LOVE";message="Hampir sempurna! Ada satu cerita kecil tentang Bani yang mungkin perlu kamu ingat lagi. Tapi rasa sayangnya tetap terasa besar. ♡";}
+ else if(score===60){headline="60% CINTA — LOVE IS GROWING";message="Kamu sudah ingat beberapa hal penting. Masih ada sedikit cerita tentang Bani yang bisa kalian kenang dan ceritakan lagi saat date nanti.";}
+ else if(score===40){headline="40% CINTA — MORE MEMORIES TO MAKE";message="Sepertinya masih ada beberapa detail yang tertukar. Tidak apa-apa—anggap saja ini alasan untuk lebih banyak ngobrol, bercanda, dan membuat kenangan baru.";}
+ else if(score===20){headline="20% CINTA — LET'S MAKE MORE STORIES";message="Masih banyak cerita Bani yang belum kamu hafal. Untungnya, hari ini kita punya waktu untuk membuat lebih banyak kenangan bersama.";}
+ else{headline="0% CINTA — A FRESH LOVE STORY";message="Wah, sepertinya kita harus mulai dari halaman pertama lagi! Jangan khawatir, Bani masih punya banyak cerita untuk dibagikan. ♡";}
+ document.getElementById("loveScore").textContent=score+"%";
+ document.getElementById("loveHeadline").textContent=headline;
+ document.getElementById("loveMessage").textContent=message;
+ document.getElementById("scoreMeterFill").style.width=score+"%";
+ document.getElementById("scoreCaption").textContent=correctCount+" dari 5 jawaban benar · "+score+" / 100 poin";
+ const review=document.getElementById("answerReview");review.innerHTML="";
+ quizQuestions.forEach((q,i)=>{
+  const isCorrect=quizAnswers[i]===q.correct;
+  const row=document.createElement("div");row.className="review-row"+(isCorrect?" correct":"");
+  const icon=document.createElement("span");icon.className="review-check";icon.textContent=isCorrect?"✓":"↺";
+  const text=document.createElement("div");text.className="review-main";
+  const title=document.createElement("strong");title.textContent=(i+1)+". "+q.title;
+  const chosen=document.createElement("span");chosen.textContent="Jawabanmu: "+q.options[quizAnswers[i]];
+  const correct=document.createElement("small");correct.textContent=isCorrect?"Benar · +20 poin":"Jawaban benar: "+q.options[q.correct]+" · 0 poin";
+  text.append(title,chosen,correct);row.append(icon,text);review.appendChild(row);
+ });
+}
+document.getElementById("quizNext").addEventListener("click",()=>{
+ if(quizAnswers[quizIndex]===null)return;
+ if(quizIndex<4){quizIndex++;renderQuiz();}
+ else{
+  document.getElementById("quizScreen").hidden=true;
+  showQuizResult();
+  document.getElementById("quizResult").hidden=false;
+ }
+});
+document.getElementById("showItinerary").addEventListener("click",()=>{
+ invite.style.display="none";itinerary.classList.add("visible");
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+
+
 document.getElementById("declineDate").addEventListener("click",()=>{envelope.hidden=true;proposal.hidden=true;declined.classList.add("visible");});
 document.getElementById("returnLetter").addEventListener("click",()=>{declined.classList.remove("visible");proposal.hidden=false;});
 })();
