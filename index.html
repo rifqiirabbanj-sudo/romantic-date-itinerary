@@ -24,12 +24,12 @@ h1 em{font-weight:400;color:#c5a17b}
 .hero-quote{border-left:1px solid #80684f;padding:4px 0 4px 18px;color:#c4b5a5;font:italic 17px/1.58 Georgia,serif;max-width:330px;margin-bottom:7px}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #30394a;border-radius:30px;background:#111827a8;padding:8px 12px;color:#c6bdaf;font-size:9px;letter-spacing:.04em}.pill b{color:var(--gold)}
 .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.82fr);gap:17px;align-items:stretch}
-.card{background:linear-gradient(145deg,#141c2aee,#0f1623f2);border:1px solid #293449;border-radius:19px;overflow:hidden;box-shadow:0 22px 70px #0005, inset 0 1px #ffffff08}
+.card{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 22px 70px #0002, inset 0 1px #ffffff08;transition:background .65s,border-color .65s}
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px 21px 15px}
 h2{font:500 23px Georgia,serif;margin:6px 0 0;color:#eee4d6}
 .actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.btn{border:1px solid #3a4558;background:#1a2434;color:#c8c3ba;border-radius:24px;padding:8px 11px;font-size:9px;font-weight:800;cursor:pointer;transition:.2s}
-.btn:hover,.btn[aria-pressed=true]{border-color:#967b5a;background:#2b2b32;color:#e2c18e}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:24px;padding:8px 11px;font-size:9px;font-weight:800;cursor:pointer;transition:.2s}
+.btn:hover,.btn[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--panel));color:var(--ink)}
 .stage-wrap{position:relative;margin:0 10px;border:1px solid #273348;border-radius:13px;overflow:hidden;background:#080e19}
 #scene3d{display:block;width:100%;height:clamp(430px,48vw,650px);outline:none;touch-action:pan-y}
 .stage-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0a102030,transparent 20%,transparent 78%,#090e1b55)}
@@ -45,22 +45,22 @@ body[data-time="morning"] .scene-instruction,body[data-time="day"] .scene-instru
 .loader small{display:block;color:#8e98a7;font:9px/1.7 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
 .credit{display:flex;justify-content:space-between;gap:10px;padding:12px 17px 15px;color:#7f8a9a;font-size:8px;letter-spacing:.14em;text-transform:uppercase}
 .credit span:last-child{color:#b49770}
-.desc{padding:0 20px 12px;color:#969eaa;font-size:10px;line-height:1.65}
+.desc{padding:0 20px 12px;color:var(--muted);font-size:10px;line-height:1.65}
 .timeline{list-style:none;margin:0;padding:0 12px 12px;max-height:510px;overflow:auto;scrollbar-color:#435064 transparent;scrollbar-width:thin}
 .stop{display:grid;grid-template-columns:43px 1fr;gap:10px;padding:10px 9px;border:1px solid transparent;border-radius:12px;cursor:pointer;outline:none;transition:background .2s,border .2s}
-.stop:hover{background:#1a2434}.stop.active{background:linear-gradient(100deg,#2a2830,#1a2434);border-color:#6e5b48}
-.time{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#202b3c;color:#d8b783;font-size:9px;font-weight:900}
-.stop.active .time{background:#5a4939;color:#f1d6aa}
+.stop:hover{background:#1a2434}.stop.active{background:color-mix(in srgb,var(--gold) 16%,var(--panel));border-color:var(--gold)}
+.time{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--gold) 14%,var(--panel2));color:var(--gold);font-size:9px;font-weight:900}
+.stop.active .time{background:var(--gold);color:white}
 .stop-title{display:flex;justify-content:space-between;gap:8px;color:#e4ddd3;font-size:11px;font-weight:800}
 .stop-num{color:#6f7b8e;font-size:9px;letter-spacing:.12em}
 .place{font-size:9px;color:#c29d76;font-weight:750;margin-top:3px}
 .detail{font-size:9px;color:#919ba9;line-height:1.5;margin-top:3px}
-.selected{margin:2px 14px 14px;padding:15px 16px;border:1px solid #3e3e45;border-radius:13px;background:linear-gradient(135deg,#25232a,#171f2d)}
-.selected small{font-size:8px;letter-spacing:.18em;color:#c8a476;font-weight:900}.selected h3{font:500 21px Georgia,serif;margin:7px 0 5px;color:#f0e5d6}.selected .where{font-size:9px;color:#c49a73;font-weight:800;margin-bottom:8px}.selected p{font-size:10px;color:#b1b2b7;line-height:1.7;margin:0}
+.selected{margin:2px 14px 14px;padding:15px 16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 13%,var(--panel)),var(--panel2))}
+.selected small{font-size:8px;letter-spacing:.18em;color:#c8a476;font-weight:900}.selected h3{font:500 21px Georgia,serif;margin:7px 0 5px;color:var(--ink)}.selected .where{font-size:9px;color:#c49a73;font-weight:800;margin-bottom:8px}.selected p{font-size:10px;color:var(--muted);line-height:1.7;margin:0}
 .note{padding:0 17px 15px;color:#798595;font-size:8px;line-height:1.6}
 .love{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:17px;padding:17px 20px;border:1px solid #273449;border-radius:14px;background:#111827a8;color:#c0b4a4;font:italic 15px/1.5 Georgia,serif}
 .love b{color:#c39c71;font:26px Georgia,serif}
-footer{text-align:center;color:#697588;font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:19px 0 0}
+footer{text-align:center;color:var(--muted);font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:19px 0 0}
 @media(max-width:970px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-quote{max-width:520px}.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}}
 @media(max-width:620px){.page{padding:15px 10px 25px}.top{font-size:8px}.hero{margin:29px 3px 22px;gap:16px}h1{font-size:53px}.intro{font-size:12px}.hero-quote{font-size:15px}.card-head{align-items:flex-start;flex-direction:column;padding:15px}.actions{justify-content:flex-start}.stage-wrap{margin:0 7px}#scene3d{height:420px}.timeline{grid-template-columns:1fr}.credit{font-size:7px}.scene-instruction{left:10px;right:auto;font-size:8px}.love{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -357,7 +357,7 @@ async function startScene(){
   cylinder(.86,.83,d/2+.25,.018,.026,1.28,M.stone,g,8);
   box(1.01,1.32,d/2+.25,.3,.18,.018,mat(0xb93835,.8),g);
   box(1.01,1.22,d/2+.25,.3,.18,.018,mat(0xf2eee3,.8),g);
-  makeSign(g,"MUSEUM JAKARTA",1.08,.19,0,1.13,d/2+.34,"#e8dfcf","#52614d");
+  makeSign(g,"MUSEUM SEJARAH",1.08,.19,0,1.13,d/2+.34,"#e8dfcf","#52614d");
   return g;
  }
  function makeMuseumWing(x,z,w,roofColor){
@@ -446,8 +446,8 @@ async function startScene(){
  box(0,.48,.72,2.18,.48,.05,mat(0x344e5a,.38,.24),gi);
  for(let k=0;k<9;k++)box(-1.0+k*.25,.49,.755,.018,.36,.02,mat(0xa6b3b5,.4,.14),gi);
  makeSign(gi,"GRAND INDONESIA",1.5,.2,0,.77,.78,"#263b49","#eee7d8");
- makeModernTower(-.52,-.12,.75,.85,3.7,0x455967,1);
- makeModernTower(.55,-.08,.68,.8,3.25,0x526875,2);
+ makeModernTower(3.34,-5.24,.75,.85,3.7,0x455967,1);
+ makeModernTower(4.4,-5.2,.68,.8,3.25,0x526875,2);
  makeModernTower(6.62,-4.45,.72,.83,2.85,0x485967,3);
  makeModernTower(6.62,-1.95,.7,.8,2.4,0x5b6870,2);
  makeModernTower(1.55,-5.8,.65,.75,2.8,0x52616a,4);
@@ -569,11 +569,11 @@ async function startScene(){
   const tex=new THREE.CanvasTexture(cnv);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
   sprite.position.set(x,.24,z);sprite.scale.set(1.2,.26,1);scene.add(sprite);
  }
- mapLabel("KOTA TUA",-4.65,-5.28);
- mapLabel("MENTENG",-6.65,4.45);
- mapLabel("MONAS",-.05,-5.15);
- mapLabel("THAMRIN",4.45,-3.45);
- mapLabel("BUNDARAN HI",6.6,.95);
+ mapLabel("KOTA TUA",-4.65,-3.35);
+ mapLabel("MENTENG",-6.65,5.45);
+ mapLabel("MONAS",-.05,-5.25);\n mapLabel("CAFE BATAVIA",-3.35,-.55);
+ mapLabel("GRAND INDONESIA",4.75,-3.65);
+ mapLabel("BUNDARAN HI",6.7,1.35);
  stops.forEach(function(s,i){
   const g=new THREE.Group();scene.add(g);g.position.set(s.pos[0],.04,s.pos[2]);
   const ring=add(new THREE.TorusGeometry(.27,.025,8,32),mat(0x9c805f,.4,.2,0x916a42,.35),0,.08,0,g);ring.rotation.x=Math.PI/2;
