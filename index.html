@@ -901,9 +901,8 @@ async function startScene(){
  couple.add(chibiPair.boy.root,chibiPair.girl.root);
  // Arms meet in the middle so they remain visibly hand-in-hand while walking.
  const joinedSkin=mat(0xf3c2a2,.82),sleeve=mat(0xe6b35a,.83);
- stickBetween(couple,[-.13,1.02,.08],[-.035,.79,.18],.073,sleeve);
- stickBetween(couple,[.13,1.02,.08],[.035,.79,.18],.073,mat(0xe9b85f,.83));
- sphere(0,.78,.19,.09,joinedSkin,couple);
+ // The inner arms of both figures meet at one shared hand.
+ sphere(0,.72,.105,.105,joinedSkin,couple);
  couple.position.set(stops[0].pos[0],.04,stops[0].pos[2]);
  couple.rotation.y=-.55;
  couple.position.set(stops[0].pos[0],.04,stops[0].pos[2]);
@@ -1008,10 +1007,11 @@ async function startScene(){
   const step=walking?Math.sin(time*9.2):Math.sin(time*1.8)*.025;
   chibiPair.boy.legs[0].rotation.x=step*.36;chibiPair.boy.legs[1].rotation.x=-step*.36;
   chibiPair.girl.legs[0].rotation.x=-step*.3;chibiPair.girl.legs[1].rotation.x=step*.3;
-  chibiPair.boy.arms[0].rotation.x=walking?-step*.22:Math.sin(time*1.5)*.012;
-  chibiPair.boy.arms[1].rotation.x=walking?step*.22:Math.sin(time*1.5)*.012;
-  chibiPair.girl.arms[0].rotation.x=walking?step*.2:Math.sin(time*1.5+.4)*.012;
-  chibiPair.girl.arms[1].rotation.x=walking?-step*.2:Math.sin(time*1.5+.4)*.012;
+  // Keep inner arms close so the couple appears hand-in-hand; swing the outer arms.
+  chibiPair.boy.arms[0].rotation.x=walking?-step*.24:Math.sin(time*1.5)*.012;
+  chibiPair.boy.arms[1].rotation.x=0;
+  chibiPair.girl.arms[0].rotation.x=0;
+  chibiPair.girl.arms[1].rotation.x=walking?step*.24:Math.sin(time*1.5+.4)*.012;
   const bodyBob=walking?Math.abs(Math.sin(time*9.2))*.022:Math.sin(time*1.8)*.008;
   chibiPair.boy.body.position.y=bodyBob;chibiPair.girl.body.position.y=bodyBob;
   chibiPair.boy.head.rotation.z=walking?Math.sin(time*9.2)*.018:Math.sin(time*1.4)*.012;
