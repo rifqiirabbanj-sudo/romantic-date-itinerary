@@ -43,6 +43,37 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
 #itineraryAudio{display:flex;justify-content:center;margin-top:12px}#itineraryAudio button{border:1px solid #e0c2a9;border-radius:30px;background:#fff8eb;color:#8b6250;padding:8px 13px;font-size:10px;font-weight:850;cursor:pointer}#itineraryAudio button[aria-pressed="true"]{background:#f7e1dc;color:#a65d60;border-color:#d99c91}
 @media(max-width:650px){.paper{padding:26px 19px;border-radius:21px}.envelope-art{width:200px;height:128px}.actions{flex-direction:column}.actions button{width:100%}#itinerary{padding:12px 9px 34px}.menu-sheet{padding:20px 16px}.menu-row{grid-template-columns:72px minmax(0,1fr) 27px;gap:9px}.menu-time{font-size:10px}.menu-info h3{font-size:18px}.menu-description{font-size:10px}.menu-index{width:25px;height:25px}.section-heading h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.place-button{border:0;padding:0;margin:0;background:transparent;color:#b96870;font:inherit;font-weight:850;text-decoration:underline;text-decoration-color:#dba29b;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.place-button:hover{color:#8f4f53;text-decoration-thickness:2px}
+.menu-tag.map-tag{color:#9c6259;text-decoration:none;border-color:#e0bca9}
+.menu-action{border:1px solid #e2c2ad;background:#faeee1;color:#a46660;font:inherit;font-size:9px;cursor:pointer}
+.menu-action:hover{background:#f4ded5;border-color:#d99a8f}
+.modal-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:#3d302b75;backdrop-filter:blur(5px)}
+.modal-overlay[hidden]{display:none!important}
+.destination-modal{position:relative;width:min(100%,700px);max-height:min(88vh,850px);overflow:auto;padding:clamp(22px,4vw,35px);border:1px solid #e4c9b3;border-radius:22px;background:linear-gradient(145deg,#fffaf1,#f7eadd);box-shadow:0 26px 90px #20140f55;color:#684b3d}
+.modal-close{position:absolute;right:14px;top:12px;width:35px;height:35px;border:1px solid #e4cbb8;border-radius:50%;background:#fff7ec;color:#936957;font:24px/1 Georgia,serif;cursor:pointer}
+.modal-kicker{color:#b77770;font-size:9px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;padding-right:42px}
+.destination-modal h2{margin:9px 38px 8px 0;color:#704c3e;font:500 clamp(27px,4vw,38px)/1.1 Georgia,serif}
+.modal-intro{margin:0 0 18px;color:#907563;font:14px/1.65 Georgia,serif}
+.recommendation-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.recommendation-card{padding:15px;border:1px solid #e7d0bb;border-radius:14px;background:#fff7eb}
+.recommendation-type{color:#b77b70;font-size:8px;letter-spacing:.12em;font-weight:900}
+.recommendation-card h3{margin:6px 0;color:#684b3d;font:500 19px/1.2 Georgia,serif}
+.recommendation-card p{margin:0 0 12px;color:#907766;font-size:10px;line-height:1.65}
+.recommendation-card a,.map-link{display:inline-block;color:#a65f60;font-size:10px;font-weight:850;text-decoration:none}
+.recommendation-card a:hover,.map-link:hover{text-decoration:underline}
+.kurasu-address{padding:10px 12px;border:1px solid #e7d0bb;border-radius:12px;background:#fff6e9;color:#8e7160;font-size:10px;line-height:1.5;margin:13px 0}
+.menu-category{padding:13px 0;border-top:1px solid #ead8c6}
+.menu-category h3{margin:0 0 8px;color:#805747;font:500 18px Georgia,serif}
+.menu-items{display:flex;flex-wrap:wrap;gap:7px}
+.menu-items span{padding:7px 10px;border:1px solid #e7d2bf;border-radius:30px;background:#fff7ec;color:#896c59;font-size:10px}
+.modal-footnote{margin:17px 0 12px;color:#9a8270;font-size:9px;line-height:1.65}
+.modal-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.official-link{display:inline-block;padding:10px 14px;border:1px solid #cc817a;border-radius:30px;background:#d77f7b;color:white;font-size:10px;font-weight:850;text-decoration:none}
+.official-link:hover{background:#c66d6c}
+.map-link{padding:10px 13px;border:1px solid #e1c6b2;border-radius:30px;background:#fff6e9}
+@media(max-width:560px){.modal-overlay{padding:8px}.destination-modal{max-height:93vh;padding:22px 16px;border-radius:18px}.recommendation-list{grid-template-columns:1fr}.recommendation-card{padding:13px}.modal-actions{align-items:stretch;flex-direction:column}.official-link,.map-link{text-align:center}}
 </style></head><body>
 <div id="invite">
  <button class="audio-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Musik: Off</button>
@@ -118,35 +149,110 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
  <header class="menu-header">
   <div class="menu-kicker">✦ NAZHIFA & BANI · JAKARTA DATE ✦</div>
   <h1 class="menu-title">A Day <em>Together</em></h1>
-  <p class="menu-subtitle">Satu hari, beberapa tempat, banyak cerita kecil. Ini menu perjalanan kita dari pagi sampai malam.</p>
-  <div class="menu-meta"><span class="meta-chip">09 AGENDA</span><span class="meta-chip">08.00 — 21.00</span><span class="meta-chip">JAKARTA</span></div>
+  <p class="menu-subtitle">Satu hari di Jakarta: mulai dari jogging pagi, window shopping, ngopi cantik, sampai jajan malam dan menikmati city lights.</p>
+  <div class="menu-meta"><span class="meta-chip">08 AGENDA</span><span class="meta-chip">08.00 — TBA</span><span class="meta-chip">JAKARTA</span></div>
   <div id="itineraryAudio"><button id="itineraryMusicToggle" type="button" aria-pressed="false">♫ Musik: Off</button></div>
  </header>
  <section class="menu-sheet">
   <section class="menu-section">
-   <div class="section-heading"><span class="ornament">✦</span><h2>Morning — The First Chapter</h2><small>08.00 — 12.00</small></div>
-   <article class="menu-row"><div class="menu-time">08.00–09.15<span>01 · Breakfast</span></div><div class="menu-info"><h3>Breakfast & Coffee</h3><div class="menu-place">Agreya Coffee · Menteng</div><p class="menu-description">Mulai hari dengan sarapan santai dan kopi sebelum menuju Kota Tua. Cari tempat duduk yang nyaman, nikmati pagi, dan ngobrol tanpa terburu-buru.</p><div class="menu-suggestions"><span class="menu-tag">Croissant / pastry</span><span class="menu-tag">Egg toast</span><span class="menu-tag">Latte / cappuccino</span><span class="menu-tag">Matcha</span></div></div><span class="menu-index">01</span></article>
-   <article class="menu-row"><div class="menu-time">09.30–10.30<span>02 · City walk</span></div><div class="menu-info"><h3>A Walk in Kota Tua</h3><div class="menu-place">Taman Fatahillah · Kota Tua</div><p class="menu-description">Jalan santai di alun-alun bersejarah, menikmati bangunan kolonial, berfoto bersama, dan melihat suasana kawasan Kota Tua.</p><div class="menu-suggestions"><span class="menu-tag">Photo stop</span><span class="menu-tag">Sepeda ontel (opsional)</span></div></div><span class="menu-index">02</span></article>
-   <article class="menu-row"><div class="menu-time">10.45–12.00<span>03 · Explore</span></div><div class="menu-info"><h3>Little History Date</h3><div class="menu-place">Museum Sejarah Jakarta · Museum Fatahillah</div><p class="menu-description">Menjelajahi museum dan mengenal cerita perjalanan Batavia menjadi Jakarta. Waktu kunjungan bisa disesuaikan dengan kondisi dan jam operasional.</p><div class="menu-suggestions"><span class="menu-tag">Museum visit</span><span class="menu-tag">Foto kenangan</span></div></div><span class="menu-index">03</span></article>
+   <div class="section-heading"><span class="ornament">✦</span><h2>Morning — Start the Day Together</h2><small>08.00 — 10.45</small></div>
+   <article class="menu-row">
+    <div class="menu-time">08.00–10.00<span>01 · Morning workout</span></div>
+    <div class="menu-info"><h3>Morning Jogging</h3><div class="menu-place">Gelora Bung Karno (GBK) · Senayan</div><p class="menu-description">Mulai hari dengan jogging santai di kawasan GBK. Setelah olahraga, luangkan waktu untuk pendinginan, minum, dan bersiap melanjutkan perjalanan.</p><div class="menu-suggestions"><span class="menu-tag">Jogging track</span><span class="menu-tag">Cool down</span><span class="menu-tag">Water break</span><a class="menu-tag map-tag" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gelora+Bung+Karno+Jakarta">Lihat GBK di Maps ↗</a></div></div><span class="menu-index">01</span>
+   </article>
+   <article class="menu-row">
+    <div class="menu-time">10.30–10.45<span>02 · Travel time</span></div>
+    <div class="menu-info"><h3>On the Way to Grand Indonesia</h3><div class="menu-place">GBK → <button class="place-button" type="button" data-open-popup="giModal">Grand Indonesia</button></div><p class="menu-description">Perjalanan dari GBK menuju Grand Indonesia. Estimasi waktu perjalanan dapat berubah mengikuti kondisi lalu lintas.</p><div class="menu-suggestions"><span class="menu-tag">Transit</span><span class="menu-tag">Get ready to explore</span></div></div><span class="menu-index">02</span>
+   </article>
   </section>
+
   <div class="menu-divider"></div>
   <section class="menu-section">
-   <div class="section-heading"><span class="ornament">✦</span><h2>Afternoon — Good Food & City Lights</h2><small>12.15 — 18.15</small></div>
-   <article class="menu-row"><div class="menu-time">12.15–13.15<span>04 · Lunch</span></div><div class="menu-info"><h3>Lunch at Café Batavia</h3><div class="menu-place">Café Batavia · Kota Tua</div><p class="menu-description">Istirahat dan makan siang di bangunan kolonial yang ikonik. Pilih hidangan utama, minuman segar, lalu lanjutkan perjalanan setelah makan.</p><div class="menu-suggestions"><span class="menu-tag">Nasi goreng / rice bowl</span><span class="menu-tag">Chicken / pasta</span><span class="menu-tag">Iced tea</span><span class="menu-tag">Coffee</span></div></div><span class="menu-index">04</span></article>
-   <article class="menu-row"><div class="menu-time">13.45–15.00<span>05 · Landmark</span></div><div class="menu-info"><h3>Monas & Merdeka Square</h3><div class="menu-place">Monumen Nasional · Gambir</div><p class="menu-description">Melihat ikon Jakarta, berjalan di area taman Medan Merdeka, dan mengambil foto berdua. Kunjungan ke puncak Monas bersifat opsional dan mengikuti jadwal tiket.</p><div class="menu-suggestions"><span class="menu-tag">Landmark visit</span><span class="menu-tag">Photo session</span></div></div><span class="menu-index">05</span></article>
-   <article class="menu-row"><div class="menu-time">15.30–16.45<span>06 · Sweet break</span></div><div class="menu-info"><h3>Sweet Break & Window Shopping</h3><div class="menu-place">Grand Indonesia · Thamrin</div><p class="menu-description">Waktunya istirahat di dalam ruangan, melihat toko-toko, mencari dessert, atau sekadar duduk santai sebelum menikmati sore.</p><div class="menu-suggestions"><span class="menu-tag">Cake / pastry</span><span class="menu-tag">Gelato</span><span class="menu-tag">Iced chocolate</span><span class="menu-tag">Matcha</span></div></div><span class="menu-index">06</span></article>
-   <article class="menu-row"><div class="menu-time">17.15–18.15<span>07 · Golden hour</span></div><div class="menu-info"><h3>Golden Hour at Bundaran HI</h3><div class="menu-place">Monumen Selamat Datang · Bundaran HI</div><p class="menu-description">Menikmati suasana senja di pusat kota dengan Monumen Selamat Datang sebagai latar. Ambil foto saat langit mulai berubah warna.</p><div class="menu-suggestions"><span class="menu-tag">Sunset walk</span><span class="menu-tag">Couple photos</span></div></div><span class="menu-index">07</span></article>
+   <div class="section-heading"><span class="ornament">✦</span><h2>Midday — Window Shopping & Little Treats</h2><small>11.00 — 15.15</small></div>
+   <article class="menu-row">
+    <div class="menu-time">11.00–14.45<span>03 · Shopping time</span></div>
+    <div class="menu-info"><h3>Window Shopping at <button class="place-button" type="button" data-open-popup="giModal">Grand Indonesia</button></h3><div class="menu-place">East Mall & West Mall · Thamrin</div><p class="menu-description">Jelajahi toko-toko, cari barang yang menarik, mampir untuk makan siang atau dessert, dan nikmati waktu santai di mall. Klik nama Grand Indonesia untuk melihat rekomendasi tempat makan, café, dan dessert.</p><div class="menu-suggestions"><span class="menu-tag">Window shopping</span><span class="menu-tag">Lunch break</span><span class="menu-tag">Dessert stop</span><button class="menu-tag menu-action" type="button" data-open-popup="giModal">Lihat rekomendasi GI ↗</button></div></div><span class="menu-index">03</span>
+   </article>
+   <article class="menu-row">
+    <div class="menu-time">14.45–15.15<span>04 · Travel time</span></div>
+    <div class="menu-info"><h3>On the Way to <button class="place-button" type="button" data-open-popup="kurasuModal">Kurasu Gunawarman</button></h3><div class="menu-place">Grand Indonesia → Gunawarman · Senopati</div><p class="menu-description">Lanjut menuju Kurasu Gunawarman untuk coffee break. Klik nama Kurasu untuk melihat pilihan menu minuman dan tautan menu resminya.</p><div class="menu-suggestions"><span class="menu-tag">Coffee date ahead</span><button class="menu-tag menu-action" type="button" data-open-popup="kurasuModal">Lihat menu Kurasu ↗</button></div></div><span class="menu-index">04</span>
+   </article>
+   <article class="menu-row">
+    <div class="menu-time">15.15–16.45<span>05 · Coffee date</span></div>
+    <div class="menu-info"><h3>Ngopi Cantik at <button class="place-button" type="button" data-open-popup="kurasuModal">Kurasu Gunawarman</button> ♡</h3><div class="menu-place">Jl. Taman Gunawarman Barat No. 23 · Senopati</div><p class="menu-description">Waktunya duduk santai, menikmati kopi atau matcha, ngobrol, dan mengambil beberapa foto. Tekan nama Kurasu untuk membuka pilihan menu.</p><div class="menu-suggestions"><span class="menu-tag">Specialty coffee</span><span class="menu-tag">Matcha break</span><span class="menu-tag">Slow afternoon</span><button class="menu-tag menu-action" type="button" data-open-popup="kurasuModal">Buka menu Kurasu ↗</button></div></div><span class="menu-index">05</span>
+   </article>
   </section>
+
   <div class="menu-divider"></div>
   <section class="menu-section">
-   <div class="section-heading"><span class="ornament">✦</span><h2>Evening — A Sweet Ending</h2><small>19.00 — 21.00</small></div>
-   <article class="menu-row"><div class="menu-time">19.00–20.30<span>08 · Dinner</span></div><div class="menu-info"><h3>Dinner Date</h3><div class="menu-place">Grand Café · Grand Hyatt Jakarta</div><p class="menu-description">Menutup hari dengan makan malam yang lebih spesial di kawasan Bundaran HI. Nikmati waktu bersama dan ceritakan bagian hari yang paling disukai.</p><div class="menu-suggestions"><span class="menu-tag">Main course pilihan</span><span class="menu-tag">Hidangan Indonesia / western</span><span class="menu-tag">Dessert</span><span class="menu-tag">Mocktail / tea</span></div></div><span class="menu-index">08</span></article>
-   <article class="menu-row"><div class="menu-time">21.00<span>09 · Good night</span></div><div class="menu-info"><h3>Safe Trip Home</h3><div class="menu-place">Perjalanan pulang</div><p class="menu-description">Pulang dengan aman, membawa foto dan cerita baru. Semoga hari sederhana ini menjadi salah satu hari yang ingin kita ulang.</p><div class="menu-suggestions"><span class="menu-tag">End of the day</span><span class="menu-tag">One more memory ♡</span></div></div><span class="menu-index">09</span></article>
+   <div class="section-heading"><span class="ornament">✦</span><h2>Evening — Dinner, Street Food & City Lights</h2><small>17.00 — TBA</small></div>
+   <article class="menu-row">
+    <div class="menu-time">17.00–17.20<span>06 · Travel time</span></div>
+    <div class="menu-info"><h3>On the Way to <button class="place-button" type="button" data-open-popup="blokmModal">Blok M</button></h3><div class="menu-place">Gunawarman → Blok M · Jakarta Selatan</div><p class="menu-description">Berangkat menuju kawasan Blok M untuk makan malam dan berburu jajanan. Klik Blok M untuk melihat pilihan kuliner dan tempat nongkrong.</p><div class="menu-suggestions"><span class="menu-tag">Transit</span><button class="menu-tag menu-action" type="button" data-open-popup="blokmModal">Lihat rekomendasi Blok M ↗</button></div></div><span class="menu-index">06</span>
+   </article>
+   <article class="menu-row">
+    <div class="menu-time">17.20–19.00<span>07 · Dinner & food hunting</span></div>
+    <div class="menu-info"><h3>Dinner & Jajan di <button class="place-button" type="button" data-open-popup="blokmModal">Blok M</button></h3><div class="menu-place">Melawai · Little Tokyo · Bulungan</div><p class="menu-description">Pilih makan malam sesuai selera, lalu lanjutkan berburu jajanan di sekitar Blok M. Ada pilihan makanan berat, street food, kopi, matcha, sampai dessert.</p><div class="menu-suggestions"><span class="menu-tag">Dinner</span><span class="menu-tag">Street food</span><span class="menu-tag">Dessert hunting</span><button class="menu-tag menu-action" type="button" data-open-popup="blokmModal">Buka destinasi Blok M ↗</button></div></div><span class="menu-index">07</span>
+   </article>
+   <article class="menu-row">
+    <div class="menu-time">19.00–TBA<span>08 · City lights stroll</span></div>
+    <div class="menu-info"><h3>Strolling Around City Lights</h3><div class="menu-place">Blok M · perjalanan pulang</div><p class="menu-description">Mulai jalan balik sambil menikmati suasana kota malam. Tidak perlu terburu-buru—nikmati lampu kota, suasana jalan, dan obrolan sepanjang perjalanan pulang.</p><div class="menu-suggestions"><span class="menu-tag">Night stroll</span><span class="menu-tag">City lights</span><span class="menu-tag">Take it slow ♡</span></div></div><span class="menu-index">08</span>
+   </article>
   </section>
-  <p class="menu-note"><strong>Catatan kecil:</strong> Jam di atas merupakan rundown rencana. Pilihan makanan dan minuman adalah inspirasi pesanan, bukan daftar menu resmi atau harga restoran. Jam operasional, ketersediaan menu, tiket museum/Monas, serta reservasi perlu dikonfirmasi sebelum hari kencan.</p>
+  <p class="menu-note"><strong>Little reminder:</strong> Jadwal perjalanan mengikuti waktu yang kamu tentukan. Estimasi perjalanan ke Grand Indonesia, Kurasu, dan Blok M dapat berubah karena lalu lintas. Pilihan rekomendasi di popup adalah alternatif—tidak wajib dikunjungi semuanya. Menu dan harga dapat berubah; cek tautan resmi atau konfirmasi ke tempatnya sebelum datang.</p>
  </section>
- <footer class="menu-footer">THE BEST PART OF THE DAY IS SPENDING IT WITH YOU<strong>With love, Bani ♡</strong></footer>
+
+ <footer class="menu-footer">FROM MORNING JOGGING TO CITY LIGHTS, A DAY TO REMEMBER<strong>With love, Bani ♡</strong></footer>
 </main>
+<div class="modal-overlay" id="giModal" hidden role="dialog" aria-modal="true" aria-labelledby="giModalTitle">
+ <div class="destination-modal">
+  <button class="modal-close" type="button" data-close-popup aria-label="Tutup">×</button>
+  <div class="modal-kicker">DESTINATION GUIDE · THAMRIN</div>
+  <h2 id="giModalTitle">Grand Indonesia</h2>
+  <p class="modal-intro">Pilihan tempat untuk istirahat, makan, ngopi, atau dessert selama window shopping.</p>
+  <div class="recommendation-list">
+   <article class="recommendation-card"><div class="recommendation-type">JAPANESE CAFÉ · EAST MALL, GROUND FLOOR</div><h3>Café Kissa</h3><p>Tempat bergaya Japanese café untuk makan santai dan menikmati makanan atau dessert. Contoh menu yang disebut pengunjung termasuk salmon pizza, nori combo fries, dan hibiscus lemon sorbet.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cafe+Kissa+Grand+Indonesia+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+   <article class="recommendation-card"><div class="recommendation-type">ALL-DAY DINING · EAST MALL, GROUND FLOOR</div><h3>Markette</h3><p>Alternatif untuk makan lebih mengenyangkan dengan pilihan hidangan bergaya western dan menu all-day dining.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Markette+Grand+Indonesia+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+   <article class="recommendation-card"><div class="recommendation-type">SPECIALTY COFFEE · WEST MALL, LEVEL 1</div><h3>Kurasu Coffee — Grand Indonesia</h3><p>Alternatif ngopi jika ingin tetap di dalam mall. Cabang ini berbeda dari tujuan utama kita, Kurasu Gunawarman.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kurasu+Coffee+Grand+Indonesia+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+   <article class="recommendation-card"><div class="recommendation-type">RESTAURANT & LOUNGE · EAST MALL, LEVEL 1</div><h3>Social House</h3><p>Pilihan untuk duduk lebih lama dengan suasana restoran dan menu internasional. Cocok sebagai alternatif makan atau tempat istirahat.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Social+House+Grand+Indonesia+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+  </div>
+  <p class="modal-footnote">Lokasi tenant dan ketersediaan menu dapat berubah. Cek direktori Grand Indonesia sebelum berkunjung.</p>
+  <a class="official-link" target="_blank" rel="noopener" href="https://www.grand-indonesia.com/">Buka direktori resmi Grand Indonesia ↗</a>
+ </div>
+</div>
+
+<div class="modal-overlay" id="kurasuModal" hidden role="dialog" aria-modal="true" aria-labelledby="kurasuModalTitle">
+ <div class="destination-modal">
+  <button class="modal-close" type="button" data-close-popup aria-label="Tutup">×</button>
+  <div class="modal-kicker">COFFEE DATE · SENOPATI</div>
+  <h2 id="kurasuModalTitle">Kurasu Gunawarman</h2>
+  <p class="modal-intro">Specialty coffee dengan pilihan kopi, matcha, dan minuman non-kopi. Pilih menu yang ingin dicoba saat coffee date kita.</p>
+  <div class="kurasu-address">Jl. Taman Gunawarman Barat No. 23, Selong, Kebayoran Baru, Jakarta Selatan.</div>
+  <div class="menu-category"><h3>Filter Coffee</h3><div class="menu-items"><span>Hand Drip Coffee</span><span>Today's Coffee</span></div></div>
+  <div class="menu-category"><h3>Espresso Based</h3><div class="menu-items"><span>Espresso</span><span>Black — hot / iced</span><span>White — hot / iced</span><span>Small White</span><span>Mocha — hot / iced</span></div></div>
+  <div class="menu-category"><h3>Matcha & Japanese Tea</h3><div class="menu-items"><span>Kurasu Signature Matcha Latte</span><span>Matcha Latte Espresso</span><span>Ceremonial Grade Matcha</span><span>Hojicha Latte</span></div></div>
+  <div class="menu-category"><h3>Non-Coffee & Refreshment</h3><div class="menu-items"><span>Chocolate</span><span>Chocolate Earl Grey</span><span>Matcha Yuzu Soda</span><span>Honey Ginger Lemonade</span><span>Cascara Cola</span></div></div>
+  <p class="modal-footnote">Daftar ini merupakan contoh pilihan menu Kurasu Indonesia dari publikasi menu yang tersedia online, bukan jaminan menu atau harga terkini khusus cabang Gunawarman. Seasonal menu dan stok dapat berubah.</p>
+  <div class="modal-actions"><a class="official-link" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1JB1P1f1l9bh4ezdw6IW7f3E0xjP-8pJv/view?usp=drive_link">Buka menu online Kurasu ↗</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kurasu+Gunawarman+Jakarta">Lihat Kurasu Gunawarman di Maps ↗</a></div>
+ </div>
+</div>
+
+<div class="modal-overlay" id="blokmModal" hidden role="dialog" aria-modal="true" aria-labelledby="blokmModalTitle">
+ <div class="destination-modal">
+  <button class="modal-close" type="button" data-close-popup aria-label="Tutup">×</button>
+  <div class="modal-kicker">DESTINATION GUIDE · JAKARTA SELATAN</div>
+  <h2 id="blokmModalTitle">Blok M Food & Snack Spots</h2>
+  <p class="modal-intro">Beberapa pilihan untuk makan malam, jajan, kopi, dan dessert di sekitar Melawai dan Blok M.</p>
+  <div class="recommendation-list">
+   <article class="recommendation-card"><div class="recommendation-type">LOCAL STREET FOOD · BULUNGAN</div><h3>Gultik Blok M Plaza — Pak Agus Budi</h3><p>Gulai tikungan khas Blok M dengan pilihan sate dan jajanan malam. Suasananya street food dan cocok untuk makan santai setelah sore.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gultik+Blok+M+Plaza+Pak+Agus+Budi+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+   <article class="recommendation-card"><div class="recommendation-type">CAFÉ & BISTRO · MELAWAI RAYA</div><h3>Mattea Social Space</h3><p>Tempat nongkrong dengan pilihan makanan dan minuman, cocok untuk duduk lebih santai sebelum atau sesudah berburu jajanan.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mattea+Social+Space+Blok+M+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+   <article class="recommendation-card"><div class="recommendation-type">MATCHA & BAKEHOUSE · MELAWAI</div><h3>Maru + Bodas</h3><p>Alternatif untuk matcha dan pastry jika ingin menambah satu dessert stop.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maru+Bodas+Matcha+Bakehouse+Blok+M+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+   <article class="recommendation-card"><div class="recommendation-type">CLASSIC NIGHT SNACK · BLOK M</div><h3>Roti Bakar Eddy</h3><p>Pilihan jajanan klasik untuk menutup malam dengan roti bakar dan menu comfort food.</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Roti+Bakar+Eddy+Blok+M+Jakarta">Lihat lokasi di Google Maps ↗</a></article>
+  </div>
+  <p class="modal-footnote">Jam buka dapat berbeda menurut hari dan tenant. Periksa informasi terbaru di Maps atau hubungi tempat sebelum datang.</p>
+ </div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -178,7 +284,28 @@ async function startMusic(){
 function stopMusic(){musicOn=false;if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(audioContext&&musicGain){musicGain.gain.cancelScheduledValues(audioContext.currentTime);musicGain.gain.setTargetAtTime(.0001,audioContext.currentTime,.18);}updateAudioButtons();}
 async function toggleMusic(){if(musicOn)stopMusic();else await startMusic();}
 document.getElementById("musicToggle").addEventListener("click",toggleMusic);
+
 document.getElementById("itineraryMusicToggle").addEventListener("click",toggleMusic);
+let activePopup=null;
+function openPopup(id){
+ const modal=document.getElementById(id);if(!modal)return;
+ if(activePopup)activePopup.hidden=true;
+ activePopup=modal;modal.hidden=false;document.body.style.overflow="hidden";
+ const close=modal.querySelector("[data-close-popup]");if(close)close.focus();
+}
+function closePopup(){
+ if(!activePopup)return;
+ activePopup.hidden=true;activePopup=null;document.body.style.overflow="";
+}
+document.querySelectorAll("[data-open-popup]").forEach(function(button){
+ button.addEventListener("click",function(){openPopup(button.getAttribute("data-open-popup"));});
+});
+document.querySelectorAll("[data-close-popup]").forEach(function(button){button.addEventListener("click",closePopup);});
+document.querySelectorAll(".modal-overlay").forEach(function(modal){
+ modal.addEventListener("click",function(event){if(event.target===modal)closePopup();});
+});
+document.addEventListener("keydown",function(event){if(event.key==="Escape")closePopup();});
+
 document.getElementById("openLetter").addEventListener("click",async()=>{await startMusic();envelope.hidden=true;proposal.hidden=false;});
 document.getElementById("acceptDate").addEventListener("click",async()=>{await startMusic();invite.style.display="none";itinerary.classList.add("visible");window.scrollTo({top:0,behavior:"smooth"});});
 document.getElementById("declineDate").addEventListener("click",()=>{envelope.hidden=true;proposal.hidden=true;declined.classList.add("visible");});
