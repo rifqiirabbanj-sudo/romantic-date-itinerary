@@ -172,8 +172,8 @@ function startScene(){
  const glow=new THREE.PointLight(0x617fa8,.75,22);glow.position.set(7,5,-5);scene.add(glow);
 
  const mat=function(color,roughness,metalness,emissive,intensity){
-  const opts={color:color,roughness:roughness===undefined?.75:roughness,metalness:metalness||0};
-  if(emissive){opts.emissive=emissive;opts.emissiveIntensity=intensity===undefined?.35:intensity;}
+  const opts={color:color,roughness:roughness===undefined ? .75 : roughness,metalness:metalness||0};
+  if(emissive){opts.emissive=emissive;opts.emissiveIntensity=intensity===undefined ? .35 : intensity;}
   return new THREE.MeshStandardMaterial(opts);
  };
  const M={
