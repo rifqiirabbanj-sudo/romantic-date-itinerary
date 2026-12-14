@@ -135,14 +135,102 @@ body.gate-active #appMain{display:none!important}
 .answer-summary b{display:block;margin-bottom:3px;color:#b87773;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
 .gate-unlock{font-size:13px;padding:15px 28px}
 @media(max-width:600px){#welcomeGate{padding:12px}.gate-screen{padding:25px 19px;border-radius:21px}.letter-actions{flex-direction:column}.letter-actions button{width:100%}.letter-question{font-size:20px}.answer-list{grid-template-columns:1fr}.quiz-bottom{align-items:stretch;flex-direction:column}.quiz-bottom .gate-primary{width:100%}.paper-top{font-size:7px}.answer-summary{grid-template-columns:1fr 1fr}}
+
+/* Unified pastel scrapbook theme: invitation, quiz, and 3D city belong together. */
+body:not(.gate-active){color-scheme:light;--bg:#f5eadc;--panel:#fff9ef;--panel2:#f8eee2;--line:#e4cfba;--ink:#684c3f;--muted:#977d6c;--gold:#c17a70;--rose:#d98582;--blue:#829eac;background:linear-gradient(145deg,#f8f0e5,#f1dfd3 55%,#eadfd3);color:#684c3f}
+body:not(.gate-active):before{opacity:.19;background-image:radial-gradient(#bb9277 .55px,transparent .55px);background-size:27px 27px}
+body:not(.gate-active) .top{color:#9e806d}
+body:not(.gate-active) .brand-mark{border-color:#d9a58f;color:#bd7773;box-shadow:0 0 18px #d5ad7820}
+body:not(.gate-active) h1,body:not(.gate-active) h2{color:#6e4b3d}
+body:not(.gate-active) h1 em{color:#c17b78}
+body:not(.gate-active) .intro,body:not(.gate-active) .hero-quote{color:#8d7465}
+body:not(.gate-active) .hero-quote{border-left-color:#dca59a}
+body:not(.gate-active) .eyebrow,body:not(.gate-active) .kicker{color:#bd7773}
+body:not(.gate-active) .pill{border-color:#e6d2bf;background:#fff8ed;color:#8c7060}
+body:not(.gate-active) .card{background:linear-gradient(145deg,#fffaf2,#f8eee2);border-color:#e6d1bd;box-shadow:0 18px 46px #96705718}
+body:not(.gate-active) .card-head h2{color:#68493d}
+body:not(.gate-active) .btn{border-color:#e5cfbb;background:#fff7eb;color:#785c4c}
+body:not(.gate-active) .btn:hover,body:not(.gate-active) .btn[aria-pressed=true]{border-color:#d28a83;background:#f9e4dd;color:#8f5654}
+body:not(.gate-active) .stage-wrap{border-color:#d7bba4;background:#e8d9c7;box-shadow:inset 0 0 0 5px #fff7ebaa}
+body:not(.gate-active) .stage-sheen{background:linear-gradient(180deg,#fff4de22,transparent 19%,transparent 82%,#76533c17)}
+body:not(.gate-active) .scene-label{background:#fff7ebed;border-color:#e2c7b0;color:#795b4a;box-shadow:0 4px 14px #694c3516}
+body:not(.gate-active) .scene-instruction{background:#fff7ebed;border-color:#e2c7b0;color:#806757}
+body:not(.gate-active) .map-time-pill{background:#fff4e6;border-color:#e4c5aa;color:#885f51}
+body:not(.gate-active) .stop-nav{background:#fff6e9f2;border-color:#e3c5ac;color:#805e4f;box-shadow:0 8px 22px #71543b22}
+body:not(.gate-active) .stop-nav-btn{color:#805e4f}
+body:not(.gate-active) .stop-nav-btn:hover:not(:disabled){background:#f4ddd4;color:#a55d60}
+body:not(.gate-active) #stepIndicator{color:#bd7471}
+body:not(.gate-active) .stop{border-color:transparent}
+body:not(.gate-active) .stop:hover{background:#fff3e5}
+body:not(.gate-active) .stop.active{background:#f8e5dc;border-color:#dba49a}
+body:not(.gate-active) .time{background:#f4e2d4;color:#b66c69}
+body:not(.gate-active) .stop.active .time{background:#d9827d;color:#fff}
+body:not(.gate-active) .stop-title{color:#705141}
+body:not(.gate-active) .place{color:#b7796e}
+body:not(.gate-active) .detail{color:#9c8472}
+body:not(.gate-active) .selected{background:linear-gradient(135deg,#f8e9dd,#fff8ee);border-color:#e5cdb7}
+body:not(.gate-active) .selected small,body:not(.gate-active) .selected .where{color:#b87970}
+body:not(.gate-active) .selected h3{color:#684b3d}
+body:not(.gate-active) .selected p,body:not(.gate-active) .note{color:#927b69}
+body:not(.gate-active) .love{background:#fff8ed;border-color:#e6d1bd;color:#8d7160}
+body:not(.gate-active) footer{color:#a78b77}
+body:not(.gate-active) .loader{background:#f8eee2;color:#805e4d}
+body:not(.gate-active) .loader small{color:#ad8f79}
+body:not(.gate-active) .map-time-pill{z-index:3}
+#welcomeGate .gate-screen{background:linear-gradient(145deg,#fffaf2,#f7e9dc);border-color:#e5cbb4;box-shadow:0 24px 76px #7d50301c}
+#welcomeGate .gate-screen:before{border-color:#dfc6b1}
+#welcomeGate .gate-title{color:#704c3e}
+.gate-audio{position:fixed;top:17px;right:18px;z-index:10002;border:1px solid #dfbfa9;border-radius:30px;background:#fff7e9eF;padding:9px 13px;color:#895f51;font:800 10px Inter,system-ui,sans-serif;box-shadow:0 5px 18px #75533a18;cursor:pointer}
+.gate-audio[aria-pressed="true"]{background:#f5ded7;border-color:#d9978c;color:#a85c5c}
+.envelope-art{width:224px;height:142px;margin:0 auto 24px;display:block;transform:rotate(-2deg);border:2px solid #d6a987;border-radius:16px;background:linear-gradient(145deg,#f7e3c9,#eac7a9);box-shadow:0 14px 30px #70452d20;overflow:hidden}
+.envelope-art:before{z-index:1;height:72px;background:linear-gradient(145deg,#fbead5,#e7c5a5);filter:drop-shadow(0 2px 2px #8d65452a)}
+.envelope-art:after{z-index:2;height:72px;background:linear-gradient(135deg,#f5ddc1,#e2b998);filter:drop-shadow(0 -2px 2px #9b6d4b18)}
+.envelope-mark{z-index:4;top:17px;left:0;right:0;text-align:center;font-size:39px;color:#92694f}
+.envelope-text{z-index:5;left:0;right:0;bottom:31px;text-align:center;font-size:10px;letter-spacing:.18em;font-weight:900;color:#8d624c;text-shadow:0 1px #fff6}
+.envelope-stamp{z-index:6;bottom:5px;left:calc(50% - 17px);width:34px;height:34px;font-size:19px}
+.letter-art{position:relative;z-index:1;width:min(100%,225px);margin:10px auto 8px}
+.chibi-illustration{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 7px #936b4d18)}
+.quiz-screen{padding:clamp(23px,4vw,42px);background:linear-gradient(145deg,#fffaf0,#f7e5d7)}
+.quiz-title{color:#704c3e}
+.quiz-helper{color:#947967}
+.quiz-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.72fr);gap:18px;align-items:center;margin-top:18px}
+.quiz-main{min-width:0}
+.quiz-visual{position:relative;min-width:0;padding:10px}
+.quiz-scene-card{position:relative;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;padding:12px 10px 14px;overflow:hidden;border:1px solid #e6c8b0;border-radius:20px;background:linear-gradient(160deg,#f7dfcc,#fff0df 58%,#f3d9ce);box-shadow:0 10px 24px #9d725322}
+.quiz-scene-card:before{content:"";position:absolute;left:-35px;top:-58px;width:145px;height:145px;border-radius:50%;background:#fff5dcaa}
+.quiz-scene-card:after{content:"";position:absolute;right:-33px;bottom:-50px;width:130px;height:130px;border-radius:50%;background:#e7b6a533}
+.quiz-scene-skyline{position:absolute;left:8px;right:8px;top:45px;height:44px;display:flex;align-items:end;justify-content:center;gap:5px;opacity:.43}
+.quiz-scene-skyline span{display:block;width:19px;height:27px;background:#b5a49a;border-radius:4px 4px 0 0}
+.quiz-scene-skyline span:nth-child(2){height:38px;width:23px;background:#91a4a3}
+.quiz-scene-skyline span:nth-child(3){height:32px;width:18px;background:#d19a79}
+.quiz-scene-skyline span:nth-child(4){height:23px;width:26px;background:#b7a18d}
+.quiz-scene-skyline i{position:relative;width:7px;height:43px;border-radius:4px;background:#c7a26f}
+.quiz-scene-skyline i:before{content:"";position:absolute;left:-5px;top:-6px;width:17px;height:7px;border-radius:50%;background:#d2a25e}
+.quiz-scene-icon{position:relative;z-index:1;align-self:flex-end;padding:6px 10px;border-radius:30px;background:#fffaf0cc;border:1px solid #e7ccb5;font-size:23px;box-shadow:0 3px 10px #81583a13}
+.quiz-scene-card .chibi-illustration{position:relative;z-index:1;width:100%;max-width:220px;margin:auto}
+.quiz-scene-caption{position:relative;z-index:2;padding:7px 12px;border:1px solid #e8cdb8;border-radius:25px;background:#fff8eb;color:#976c5c;font:italic 12px Georgia,serif;text-align:center}
+.quiz-sticker{position:absolute;z-index:3;color:#d98680;text-shadow:0 2px #fff8;font:26px Georgia,serif}
+.sticker-heart{right:0;top:16px}.sticker-star{left:0;bottom:12px;color:#d7a85f}
+.quiz-progress i{background:#ecdccf}
+.quiz-progress i.active,.quiz-progress i.done{background:#dc8a84}
+.question-count{color:#be7772}
+.question-title{color:#6e4c3f}
+.answer-choice{border-color:#e5cbb7;background:#fff8ed;color:#785e4f}
+.answer-choice:hover{border-color:#dca096;background:#fff0e6}
+.answer-choice.selected{border-color:#d37e7b;background:#f8e2dd;color:#98585a;box-shadow:inset 0 0 0 1px #e4a39b}
+#answerHint{color:#b0927e}
+.quiz-bottom .gate-primary{background:linear-gradient(135deg,#e78e88,#c9646e)}
+@media(max-width:700px){.quiz-layout{grid-template-columns:1fr}.quiz-visual{max-width:260px;width:100%;margin:0 auto;padding:3px}.quiz-scene-card{min-height:175px}.quiz-scene-skyline{top:30px}.quiz-scene-card .chibi-illustration{max-width:170px}.quiz-main{order:1}.quiz-visual{order:0}.letter-art{max-width:180px}}
+@media(max-width:600px){.gate-audio{top:8px;right:8px;font-size:9px;padding:7px 10px}.envelope-art{width:206px;height:132px}.envelope-text{bottom:29px;font-size:9px}}
 </style>
 </head>
 <body class="gate-active">
 <section id="welcomeGate" aria-live="polite">
+ <button class="gate-audio" id="gateSoundToggle" type="button" aria-pressed="true">♫ Musik: On</button>
  <div class="gate-sparkle sparkle-one">♡</div><div class="gate-sparkle sparkle-two">✦</div>
  <div class="gate-wrap">
   <section class="gate-screen" id="gateEnvelope">
-   <div class="envelope-art"><div class="envelope-stamp">♡</div><div class="envelope-mark">✉</div><div class="envelope-text">UNTUK NAZHIFA</div></div>
+   <div class="envelope-art" aria-label="Amplop surat untuk Nazhifa"><div class="envelope-mark">✉</div><div class="envelope-text">UNTUK NAZHIFA ♡</div><div class="envelope-stamp">♡</div></div>
    <div class="gate-eyebrow">A LITTLE LETTER, JUST FOR YOU</div>
    <h1 class="gate-title">Ada surat kecil<br><em>untukmu, Nazhifa.</em></h1>
    <p class="gate-copy">Aku punya satu rencana sederhana. Tapi sebelum kamu melihatnya, ada surat yang ingin kusampaikan lebih dulu.</p>
@@ -152,7 +240,51 @@ body.gate-active #appMain{display:none!important}
 
   <section class="gate-screen" id="gateProposal" hidden>
    <div class="paper-top"><span>✦ SURAT UNTUK NAZHIFA ✦</span><span>14 · 12 · 2026</span></div>
-   <div class="letter-heart">♡</div>
+   <div class="letter-art"><svg class="chibi-illustration" viewBox="0 0 260 190" role="img" aria-label="Ilustrasi kartun Bani dan Nazhifa bergandengan tangan">
+ <defs>
+  <linearGradient id="chibiSky" x2="0" y2="1"><stop stop-color="#f7d9cc"/><stop offset="1" stop-color="#fff2df"/></linearGradient>
+  <linearGradient id="chibiYellow" x2="0" y2="1"><stop stop-color="#f7cf78"/><stop offset="1" stop-color="#df9d42"/></linearGradient>
+  <linearGradient id="chibiWhite" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#e7dfd5"/></linearGradient>
+ </defs>
+ <ellipse cx="130" cy="174" rx="91" ry="11" fill="#b77f6a" opacity=".16"/>
+ <circle cx="130" cy="84" r="78" fill="url(#chibiSky)" opacity=".62"/>
+ <path d="M22 141 L34 125 44 141 58 117 70 141 86 130 96 145 167 145 179 128 191 145 205 123 218 145 239 133 247 150 13 150Z" fill="#d6c7b6" opacity=".4"/>
+ <!-- Bani: yellow shirt, white trousers and soft dark hairstyle -->
+ <path d="M42 163 Q38 141 51 124 L92 124 Q106 141 103 164 L96 171 46 171Z" fill="url(#chibiWhite)"/>
+ <path d="M48 124 Q65 111 91 122 L103 152 88 159 78 144 70 163 46 157Z" fill="url(#chibiYellow)" stroke="#cc9349" stroke-width="2"/>
+ <path d="M57 150 Q45 158 60 166" fill="none" stroke="#e6b35b" stroke-width="12" stroke-linecap="round"/>
+ <path d="M95 146 Q105 139 119 147" fill="none" stroke="#e5ae58" stroke-width="12" stroke-linecap="round"/>
+ <rect x="48" y="162" width="19" height="18" rx="7" fill="#fffdf8"/><rect x="76" y="162" width="19" height="18" rx="7" fill="#fffdf8"/>
+ <ellipse cx="70" cy="75" rx="34" ry="36" fill="#f0bd9d"/>
+ <path d="M37 78 Q31 42 63 35 Q92 30 103 59 L100 72 Q88 59 79 57 Q60 71 42 63Z" fill="#362b28"/>
+ <path d="M39 59 Q46 34 67 34 Q82 29 94 43 Q78 37 68 48 Q55 57 39 59Z" fill="#51403a"/>
+ <ellipse cx="58" cy="78" rx="5.2" ry="7.5" fill="#302528"/><ellipse cx="81" cy="78" rx="5.2" ry="7.5" fill="#302528"/>
+ <circle cx="59" cy="75" r="1.9" fill="#fff"/><circle cx="82" cy="75" r="1.9" fill="#fff"/>
+ <ellipse cx="49" cy="92" rx="7" ry="4.4" fill="#ed9d91" opacity=".65"/><ellipse cx="90" cy="92" rx="7" ry="4.4" fill="#ed9d91" opacity=".65"/>
+ <path d="M64 98 Q70 104 77 98" fill="none" stroke="#a35b57" stroke-width="2.4" stroke-linecap="round"/>
+ <!-- Nazhifa: modest white hijab, yellow top, flowing white skirt -->
+ <path d="M146 130 Q151 112 178 112 Q207 112 214 137 L223 173 141 173Z" fill="url(#chibiWhite)"/>
+ <path d="M153 122 Q178 111 202 124 L210 151 196 158 179 144 160 158 145 145Z" fill="url(#chibiYellow)" stroke="#d5a75d" stroke-width="2"/>
+ <path d="M150 147 Q135 139 124 148" fill="none" stroke="#e7b45e" stroke-width="12" stroke-linecap="round"/>
+ <path d="M204 143 Q212 139 219 145" fill="none" stroke="#e7b45e" stroke-width="12" stroke-linecap="round"/>
+ <path d="M142 172 Q179 162 221 172 L225 180 136 180Z" fill="#fffdf9"/>
+ <path d="M140 78 Q139 34 177 29 Q216 35 217 83 L215 128 Q203 146 178 147 Q147 141 137 120Z" fill="#e9e4dc" stroke="#d4c8bb" stroke-width="2"/>
+ <path d="M146 78 Q146 46 176 42 Q207 43 210 79 L206 111 Q197 126 178 129 Q157 125 148 109Z" fill="#f3c6a8"/>
+ <path d="M143 84 Q139 42 173 32 Q203 29 216 66 Q215 84 208 94 Q199 77 189 66 Q170 75 149 68Z" fill="#fffdf8" stroke="#e7ded3" stroke-width="2"/>
+ <path d="M145 95 Q142 122 165 137 L181 146 156 144 Q132 127 137 101Z" fill="#fffdf8" stroke="#e7ded3" stroke-width="2"/>
+ <ellipse cx="164" cy="83" rx="5.3" ry="7.5" fill="#302528"/><ellipse cx="190" cy="83" rx="5.3" ry="7.5" fill="#302528"/>
+ <circle cx="165" cy="80" r="1.9" fill="#fff"/><circle cx="191" cy="80" r="1.9" fill="#fff"/>
+ <ellipse cx="155" cy="97" rx="7" ry="4.2" fill="#ed9d91" opacity=".65"/><ellipse cx="199" cy="97" rx="7" ry="4.2" fill="#ed9d91" opacity=".65"/>
+ <path d="M171 104 Q178 111 185 104" fill="none" stroke="#a35b57" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M202 128 Q210 119 216 127" fill="none" stroke="#d3b96d" stroke-width="2.5" stroke-linecap="round"/>
+ <circle cx="213" cy="120" r="3.2" fill="#a8b97d"/><circle cx="219" cy="124" r="3" fill="#fff"/>
+ <!-- Joined hands -->
+ <path d="M106 145 Q116 139 128 147 L139 146" fill="none" stroke="#e6b15e" stroke-width="11" stroke-linecap="round"/>
+ <path d="M120 147 Q128 140 137 147" fill="none" stroke="#f0c1a2" stroke-width="10" stroke-linecap="round"/>
+ <path d="M21 45 Q29 28 37 45 Q45 29 53 45 Q53 57 37 67 Q21 57 21 45Z" fill="#e88985" opacity=".7"/>
+ <path d="M226 32 Q231 23 237 32 Q244 24 249 32 Q249 41 237 48 Q226 41 226 32Z" fill="#e88985" opacity=".7"/>
+</svg></div>
+ <div class="letter-heart">♡</div>
    <p class="letter-greeting">Hai, Nazhifa.</p>
    <p class="letter-body">Aku ingin mengajakmu menghabiskan satu hari bersama. Kita bisa menjelajahi Jakarta, mengunjungi tempat-tempat yang seru, mencicipi makanan enak, mengambil foto, dan membuat cerita kecil yang bisa kita ingat nanti.</p>
    <div class="letter-question">Apakah kamu mau menghabiskan waktu kamu seharian bersamaku?</div>
@@ -173,16 +305,72 @@ body.gate-active #appMain{display:none!important}
   </section>
 
   <section class="gate-screen quiz-screen" id="gateQuiz" hidden>
-   <div class="paper-top"><span>✦ SEBELUM KITA BERANGKAT ✦</span><span id="quizCount">01 / 05</span></div>
-   <div class="quiz-progress" id="quizProgress"><i class="active"></i><i></i><i></i><i></i><i></i></div>
-   <div class="gate-eyebrow">FIVE LITTLE QUESTIONS</div>
-   <h2 class="quiz-title">Biar aku tahu hari seperti apa yang kamu suka.</h2>
-   <p class="quiz-helper">Tidak ada jawaban benar atau salah. Pilih yang paling kamu suka, ya. ♡</p>
+ <div class="paper-top"><span>✦ SEBELUM KITA BERANGKAT ✦</span><span id="quizCount">01 / 05</span></div>
+ <div class="quiz-progress" id="quizProgress"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+ <div class="gate-eyebrow">FIVE LITTLE QUESTIONS</div>
+ <h2 class="quiz-title">Biar aku tahu hari seperti apa yang kamu suka.</h2>
+ <p class="quiz-helper">Tidak ada jawaban benar atau salah. Pilih yang paling kamu suka, ya. ♡</p>
+ <div class="quiz-layout">
+  <div class="quiz-main">
    <div class="question-count" id="questionCount">PERTANYAAN 1 DARI 5</div>
    <h3 class="question-title" id="questionTitle"></h3>
    <div class="answer-list" id="answerList"></div>
    <div class="quiz-bottom"><span id="answerHint">Pilih satu jawaban untuk melanjutkan.</span><button class="gate-primary" id="nextQuestion" type="button" disabled>Selanjutnya →</button></div>
-  </section>
+  </div>
+  <aside class="quiz-visual">
+   <div class="quiz-scene-card" id="quizSceneCard">
+    <div class="quiz-scene-skyline"><span></span><span></span><span></span><span></span><i></i></div>
+    <div class="quiz-scene-icon" id="quizSceneIcon">☕</div>
+    <svg class="chibi-illustration" viewBox="0 0 260 190" role="img" aria-label="Ilustrasi kartun Bani dan Nazhifa bergandengan tangan">
+ <defs>
+  <linearGradient id="chibiSky" x2="0" y2="1"><stop stop-color="#f7d9cc"/><stop offset="1" stop-color="#fff2df"/></linearGradient>
+  <linearGradient id="chibiYellow" x2="0" y2="1"><stop stop-color="#f7cf78"/><stop offset="1" stop-color="#df9d42"/></linearGradient>
+  <linearGradient id="chibiWhite" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#e7dfd5"/></linearGradient>
+ </defs>
+ <ellipse cx="130" cy="174" rx="91" ry="11" fill="#b77f6a" opacity=".16"/>
+ <circle cx="130" cy="84" r="78" fill="url(#chibiSky)" opacity=".62"/>
+ <path d="M22 141 L34 125 44 141 58 117 70 141 86 130 96 145 167 145 179 128 191 145 205 123 218 145 239 133 247 150 13 150Z" fill="#d6c7b6" opacity=".4"/>
+ <!-- Bani: yellow shirt, white trousers and soft dark hairstyle -->
+ <path d="M42 163 Q38 141 51 124 L92 124 Q106 141 103 164 L96 171 46 171Z" fill="url(#chibiWhite)"/>
+ <path d="M48 124 Q65 111 91 122 L103 152 88 159 78 144 70 163 46 157Z" fill="url(#chibiYellow)" stroke="#cc9349" stroke-width="2"/>
+ <path d="M57 150 Q45 158 60 166" fill="none" stroke="#e6b35b" stroke-width="12" stroke-linecap="round"/>
+ <path d="M95 146 Q105 139 119 147" fill="none" stroke="#e5ae58" stroke-width="12" stroke-linecap="round"/>
+ <rect x="48" y="162" width="19" height="18" rx="7" fill="#fffdf8"/><rect x="76" y="162" width="19" height="18" rx="7" fill="#fffdf8"/>
+ <ellipse cx="70" cy="75" rx="34" ry="36" fill="#f0bd9d"/>
+ <path d="M37 78 Q31 42 63 35 Q92 30 103 59 L100 72 Q88 59 79 57 Q60 71 42 63Z" fill="#362b28"/>
+ <path d="M39 59 Q46 34 67 34 Q82 29 94 43 Q78 37 68 48 Q55 57 39 59Z" fill="#51403a"/>
+ <ellipse cx="58" cy="78" rx="5.2" ry="7.5" fill="#302528"/><ellipse cx="81" cy="78" rx="5.2" ry="7.5" fill="#302528"/>
+ <circle cx="59" cy="75" r="1.9" fill="#fff"/><circle cx="82" cy="75" r="1.9" fill="#fff"/>
+ <ellipse cx="49" cy="92" rx="7" ry="4.4" fill="#ed9d91" opacity=".65"/><ellipse cx="90" cy="92" rx="7" ry="4.4" fill="#ed9d91" opacity=".65"/>
+ <path d="M64 98 Q70 104 77 98" fill="none" stroke="#a35b57" stroke-width="2.4" stroke-linecap="round"/>
+ <!-- Nazhifa: modest white hijab, yellow top, flowing white skirt -->
+ <path d="M146 130 Q151 112 178 112 Q207 112 214 137 L223 173 141 173Z" fill="url(#chibiWhite)"/>
+ <path d="M153 122 Q178 111 202 124 L210 151 196 158 179 144 160 158 145 145Z" fill="url(#chibiYellow)" stroke="#d5a75d" stroke-width="2"/>
+ <path d="M150 147 Q135 139 124 148" fill="none" stroke="#e7b45e" stroke-width="12" stroke-linecap="round"/>
+ <path d="M204 143 Q212 139 219 145" fill="none" stroke="#e7b45e" stroke-width="12" stroke-linecap="round"/>
+ <path d="M142 172 Q179 162 221 172 L225 180 136 180Z" fill="#fffdf9"/>
+ <path d="M140 78 Q139 34 177 29 Q216 35 217 83 L215 128 Q203 146 178 147 Q147 141 137 120Z" fill="#e9e4dc" stroke="#d4c8bb" stroke-width="2"/>
+ <path d="M146 78 Q146 46 176 42 Q207 43 210 79 L206 111 Q197 126 178 129 Q157 125 148 109Z" fill="#f3c6a8"/>
+ <path d="M143 84 Q139 42 173 32 Q203 29 216 66 Q215 84 208 94 Q199 77 189 66 Q170 75 149 68Z" fill="#fffdf8" stroke="#e7ded3" stroke-width="2"/>
+ <path d="M145 95 Q142 122 165 137 L181 146 156 144 Q132 127 137 101Z" fill="#fffdf8" stroke="#e7ded3" stroke-width="2"/>
+ <ellipse cx="164" cy="83" rx="5.3" ry="7.5" fill="#302528"/><ellipse cx="190" cy="83" rx="5.3" ry="7.5" fill="#302528"/>
+ <circle cx="165" cy="80" r="1.9" fill="#fff"/><circle cx="191" cy="80" r="1.9" fill="#fff"/>
+ <ellipse cx="155" cy="97" rx="7" ry="4.2" fill="#ed9d91" opacity=".65"/><ellipse cx="199" cy="97" rx="7" ry="4.2" fill="#ed9d91" opacity=".65"/>
+ <path d="M171 104 Q178 111 185 104" fill="none" stroke="#a35b57" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M202 128 Q210 119 216 127" fill="none" stroke="#d3b96d" stroke-width="2.5" stroke-linecap="round"/>
+ <circle cx="213" cy="120" r="3.2" fill="#a8b97d"/><circle cx="219" cy="124" r="3" fill="#fff"/>
+ <!-- Joined hands -->
+ <path d="M106 145 Q116 139 128 147 L139 146" fill="none" stroke="#e6b15e" stroke-width="11" stroke-linecap="round"/>
+ <path d="M120 147 Q128 140 137 147" fill="none" stroke="#f0c1a2" stroke-width="10" stroke-linecap="round"/>
+ <path d="M21 45 Q29 28 37 45 Q45 29 53 45 Q53 57 37 67 Q21 57 21 45Z" fill="#e88985" opacity=".7"/>
+ <path d="M226 32 Q231 23 237 32 Q244 24 249 32 Q249 41 237 48 Q226 41 226 32Z" fill="#e88985" opacity=".7"/>
+</svg>
+    <div class="quiz-scene-caption" id="quizSceneCaption">Sarapan manis di Menteng</div>
+   </div>
+   <div class="quiz-sticker sticker-heart">♡</div><div class="quiz-sticker sticker-star">✦</div>
+  </aside>
+ </div>
+</section>
 
   <section class="gate-screen" id="gateComplete" hidden>
    <div class="complete-seal">♥</div>
@@ -208,7 +396,7 @@ body.gate-active #appMain{display:none!important}
 </header>
 <section class="layout">
 <article class="card">
-<div class="card-head"><div><div class="kicker">a little 3D model of our city</div><h2>Jakarta 3D landmark map</h2></div><div class="actions"><button class="btn" id="soundToggle" aria-pressed="false">♫ Sound: Off</button><button class="btn" id="rotate" aria-pressed="true">◉ Auto orbit</button><button class="btn" id="reset">↺ Reset camera</button><button class="btn" id="full">⛶ Fullscreen</button></div></div>
+<div class="card-head"><div><div class="kicker">a little 3D model of our city</div><h2>Jakarta 3D landmark map</h2></div><div class="actions"><button class="btn" id="soundToggle" aria-pressed="true">♫ Musik: On</button><button class="btn" id="rotate" aria-pressed="true">◉ Auto orbit</button><button class="btn" id="reset">↺ Reset camera</button><button class="btn" id="full">⛶ Fullscreen</button></div></div>
 <div class="stage-wrap" id="stageWrap">
 <canvas id="scene3d" aria-label="Peta 3D Jakarta dengan karakter kartun Nazhifa dan Bani berjalan bergandengan tangan"></canvas>
 <div class="loader" id="loader">Menyiapkan kota kecil kita…<small>building the night scene · loading 3D</small></div>
@@ -240,11 +428,11 @@ body.gate-active #appMain{display:none!important}
 "use strict";
 
 const quizQuestions=[
- {title:"Kalau kita mulai hari, suasana seperti apa yang kamu suka?",answers:["Kopi dan sarapan santai ☕","Matcha atau teh hangat 🍵","Jalan pagi cari camilan 🥐","Apa saja, asal sama kamu ♡"]},
- {title:"Saat jalan-jalan, tempat seperti apa yang paling kamu suka?",answers:["Bangunan klasik dan Kota Tua 🏛️","Museum dan cerita sejarah 📚","Taman, landmark, dan foto-foto 📸","Mall dan tempat yang nyaman 🛍️"]},
- {title:"Kalau waktunya makan, kamu paling ingin apa?",answers:["Makanan Indonesia 🍚","Pasta atau makanan western 🍝","Café dan dessert manis 🍰","Aku ikut pilihanmu ♡"]},
- {title:"Menjelang sore, kegiatan mana yang paling kamu pilih?",answers:["Menikmati sunset dan foto berdua 🌇","Window shopping santai 🛍️","Jalan-jalan sambil ngobrol 🌿","Cari minuman dan camilan 🧋"]},
- {title:"Bagaimana cara paling menyenangkan untuk menutup hari?",answers:["Dinner romantis 🕯️","Dessert dan minuman manis 🍨","Menikmati lampu kota malam 🌃","Yang penting pulang dengan senyum ♡"]}
+ {title:"Kalau kita mulai hari, suasana seperti apa yang kamu suka?",visualIcon:"☕🥐",visualCaption:"Sarapan manis di Menteng",answers:["Kopi dan sarapan santai ☕","Matcha atau teh hangat 🍵","Jalan pagi cari camilan 🥐","Apa saja, asal sama kamu ♡"]},
+ {title:"Saat jalan-jalan, tempat seperti apa yang paling kamu suka?",visualIcon:"🏛️📸",visualCaption:"Menjelajahi Kota Tua",answers:["Bangunan klasik dan Kota Tua 🏛️","Museum dan cerita sejarah 📚","Taman, landmark, dan foto-foto 📸","Mall dan tempat yang nyaman 🛍️"]},
+ {title:"Kalau waktunya makan, kamu paling ingin apa?",visualIcon:"🍽️🍰",visualCaption:"Mencari makanan favorit",answers:["Makanan Indonesia 🍚","Pasta atau makanan western 🍝","Café dan dessert manis 🍰","Aku ikut pilihanmu ♡"]},
+ {title:"Menjelang sore, kegiatan mana yang paling kamu pilih?",visualIcon:"🌇💗",visualCaption:"Menikmati senja berdua",answers:["Menikmati sunset dan foto berdua 🌇","Window shopping santai 🛍️","Jalan-jalan sambil ngobrol 🌿","Cari minuman dan camilan 🧋"]},
+ {title:"Bagaimana cara paling menyenangkan untuk menutup hari?",visualIcon:"🕯️🌃",visualCaption:"Menutup hari dengan hangat",answers:["Dinner romantis 🕯️","Dessert dan minuman manis 🍨","Menikmati lampu kota malam 🌃","Yang penting pulang dengan senyum ♡"]}
 ];
 const quizAnswers=Array(5).fill(null);
 let quizIndex=0;
@@ -260,6 +448,8 @@ function renderQuestion(){
  document.getElementById("quizCount").textContent=String(quizIndex+1).padStart(2,"0")+" / 05";
  document.getElementById("questionCount").textContent="PERTANYAAN "+(quizIndex+1)+" DARI 5";
  document.getElementById("questionTitle").textContent=q.title;
+ document.getElementById("quizSceneIcon").textContent=q.visualIcon;
+ document.getElementById("quizSceneCaption").textContent=q.visualCaption;
  document.getElementById("answerHint").textContent="Pilih satu jawaban untuk melanjutkan.";
  const progress=document.querySelectorAll("#quizProgress i");
  progress.forEach(function(dot,i){dot.classList.toggle("active",i===quizIndex);dot.classList.toggle("done",i<quizIndex);});
@@ -335,15 +525,12 @@ stops.forEach(function(s,i){
  li.addEventListener("click",pick);li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
  timeline.appendChild(li);
 });
-let audioContext=null,musicBus=null,musicTimer=null,soundEnabled=false,musicPhrase=0;
+let audioContext=null,musicBus=null,musicTimer=null,soundEnabled=false,musicPhrase=0,audioUnlocked=false;
 function getAudioContext(){
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
  if(!AudioContextClass)throw new Error("Browser ini belum mendukung Web Audio");
  if(!audioContext)audioContext=new AudioContextClass();
- if(audioContext.state==="suspended")audioContext.resume();
- if(!musicBus){
-  musicBus=audioContext.createGain();musicBus.gain.value=.62;musicBus.connect(audioContext.destination);
- }
+ if(!musicBus){musicBus=audioContext.createGain();musicBus.gain.value=.52;musicBus.connect(audioContext.destination);}
  return audioContext;
 }
 function softNote(freq,when,duration,volume,wave){
@@ -352,46 +539,53 @@ function softNote(freq,when,duration,volume,wave){
  gain.gain.setValueAtTime(.0001,when);
  gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),when+.22);
  gain.gain.setTargetAtTime(.0001,when+Math.max(.25,duration-.25),.38);
- osc.connect(gain);gain.connect(musicBus);
- osc.start(when);osc.stop(when+duration+.5);
+ osc.connect(gain);gain.connect(musicBus);osc.start(when);osc.stop(when+duration+.5);
 }
 function playMusicPhrase(){
- if(!soundEnabled||!audioContext)return;
+ if(!soundEnabled||!audioContext||audioContext.state!=="running")return;
  const now=audioContext.currentTime+.08;
- const patterns=[[261.63,329.63,392.00,329.63],[220.00,293.66,369.99,293.66],[246.94,329.63,392.00,329.63],[196.00,293.66,349.23,293.66]];
+ const patterns=[[261.63,329.63,392,329.63],[220,293.66,369.99,293.66],[246.94,329.63,392,329.63],[196,293.66,349.23,293.66]];
  const phrase=patterns[musicPhrase%patterns.length];musicPhrase++;
  phrase.forEach(function(freq,i){softNote(freq,now+i*.72,2.1,.022,"sine");});
- softNote(phrase[0]/2,now,3.0,.014,"triangle");
+ softNote(phrase[0]/2,now,3,.014,"triangle");
 }
 function playMoveChime(){
- if(!soundEnabled||!audioContext)return;
- const now=audioContext.currentTime+.02;
- softNote(659.25,now,.78,.045,"sine");
- softNote(880,now+.13,.95,.032,"sine");
+ if(!soundEnabled||!audioContext||audioContext.state!=="running")return;
+ const now=audioContext.currentTime+.02;softNote(659.25,now,.78,.045,"sine");softNote(880,now+.13,.95,.032,"sine");
 }
-function toggleSound(){
- const button=document.getElementById("soundToggle");
+function updateSoundButtons(){
+ const labels=soundEnabled?"♫ Musik: On":"♫ Musik: Off";
+ ["gateSoundToggle","soundToggle"].forEach(function(id){
+  const button=document.getElementById(id);if(button){button.textContent=labels;button.setAttribute("aria-pressed",String(soundEnabled));}
+ });
+}
+async function startSound(){
  try{
-  getAudioContext();
-  soundEnabled=!soundEnabled;
-  if(soundEnabled){
-   musicBus.gain.cancelScheduledValues(audioContext.currentTime);
-   musicBus.gain.setTargetAtTime(.62,audioContext.currentTime,.2);
-   button.textContent="♫ Sound: On";button.setAttribute("aria-pressed","true");
-   playMusicPhrase();musicTimer=window.setInterval(playMusicPhrase,3100);
-   playMoveChime();
-  }else{
-   if(musicTimer){window.clearInterval(musicTimer);musicTimer=null;}
-   musicBus.gain.cancelScheduledValues(audioContext.currentTime);
-   musicBus.gain.setTargetAtTime(.0001,audioContext.currentTime,.16);
-   button.textContent="♫ Sound: Off";button.setAttribute("aria-pressed","false");
+  const ctx=getAudioContext();
+  soundEnabled=true;updateSoundButtons();
+  if(ctx.state!=="running")await ctx.resume();
+  if(ctx.state==="running"){
+   audioUnlocked=true;
+   musicBus.gain.cancelScheduledValues(ctx.currentTime);musicBus.gain.setTargetAtTime(.52,ctx.currentTime,.18);
+   if(!musicTimer){playMusicPhrase();musicTimer=window.setInterval(playMusicPhrase,3100);}
   }
- }catch(error){
-  console.warn("Audio is unavailable:",error);
-  button.textContent="♫ Sound unavailable";button.disabled=true;
- }
+  return true;
+ }catch(error){console.warn("Autoplay ditahan browser; musik akan dimulai setelah interaksi.",error);return false;}
+}
+function stopSound(){
+ soundEnabled=false;
+ if(musicTimer){window.clearInterval(musicTimer);musicTimer=null;}
+ if(audioContext&&musicBus){musicBus.gain.cancelScheduledValues(audioContext.currentTime);musicBus.gain.setTargetAtTime(.0001,audioContext.currentTime,.16);}
+ updateSoundButtons();
+}
+async function toggleSound(){
+ if(soundEnabled)stopSound();else await startSound();
 }
 document.getElementById("soundToggle").addEventListener("click",toggleSound);
+document.getElementById("gateSoundToggle").addEventListener("click",toggleSound);
+document.getElementById("openLetter").addEventListener("click",function(){startSound();showGateScreen("gateProposal");});
+document.addEventListener("pointerdown",function(){if(soundEnabled)startSound();},{once:true});
+try{startSound();}catch(error){console.info("Sound will start after the first interaction.",error);}
 function updatePanel(i){
  active=i;
  document.querySelectorAll(".stop").forEach(function(el,j){el.classList.toggle("active",j===i);});
@@ -429,25 +623,25 @@ async function loadThree(){
 async function startScene(){
  const canvas=document.getElementById("scene3d");
  const scene=new THREE.Scene();
- scene.background=new THREE.Color(0x090f1c);
- scene.fog=new THREE.Fog(0x090f1c,19,38);
+ scene.background=new THREE.Color(0xd7e6ea);
+ scene.fog=new THREE.Fog(0xd7e6ea,22,44);
  const camera=new THREE.PerspectiveCamera(37,1,.1,100);
  camera.position.set(13,18,16);
  const renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.outputEncoding=THREE.sRGBEncoding;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  const controls=new THREE.OrbitControls(camera,renderer.domElement);
  controls.enableDamping=true;controls.dampingFactor=.065;controls.target.set(0,.45,0);
  controls.minDistance=11;controls.maxDistance=31;controls.maxPolarAngle=Math.PI*.48;
  controls.autoRotate=true;controls.autoRotateSpeed=.38;
 
- const hemi=new THREE.HemisphereLight(0x91a7c4,0x14101c,.78);scene.add(hemi);
- const ambient=new THREE.AmbientLight(0x5d6981,.28);scene.add(ambient);
- const moon=new THREE.DirectionalLight(0x90a9d0,1.65);moon.position.set(-7,14,-9);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);moon.shadow.camera.left=-14;moon.shadow.camera.right=14;moon.shadow.camera.top=14;moon.shadow.camera.bottom=-14;scene.add(moon);
- const warm=new THREE.PointLight(0xc58b5c,1.15,20);warm.position.set(-6,6,5);scene.add(warm);
- const glow=new THREE.PointLight(0x617fa8,.75,22);glow.position.set(7,5,-5);scene.add(glow);
+ const hemi=new THREE.HemisphereLight(0xffedda,0x879775,1.42);scene.add(hemi);
+ const ambient=new THREE.AmbientLight(0xffead8,.55);scene.add(ambient);
+ const moon=new THREE.DirectionalLight(0xffe1b6,2.15);moon.position.set(-7,14,-9);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);moon.shadow.camera.left=-14;moon.shadow.camera.right=14;moon.shadow.camera.top=14;moon.shadow.camera.bottom=-14;scene.add(moon);
+ const warm=new THREE.PointLight(0xffd19b,.72,23);warm.position.set(-6,6,5);scene.add(warm);
+ const glow=new THREE.PointLight(0xffcba2,.28,22);glow.position.set(7,5,-5);scene.add(glow);
 
  const mat=function(color,roughness,metalness,emissive,intensity){
   const opts={color:color,roughness:roughness===undefined ? .75 : roughness,metalness:metalness||0};
@@ -455,13 +649,13 @@ async function startScene(){
   return new THREE.MeshStandardMaterial(opts);
  };
  const M={
-  base:mat(0x333943,.92),ground:mat(0x526457,.96),edge:mat(0x74665a,.8),
-  road:mat(0x525961,.92),roadline:mat(0xc3b9a4,.6),
-  wall:mat(0x574b4a,.9),stone:mat(0x77716d,.85),roof:mat(0x68484a,.86),
-  cream:mat(0xafa18e,.85),glass:mat(0x536c79,.35,.28),glass2:mat(0x304b5b,.32,.25),
-  window:mat(0x946f4c,.25,.05,0x8b5d37,.6),windowCool:mat(0x536b83,.3,.12,0x405a7b,.28),
-  gold:mat(0xb38b5c,.4,.2,0x9d6937,.4),water:mat(0x254b59,.25,.32,0x102b3a,.15),
-  foliage:mat(0x263d39,.95),foliage2:mat(0x40584b,.95),trunk:mat(0x493a35,.9),shutter:mat(0x355447,.88)
+  base:mat(0xc9b79e,.92),ground:mat(0x9bb68a,.96),edge:mat(0xe0cbb0,.8),
+  road:mat(0xb7aaa0,.92),roadline:mat(0xf6e8d4,.6),
+  wall:mat(0x927d70,.9),stone:mat(0xd9c9b4,.85),roof:mat(0xb66b58,.86),
+  cream:mat(0xf0dfc7,.85),glass:mat(0x7fa5b4,.35,.18),glass2:mat(0x4f7283,.32,.12),
+  window:mat(0xd2a36e,.25,.05,0x9c6b43,.35),windowCool:mat(0x84aabd,.3,.08,0x597e91,.16),
+  gold:mat(0xc89c66,.4,.12,0x9d6937,.25),water:mat(0x6da8b5,.25,.22,0x397f8e,.1),
+  foliage:mat(0x5e8d60,.95),foliage2:mat(0x92ad72,.95),trunk:mat(0x806044,.9),shutter:mat(0x5d7d67,.88)
  };
  const add=function(geo,material,x,y,z,parent){
   const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;(parent||scene).add(mesh);return mesh;
@@ -486,10 +680,10 @@ async function startScene(){
  const skyDome=new THREE.Mesh(new THREE.SphereGeometry(88,32,24),new THREE.MeshBasicMaterial({map:skyTexture,side:THREE.BackSide,depthWrite:false,fog:false}));
  skyDome.renderOrder=-2;scene.add(skyDome);
  const timeThemes={
-  morning:{kind:"morning",label:"PAGI CERAH",top:"#8eb5cd",middle:"#d7c7ad",horizon:"#f2d5a8",back:0xb8cbd5,fog:0xb8cbd5,sky:0xd8e6eb,ground:0x655c50,hemi:1.35,ambient:.5,key:2.2,keyColor:0xffe2b6,warm:.5,glow:.2,exposure:1.02,windows:.06},
-  day:{kind:"day",label:"SIANG TERANG",top:"#78a8c7",middle:"#cadde5",horizon:"#e9e5d5",back:0xb9d0dc,fog:0xb9d0dc,sky:0xd9edf6,ground:0x606052,hemi:1.45,ambient:.54,key:2.35,keyColor:0xfff1d8,warm:.22,glow:.12,exposure:1.0,windows:.025},
-  golden:{kind:"golden",label:"GOLDEN HOUR",top:"#4d536c",middle:"#ba826c",horizon:"#efb47b",back:0x795f65,fog:0x98756f,sky:0xedb67f,ground:0x41353a,hemi:.82,ambient:.28,key:1.25,keyColor:0xffb16e,warm:1.25,glow:.36,exposure:.92,windows:.38},
-  night:{kind:"night",label:"MALAM",top:"#070d1b",middle:"#17243a",horizon:"#29374c",back:0x0b1322,fog:0x141f31,sky:0x9aabc7,ground:0x10131c,hemi:.46,ambient:.2,key:1.0,keyColor:0x8fa7d2,warm:1.5,glow:.85,exposure:.82,windows:1.0}
+  morning:{kind:"morning",label:"PAGI CERAH",top:"#a8d0e4",middle:"#efd4b4",horizon:"#fbe8c8",back:0xdcecf0,fog:0xdcecf0,sky:0xe7f3f5,ground:0x9aab86,hemi:1.56,ambient:.72,key:2.55,keyColor:0xffe7c2,warm:.72,glow:.22,exposure:1.13,windows:.025},
+  day:{kind:"day",label:"SIANG TERANG",top:"#8ebfe0",middle:"#d5e7ee",horizon:"#faf0d9",back:0xe4eef1,fog:0xe4eef1,sky:0xf1f8f7,ground:0x8fa47d,hemi:1.62,ambient:.74,key:2.65,keyColor:0xfff4dc,warm:.28,glow:.16,exposure:1.15,windows:.015},
+  golden:{kind:"golden",label:"GOLDEN HOUR",top:"#77738d",middle:"#d99b83",horizon:"#f5c99c",back:0x9f8987,fog:0xb29586,sky:0xf0c9a8,ground:0x71624d,hemi:1.05,ambient:.48,key:1.8,keyColor:0xffc28f,warm:1.25,glow:.36,exposure:1.04,windows:.36},
+  night:{kind:"night",label:"MALAM",top:"#1b2541",middle:"#39465e",horizon:"#69758a",back:0x273348,fog:0x303b50,sky:0xb4c1d5,ground:0x30343a,hemi:.78,ambient:.4,key:1.22,keyColor:0xa3bbdf,warm:1.35,glow:.58,exposure:.98,windows:.82}
  };
  function setTimeTheme(index){
   const key=index===0?"morning":(index===6?"golden":(index>=7?"night":"day"));
@@ -531,10 +725,10 @@ async function startScene(){
  mapTopGeo.rotateX(-Math.PI/2);
  add(mapTopGeo,M.ground,0,-.002,0);
  // Quiet district blocks and pavements help the scene read like a real city map.
- const blockMat=mat(0x24333a,.94),pavement=mat(0x3b424b,.88),parkMat=mat(0x263d36,.96);
+ const blockMat=mat(0xd1bea4,.94),pavement=mat(0xd7c4ae,.88),parkMat=mat(0xa6c38e,.96);
  function district(x,z,w,d,material){
   box(x,.025,z,w,.045,d,material);
-  const line=mat(0x56605f,.9);
+  const line=mat(0xe5d3bc,.9);
   box(x,.052,z-d/2,w,.018,.035,line);
  }
  [[-4.2,-5.65,3.1,1.55],[3.8,-5.7,4.8,1.55],[-4.7,-2.05,3.0,2.4],[3.8,-2.1,4.6,2.4],[-4.1,2.15,3.2,2.3],[3.8,2.1,4.7,2.3],[-4.3,5.9,3.2,1.4],[3.7,5.8,4.8,1.45]].forEach(function(p){district(p[0],p[1],p[2],p[3],blockMat);});
@@ -553,7 +747,7 @@ async function startScene(){
   for(let x=-8.2;x<=8.2;x+=1.25)box(x,.125,z,.24,.014,.035,M.roadline);
  });
  // A wider avenue and a marked route connect all nine date stops.
- box(0,.08,-.15,18.4,.09,1.02,mat(0x303b49,.9));
+ box(0,.08,-.15,18.4,.09,1.02,mat(0xaaa098,.9));
  const routePoints=[
   new THREE.Vector3(-5.65,.18,3.15),new THREE.Vector3(-4.9,.18,1.0),new THREE.Vector3(-4.75,.18,-1.0),
   new THREE.Vector3(-4.55,.18,-3.65),new THREE.Vector3(-2.65,.18,-4.25),new THREE.Vector3(0,.18,-3.05),
@@ -561,7 +755,7 @@ async function startScene(){
   new THREE.Vector3(1.15,.18,3.55),new THREE.Vector3(-1.9,.18,4.7),new THREE.Vector3(-5.55,.18,5.25)
  ];
  const routeCurve=new THREE.CatmullRomCurve3(routePoints);
- const routeTrim=mat(0xd0a36e,.42,.16,0x9a6634,.58);
+ const routeTrim=mat(0xd67e83,.42,.08,0xc36a72,.4);
  add(new THREE.TubeGeometry(routeCurve,240,.055,8,false),routeTrim,0,0,0);
  // Green pockets between blocks; these read as parks on the map.
  box(-1.9,.045,2.05,2.5,.055,2.1,parkMat);
@@ -912,19 +1106,19 @@ async function startScene(){
  function numberSprite(number){
   const c=document.createElement("canvas");c.width=128;c.height=128;
   const ctx=c.getContext("2d");ctx.clearRect(0,0,128,128);
-  ctx.beginPath();ctx.arc(64,64,49,0,Math.PI*2);ctx.fillStyle="#182333";ctx.fill();
-  ctx.lineWidth=7;ctx.strokeStyle="#d0aa77";ctx.stroke();
-  ctx.fillStyle="#f1e4ce";ctx.font="bold 48px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(number),64,66);
+  ctx.beginPath();ctx.arc(64,64,49,0,Math.PI*2);ctx.fillStyle="#d9787e";ctx.fill();
+  ctx.lineWidth=7;ctx.strokeStyle="#fff3e6";ctx.stroke();
+  ctx.fillStyle="#fffaf0";ctx.font="bold 48px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(number),64,66);
   const texture=new THREE.CanvasTexture(c);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
   sprite.scale.set(.47,.47,1);return sprite;
  }
  function mapLabel(text,x,z){
   const cnv=document.createElement("canvas");cnv.width=512;cnv.height=112;
   const ctx=cnv.getContext("2d");ctx.clearRect(0,0,512,112);
-  ctx.fillStyle="rgba(9,16,27,.88)";
+  ctx.fillStyle="rgba(255,247,233,.96)";
   ctx.beginPath();ctx.moveTo(26,12);ctx.lineTo(486,12);ctx.quadraticCurveTo(500,12,500,27);ctx.lineTo(500,85);ctx.quadraticCurveTo(500,100,486,100);ctx.lineTo(26,100);ctx.quadraticCurveTo(12,100,12,85);ctx.lineTo(12,27);ctx.quadraticCurveTo(12,12,26,12);ctx.fill();
-  ctx.strokeStyle="#b99a70";ctx.lineWidth=3;ctx.stroke();
-  ctx.fillStyle="#e6d3b8";ctx.font="bold 34px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,256,58);
+  ctx.strokeStyle="#d9a68e";ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle="#785847";ctx.font="bold 34px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,256,58);
   const tex=new THREE.CanvasTexture(cnv);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
   sprite.position.set(x,.24,z);sprite.scale.set(1.2,.26,1);scene.add(sprite);
  }
@@ -936,9 +1130,9 @@ async function startScene(){
  mapLabel("BUNDARAN HI",6.7,1.35);
  stops.forEach(function(s,i){
   const g=new THREE.Group();scene.add(g);g.position.set(s.pos[0],.04,s.pos[2]);
-  const ring=add(new THREE.TorusGeometry(.27,.025,8,32),mat(0x9c805f,.4,.2,0x916a42,.35),0,.08,0,g);ring.rotation.x=Math.PI/2;
+  const ring=add(new THREE.TorusGeometry(.27,.025,8,32),mat(0xd89186,.4,.08,0xc26d72,.22),0,.08,0,g);ring.rotation.x=Math.PI/2;
   cylinder(0,.37,0,.025,.035,.56,M.gold,g,10);
-  const orb=sphere(0,.69,0,.14,mat(i===0?0xe2ba7c:0x9d8490,.3,.2,0x805c46,.4),g);
+  const orb=sphere(0,.69,0,.14,mat(i===0?0xe9a17e:0xd88b89,.3,.08,0xc36a72,.25),g);
   const sprite=numberSprite(i+1);sprite.position.set(0,1.02,0);g.add(sprite);
   const hit=sphere(0,.69,0,.38,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),g);
   hit.userData.stopIndex=i;pickTargets.push(hit);markers.push({group:g,orb:orb,ring:ring});
