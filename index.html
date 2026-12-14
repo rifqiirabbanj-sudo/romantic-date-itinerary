@@ -1,190 +1,97 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8eee8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7eee9">
 <title>Nazhifa & Bani — Jakarta Date Day</title>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
-:root{--ink:#44333a;--muted:#8e7779;--rose:#b96e79;--rose2:#8f4e60;--paper:#fffdfa;--line:#ead9d0;--bg:#f8eee8;--gold:#c49a62}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 2%,#f1d6cd 0,transparent 34rem),radial-gradient(circle at 94% 8%,#e6e8e2 0,transparent 32rem),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-.page{max-width:1460px;margin:auto;padding:23px clamp(13px,3vw,40px) 42px}
-.top{display:flex;justify-content:space-between;align-items:center;color:#956b70;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
-.mark{display:inline-grid;place-items:center;background:#efd8d3;color:#a95869;width:36px;height:36px;border-radius:50%;font-size:20px;margin-right:9px}
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:25px;align-items:end;margin:29px 0 23px}
-.eyebrow{color:var(--rose2);font-size:10px;letter-spacing:.23em;text-transform:uppercase;font-weight:900}
-h1{font:500 clamp(45px,6vw,78px)/.96 Georgia,serif;letter-spacing:-.05em;margin:13px 0 15px}h1 em{color:var(--rose2);font-weight:400}
-.intro{max-width:690px;color:var(--muted);line-height:1.75;font-size:14px}
-.quote{justify-self:end;max-width:320px;border-left:2px solid #d5aaa0;padding:6px 0 6px 17px;color:#84676c;font:italic 17px/1.55 Georgia,serif}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.pill{border:1px solid var(--line);background:#ffffffb8;border-radius:30px;padding:8px 12px;font-size:10px;color:#896a70}.pill b{color:var(--rose2)}
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,.82fr);gap:17px;align-items:stretch}
-.card{background:#fffdfbe8;border:1px solid var(--line);border-radius:23px;box-shadow:0 18px 48px #714c4d14;overflow:hidden}
-.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 21px 13px}
-.kicker{font-size:9px;letter-spacing:.2em;color:#a86b73;font-weight:900;text-transform:uppercase}h2{font:500 24px Georgia,serif;margin:5px 0 0}
-.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:end}.btn{border:1px solid #e7d4cc;background:#fff9f5;color:#805f64;border-radius:30px;padding:9px 12px;font-weight:750;font-size:10px;cursor:pointer}.btn:hover,.btn[aria-pressed=true]{background:#f4e0db;color:#964f60}
-.stage-wrap{position:relative;padding:0 11px 12px}.stage{display:block;width:100%;height:clamp(390px,49vw,665px);border-radius:17px;background:radial-gradient(ellipse at 48% 42%,#fffdfb,#f0e7df 75%,#eadbd3);touch-action:none}
-.hint{position:absolute;bottom:25px;left:25px;background:#fffaf0e8;border:1px solid #e9d9cf;color:#84676c;border-radius:30px;padding:8px 12px;font-size:10px;pointer-events:none}
-.credit{display:flex;justify-content:space-between;padding:0 20px 16px;color:#a48985;font-size:9px;letter-spacing:.1em}
-.desc{padding:0 20px 13px;color:#91797a;font-size:11px;line-height:1.55}
-.timeline{list-style:none;margin:0;padding:0 13px 13px;max-height:565px;overflow:auto}
-.stop{display:grid;grid-template-columns:45px 1fr;gap:10px;padding:9px 8px;border-radius:14px;cursor:pointer;outline:none;transition:background .15s}.stop:hover{background:#fff5f0}.stop.active{background:#f9eae5;box-shadow:inset 0 0 0 1px #ecd1c9}
-.time{width:41px;height:41px;border-radius:13px;background:#f3e1db;color:#9e5867;display:grid;place-items:center;font-size:9px;font-weight:900}
-.title{font-size:12px;font-weight:850;color:#5f454c;display:flex;justify-content:space-between;gap:8px}.place{font-size:10px;color:#a46e72;font-weight:750;margin-top:3px}.detail{font-size:10px;color:#907b7b;line-height:1.42;margin-top:3px}
-.selected{margin:3px 16px 16px;padding:15px;border-radius:16px;background:linear-gradient(135deg,#f7e7e1,#fff6ef);border:1px solid #ead7ce}
-.selected small{color:#a96b73;text-transform:uppercase;letter-spacing:.16em;font-size:9px;font-weight:900}.selected h3{font:500 21px Georgia,serif;margin:7px 0 4px}.selected .where{color:#a16c70;font-size:10px;font-weight:800;margin-bottom:7px}.selected p{font-size:11px;color:#856e72;line-height:1.65;margin:0}.note{font-size:9px;color:#a78d88;line-height:1.5;padding:0 18px 16px}
-.love{margin-top:20px;padding:19px 23px;border:1px solid var(--line);border-radius:19px;background:#ffffffa8;color:#826a6d;font:italic 16px/1.55 Georgia,serif;display:flex;justify-content:space-between;gap:15px}.love b{color:#c17a81;font-size:23px}footer{text-align:center;color:#ae9290;font-size:9px;letter-spacing:.13em;padding:22px 0 0}
-@media(max-width:950px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.quote{justify-self:start}.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}}
-@media(max-width:600px){.page{padding:15px 10px 27px}.top-note{display:none}.hero{margin:22px 3px}h1{font-size:48px}.intro{font-size:13px}.head{align-items:flex-start;flex-direction:column;padding:16px}.actions{justify-content:flex-start}.stage{height:395px}.timeline{grid-template-columns:1fr}.love{font-size:14px;padding:16px}}
+:root{--ink:#49383d;--muted:#8c7477;--rose:#b96c79;--rose2:#914f61;--line:#ead8cf;--bg:#f7eee9}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0,#f2dcd4,transparent 34rem),radial-gradient(circle at 96% 8%,#e5e8e2,transparent 30rem),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}.page{max-width:1440px;margin:auto;padding:23px clamp(12px,3vw,40px) 40px}.top{display:flex;justify-content:space-between;align-items:center;color:#966c72;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.heart{display:inline-grid;place-items:center;background:#f0dcd6;color:#a95d6d;width:35px;height:35px;border-radius:50%;font-size:20px;margin-right:9px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:end;margin:28px 0 22px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--rose2);font-weight:900;text-transform:uppercase}h1{font:500 clamp(44px,6vw,76px)/.97 Georgia,serif;letter-spacing:-.045em;margin:12px 0}h1 em{color:var(--rose2);font-weight:400}.intro{max-width:690px;color:var(--muted);font-size:14px;line-height:1.7}.quote{justify-self:end;max-width:320px;padding:6px 0 6px 17px;border-left:2px solid #d5aaa0;color:#84686c;font:italic 17px/1.55 Georgia,serif}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{border:1px solid var(--line);background:#ffffffb8;border-radius:30px;padding:8px 12px;font-size:10px;color:#896b70}.pill b{color:var(--rose2)}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,.82fr);gap:17px}.card{background:#fffdfbe8;border:1px solid var(--line);border-radius:23px;box-shadow:0 17px 48px #71494c15;overflow:hidden}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px 13px}.kicker{font-size:9px;letter-spacing:.18em;color:#a96e76;font-weight:900;text-transform:uppercase}h2{font:500 24px Georgia,serif;margin:5px 0 0}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid #e7d5ce;background:#fff9f5;color:#805f64;border-radius:30px;padding:9px 12px;font-size:10px;font-weight:800;cursor:pointer}.btn[aria-pressed=true],.btn:hover{background:#f3dfda;color:#954f60}.stagewrap{position:relative;padding:0 10px 11px}.stage{width:100%;height:clamp(390px,48vw,650px);display:block;border-radius:17px;background:radial-gradient(ellipse at 50% 40%,#fff,#eee5df 76%);touch-action:none}.hint{position:absolute;bottom:23px;left:23px;border:1px solid #e8d8cf;border-radius:30px;background:#fffaf0e8;padding:8px 12px;font-size:10px;color:#82676b;pointer-events:none}.error{display:none;position:absolute;inset:18px;align-items:center;justify-content:center;text-align:center;padding:25px;background:#fffaf4f2;border:1px solid #e6d3ca;border-radius:16px;color:#805e64;line-height:1.6;font-size:13px}.credit{display:flex;justify-content:space-between;padding:0 19px 15px;color:#a58a86;font-size:9px;letter-spacing:.1em}.desc{padding:0 19px 12px;color:#90797a;font-size:11px;line-height:1.55}.timeline{list-style:none;margin:0;padding:0 13px 13px;max-height:560px;overflow:auto}.stop{display:grid;grid-template-columns:43px 1fr;gap:10px;padding:9px 8px;border-radius:14px;cursor:pointer;outline:none}.stop:hover{background:#fff5f0}.stop.active{background:#f8e9e4;box-shadow:inset 0 0 0 1px #ead1c9}.time{width:40px;height:40px;border-radius:12px;background:#f1e0da;color:#995866;display:grid;place-items:center;font-size:9px;font-weight:900}.title{font-size:12px;font-weight:850;color:#61484e;display:flex;justify-content:space-between;gap:6px}.place{font-size:10px;color:#a06c73;font-weight:750;margin-top:3px}.detail{font-size:10px;color:#907a7b;line-height:1.4;margin-top:3px}.selected{margin:3px 15px 15px;padding:15px;border-radius:16px;background:linear-gradient(135deg,#f6e6e0,#fff6ef);border:1px solid #ead7ce}.selected small{font-size:9px;letter-spacing:.16em;color:#a66b74;font-weight:900}.selected h3{font:500 21px Georgia,serif;margin:7px 0 4px}.selected .where{font-size:10px;color:#a06b72;font-weight:800;margin-bottom:7px}.selected p{font-size:11px;color:#856e72;line-height:1.65;margin:0}.note{font-size:9px;color:#a58a86;line-height:1.5;padding:0 17px 15px}.love{margin-top:19px;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:#ffffffa8;color:#82696c;font:italic 16px/1.5 Georgia,serif;display:flex;justify-content:space-between;gap:12px}.love b{color:#bd7782;font-size:23px}footer{text-align:center;color:#ad908f;font-size:9px;letter-spacing:.12em;padding:20px 0 0}@media(max-width:950px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.quote{justify-self:start}.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}}@media(max-width:600px){.page{padding:15px 10px 25px}.topnote{display:none}.hero{margin:20px 3px}h1{font-size:47px}.intro{font-size:13px}.head{align-items:flex-start;flex-direction:column;padding:15px}.stage{height:390px}.timeline{grid-template-columns:1fr}.love{font-size:14px}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.128.0/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
-<body>
-<main class="page">
-<nav class="top"><div><span class="mark">♡</span>Our little date project</div><div class="top-note">jakarta edition · made for two</div></nav>
-<header class="hero">
- <div>
-  <div class="eyebrow">✦ a little city adventure for two ✦</div>
-  <h1>Nazhifa <em>&</em> Bani<br><em>Jakarta Date Day</em></h1>
-  <p class="intro">Satu hari menjelajahi Jakarta, dari sudut kota yang klasik sampai gemerlap pusat kota. Klik penanda di miniatur 3D atau pilih agenda di samping untuk melihat rencana kecil kita di setiap tempat.</p>
-  <div class="stats"><span class="pill"><b>09</b> momen bersama</span><span class="pill"><b>Jakarta</b> city date</span><span class="pill">♡ just the two of us</span></div>
- </div>
- <div class="quote">“Jakarta mungkin ramai, tapi semoga hari ini terasa seperti dunia kecil yang cuma milik Nazhifa dan Bani.”</div>
-</header>
+<body><main class="page">
+<nav class="top"><div><span class="heart">♡</span>Our little date project</div><div class="topnote">jakarta edition · made for two</div></nav>
+<header class="hero"><div><div class="eyebrow">✦ a little city adventure for two ✦</div><h1>Nazhifa <em>&</em> Bani<br><em>Jakarta Date Day</em></h1><p class="intro">Satu hari menjelajahi Jakarta, dari sudut kota yang klasik sampai gemerlap pusat kota. Klik penanda bernomor di miniatur 3D atau pilih agenda di samping untuk melihat rencana kecil kita di setiap tempat.</p><div class="pills"><span class="pill"><b>09</b> momen bersama</span><span class="pill"><b>Jakarta</b> city date</span><span class="pill">♡ just the two of us</span></div></div><div class="quote">“Jakarta mungkin ramai, tapi semoga hari ini terasa seperti dunia kecil yang cuma milik Nazhifa dan Bani.”</div></header>
 <section class="layout">
- <article class="card">
-  <div class="head"><div><div class="kicker">the city, in miniature</div><h2>Our Jakarta date map</h2></div>
-   <div class="actions"><button class="btn" id="rotate" aria-pressed="true">⟳ Auto rotate</button><button class="btn" id="reset">↺ Reset view</button><button class="btn" id="full">⛶ Fullscreen</button></div>
-  </div>
-  <div class="stage-wrap"><canvas id="scene" class="stage" aria-label="Diorama 3D Jakarta dengan lokasi date yang dapat diklik"></canvas><div class="hint">✦ Klik pin bernomor · drag untuk memutar · scroll untuk zoom</div></div>
-  <div class="credit"><span>NAZHIFA & BANI · JAKARTA CITY DIORAMA</span><span>INTERACTIVE 3D · 360° VIEW</span></div>
- </article>
- <aside class="card">
-  <div class="head"><div><div class="kicker">from morning to city lights</div><h2>Our day, stop by stop</h2></div></div>
-  <p class="desc">Setiap titik punya cerita kecil. Pilih salah satu agenda untuk melihat apa yang akan kita lakukan di sana.</p>
-  <ol class="timeline" id="timeline"></ol>
-  <div class="selected" aria-live="polite"><small id="selTime">08.00 · FIRST STOP</small><h3 id="selTitle">Coffee & breakfast</h3><div class="where" id="selPlace">Menteng · Jakarta Pusat</div><p id="selText"></p></div>
-  <p class="note">Catatan: rute dan tempat makan/aktivitas ini masih konsep awal. Nama venue, jam operasional, tiket, dan urutan akhir bisa kita sesuaikan setelah tanggal serta preferensi kalian ditentukan.</p>
- </aside>
-</section>
-<section class="love"><span>“The city is our backdrop. The best part of the plan is spending the day with you.”</span><b>♡</b></section>
-<footer>MADE WITH LOVE FOR NAZHIFA & BANI · JAKARTA EDITION</footer>
+<article class="card"><div class="head"><div><div class="kicker">the city, in miniature</div><h2>Our Jakarta date map</h2></div><div class="actions"><button class="btn" id="rotate" aria-pressed="true">⟳ Auto rotate</button><button class="btn" id="reset">↺ Reset view</button><button class="btn" id="full">⛶ Fullscreen</button></div></div><div class="stagewrap"><canvas id="scene" class="stage" aria-label="Miniatur 3D Jakarta interaktif"></canvas><div class="hint">✦ Klik pin bernomor · drag untuk memutar · scroll untuk zoom</div><div class="error" id="error"></div></div><div class="credit"><span>NAZHIFA & BANI · JAKARTA CITY DIORAMA</span><span>INTERACTIVE 3D · 360° VIEW</span></div></article>
+<aside class="card"><div class="head"><div><div class="kicker">from morning to city lights</div><h2>Our day, stop by stop</h2></div></div><p class="desc">Setiap titik punya cerita kecil. Pilih salah satu agenda untuk melihat apa yang akan kita lakukan di sana.</p><ol class="timeline" id="timeline"></ol><div class="selected" aria-live="polite"><small id="selTime">08.00 · STOP 01</small><h3 id="selTitle">Coffee & breakfast ☕</h3><div class="where" id="selPlace">Menteng · Jakarta Pusat</div><p id="selText"></p></div><p class="note">Catatan: tempat makan, jam operasional, tiket, dan urutan akhir masih perlu disesuaikan setelah tanggal kencan ditentukan.</p></aside>
+</section><section class="love"><span>“The city is our backdrop. The best part of the plan is spending the day with you.”</span><b>♡</b></section><footer>MADE WITH LOVE FOR NAZHIFA & BANI · JAKARTA EDITION</footer>
 </main>
-<script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-
+<script>
+(function(){
+const errorBox=document.getElementById('error');
+function showError(msg){errorBox.style.display='flex';errorBox.innerHTML='<div><b>Model 3D belum dapat dimuat.</b><br>'+msg+'<br><br>Pastikan koneksi internet aktif lalu refresh halaman.</div>';}
+if(!window.THREE){showError('Library 3D dari CDN tidak berhasil dimuat.');return;}
+if(!THREE.OrbitControls){showError('Kontrol kamera belum berhasil dimuat dari CDN.');return;}
+try{
 const stops=[
- {time:'08.00',title:'Coffee & breakfast ☕',place:'Menteng · Jakarta Pusat',short:'Mulai hari dengan sarapan santai.',text:'Kita mulai dengan saling menjemput dan sarapan di area Menteng. Pilih tempat yang cozy, pesan kopi atau minuman favorit, lalu ngobrol santai sambil menyusun mood untuk seharian. Momen ini jadi pemanasan sebelum menjelajahi Jakarta.',activity:'Sarapan · kopi · ngobrol santai',pos:[-5.0,1.25,2.6]},
- {time:'09.30',title:'Kota Tua stroll 📸',place:'Kawasan Kota Tua · Jakarta Barat',short:'Jelajah bangunan bersejarah dan foto berdua.',text:'Kita jalan pelan di antara bangunan kolonial dan area alun-alun Kota Tua. Cari spot foto dengan latar bangunan klasik, menikmati suasana, dan membuat beberapa foto kenangan berdua.',activity:'Jalan santai · foto berdua · eksplor sudut klasik',pos:[-3.5,1.2,-2.9]},
- {time:'10.45',title:'Museum & little stories 🏛️',place:'Area museum Kota Tua · Jakarta Barat',short:'Lihat sejarah Jakarta dengan cara menyenangkan.',text:'Masuk ke salah satu museum di kawasan Kota Tua yang sedang buka. Kita bisa melihat koleksi, membaca cerita sejarah Jakarta, dan saling berbagi hal menarik yang ditemukan. Pilihan museum dan jam kunjungan kita pastikan lagi mendekati hari-H.',activity:'Kunjungan museum · belajar hal baru · foto detail',pos:[-1.65,1.15,-3.6]},
- {time:'12.15',title:'Lunch together 🍽️',place:'Sekitar Taman Fatahillah · Kota Tua',short:'Istirahat dan makan siang bersama.',text:'Saatnya istirahat setelah berjalan-jalan. Kita cari tempat makan di sekitar Kota Tua, menikmati menu pilihan, mengisi tenaga, dan ngobrol tanpa perlu terburu-buru.',activity:'Makan siang · istirahat · recharge',pos:[-4.6,1.15,-.15]},
- {time:'13.45',title:'Monas & Merdeka Square ✨',place:'Monumen Nasional · Jakarta Pusat',short:'Melihat ikon Jakarta dan menikmati area lapang.',text:'Lanjut ke Monas untuk melihat landmark paling ikonik Jakarta. Kita bisa berfoto dengan Monas sebagai latar, berjalan di sekitar kawasan Medan Merdeka, dan menikmati ruang terbuka. Bila ingin naik ke puncak, tiket serta jam kunjungan perlu dicek lebih dulu.',activity:'Foto landmark · jalan santai · opsi naik Monas',pos:[.05,1.3,-2.3]},
- {time:'15.30',title:'City break & window shopping 🛍️',place:'Kawasan Thamrin · Jakarta Pusat',short:'Ngadem, window shopping, atau cari dessert.',text:'Kita pindah ke kawasan Thamrin untuk istirahat di dalam ruangan. Bisa window shopping, mencari dessert, melihat toko favorit, atau memilih aktivitas indoor ringan. Agenda ini fleksibel mengikuti energi dan suasana hati kita.',activity:'Window shopping · dessert · indoor break',pos:[3.3,1.2,-2.2]},
- {time:'17.15',title:'Golden hour at Bundaran HI 🌇',place:'Bundaran HI · Jakarta Pusat',short:'Foto sore dengan latar landmark kota.',text:'Menjelang senja, kita mampir ke kawasan Bundaran HI untuk menikmati suasana pusat kota dan melihat Monumen Selamat Datang. Ambil foto bersama saat langit mulai berubah warna, lalu nikmati city view sebelum malam.',activity:'Golden-hour photos · city walk · menikmati suasana',pos:[4.45,1.2,.85]},
- {time:'19.00',title:'Dinner date 🕯️',place:'Menteng / Thamrin · Jakarta Pusat',short:'Makan malam yang lebih spesial.',text:'Kita tutup petualangan dengan makan malam yang sedikit lebih spesial. Pilih restoran sesuai selera dan budget kita, saling cerita tentang bagian hari yang paling disukai, lalu simpan satu foto terakhir sebagai kenangan.',activity:'Makan malam · ngobrol · foto penutup',pos:[1.55,1.2,4.35]},
- {time:'21.00',title:'Safe trip home 🌙',place:'Perjalanan pulang',short:'Pulang dengan cerita baru.',text:'Setelah seharian bersama, waktunya mengantar pulang dengan aman. Semoga hari ini meninggalkan banyak cerita kecil yang nanti ingin kita ulang lagi. Terima kasih sudah jadi bagian terbaik dari perjalanan hari ini.',activity:'Perjalanan pulang · playlist favorit · goodnight',pos:[-4.25,1.2,4.25]}
+{time:'08.00',title:'Coffee & breakfast ☕',place:'Menteng · Jakarta Pusat',short:'Mulai hari dengan sarapan santai.',text:'Kita mulai dengan saling menjemput dan sarapan di area Menteng. Pilih tempat yang cozy, pesan kopi atau minuman favorit, lalu ngobrol santai sambil menyusun mood untuk seharian. Momen ini jadi pemanasan sebelum menjelajahi Jakarta.',pos:[-5,1.0,2.6]},
+{time:'09.30',title:'Kota Tua stroll 📸',place:'Kawasan Kota Tua · Jakarta Barat',short:'Jelajah bangunan bersejarah dan foto berdua.',text:'Kita jalan pelan di antara bangunan kolonial dan area alun-alun Kota Tua. Cari spot foto dengan latar bangunan klasik, menikmati suasana, dan membuat beberapa foto kenangan berdua.',pos:[-3.5,1,-2.9]},
+{time:'10.45',title:'Museum & little stories 🏛️',place:'Area museum Kota Tua · Jakarta Barat',short:'Lihat sejarah Jakarta dengan cara menyenangkan.',text:'Masuk ke salah satu museum di kawasan Kota Tua yang sedang buka. Kita bisa melihat koleksi, membaca cerita sejarah Jakarta, dan saling berbagi hal menarik yang ditemukan. Pilihan museum dan jam kunjungan kita pastikan lagi mendekati hari-H.',pos:[-1.65,1,-3.6]},
+{time:'12.15',title:'Lunch together 🍽️',place:'Sekitar Taman Fatahillah · Kota Tua',short:'Istirahat dan makan siang bersama.',text:'Saatnya istirahat setelah berjalan-jalan. Kita cari tempat makan di sekitar Kota Tua, menikmati menu pilihan, mengisi tenaga, dan ngobrol tanpa perlu terburu-buru.',pos:[-4.6,1,-.15]},
+{time:'13.45',title:'Monas & Merdeka Square ✨',place:'Monumen Nasional · Jakarta Pusat',short:'Melihat ikon Jakarta dan menikmati area lapang.',text:'Lanjut ke Monas untuk melihat landmark paling ikonik Jakarta. Kita bisa berfoto dengan Monas sebagai latar, berjalan di sekitar kawasan Medan Merdeka, dan menikmati ruang terbuka. Bila ingin naik ke puncak, tiket serta jam kunjungan perlu dicek lebih dulu.',pos:[.05,1,-2.3]},
+{time:'15.30',title:'City break & window shopping 🛍️',place:'Kawasan Thamrin · Jakarta Pusat',short:'Ngadem, window shopping, atau cari dessert.',text:'Kita pindah ke kawasan Thamrin untuk istirahat di dalam ruangan. Bisa window shopping, mencari dessert, melihat toko favorit, atau memilih aktivitas indoor ringan. Agenda ini fleksibel mengikuti energi dan suasana hati kita.',pos:[3.3,1,-2.2]},
+{time:'17.15',title:'Golden hour at Bundaran HI 🌇',place:'Bundaran HI · Jakarta Pusat',short:'Foto sore dengan latar landmark kota.',text:'Menjelang senja, kita mampir ke kawasan Bundaran HI untuk menikmati suasana pusat kota dan melihat Monumen Selamat Datang. Ambil foto bersama saat langit mulai berubah warna, lalu nikmati city view sebelum malam.',pos:[4.45,1,.85]},
+{time:'19.00',title:'Dinner date 🕯️',place:'Menteng / Thamrin · Jakarta Pusat',short:'Makan malam yang lebih spesial.',text:'Kita tutup petualangan dengan makan malam yang sedikit lebih spesial. Pilih restoran sesuai selera dan budget kita, saling cerita tentang bagian hari yang paling disukai, lalu simpan satu foto terakhir sebagai kenangan.',pos:[1.55,1,4.35]},
+{time:'21.00',title:'Safe trip home 🌙',place:'Perjalanan pulang',short:'Pulang dengan cerita baru.',text:'Setelah seharian bersama, waktunya mengantar pulang dengan aman. Semoga hari ini meninggalkan banyak cerita kecil yang nanti ingin kita ulang lagi. Terima kasih sudah jadi bagian terbaik dari perjalanan hari ini.',pos:[-4.25,1,4.25]}
 ];
-
-const timeline=document.querySelector('#timeline');
-stops.forEach((s,i)=>{
- const li=document.createElement('li');li.className='stop'+(i===0?' active':'');li.tabIndex=0;li.dataset.i=i;
- li.innerHTML='<div class="time">'+s.time+'</div><div><div class="title">'+s.title+' <span>'+(i+1).toString().padStart(2,'0')+'</span></div><div class="place">'+s.place+'</div><div class="detail">'+s.short+'</div></div>';
- const select=()=>choose(i);li.addEventListener('click',select);li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}});timeline.appendChild(li);
-});
-
-const canvas=document.querySelector('#scene'),scene=new THREE.Scene();scene.background=new THREE.Color('#efe8e2');
-const camera=new THREE.PerspectiveCamera(34,1,.1,120);camera.position.set(13,12,16);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
-const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.065;controls.target.set(0,.45,0);controls.minDistance=9;controls.maxDistance=30;controls.maxPolarAngle=Math.PI*.49;controls.autoRotate=true;controls.autoRotateSpeed=.65;
-scene.add(new THREE.HemisphereLight(0xfff6ee,0x66727a,2.15));
-const sun=new THREE.DirectionalLight(0xffe5ce,3.1);sun.position.set(-8,15,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-15;sun.shadow.camera.right=15;sun.shadow.camera.top=15;sun.shadow.camera.bottom=-15;scene.add(sun);
-const mat=(c,r=.78,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const turf=mat('#a7b79a'),turf2=mat('#829a80'),road=mat('#8c8583'),roadEdge=mat('#e9d8cb'),cream=mat('#f9eadb'),brick=mat('#bd8072'),roof=mat('#8f5b59'),white=mat('#f4eee4'),gold=mat('#d2a65f',.35,.55),glass=mat('#9ebfc2',.34,.18),dark=mat('#605e65'),wood=mat('#8e6a57'),water=mat('#8ab7b8',.28,.2);
-function add(g,m,x,y,z,parent=scene){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function box(x,y,z,sx,sy,sz,m,parent=scene){return add(new THREE.BoxGeometry(sx,sy,sz),m,x,y,z,parent)}
-function cyl(x,y,z,r1,r2,h,m,parent=scene,n=24){return add(new THREE.CylinderGeometry(r1,r2,h,n),m,x,y,z,parent)}
-function sphere(x,y,z,r,m,parent=scene){return add(new THREE.SphereGeometry(r,18,14),m,x,y,z,parent)}
-function cone(x,y,z,r,h,m,parent=scene,n=8){return add(new THREE.ConeGeometry(r,h,n),m,x,y,z,parent)}
-// Floating Jakarta city island.
-const island=cyl(0,-.46,0,8.2,7.75,.82,mat('#bd927f'),scene,10);island.scale.z=.77;
-const lawn=cyl(0,.025,0,7.95,7.9,.18,turf,scene,10);lawn.scale.z=.77;
-// River/reflecting pool on one edge.
-const riverShape=new THREE.Shape();riverShape.moveTo(-7,-3.7);riverShape.quadraticCurveTo(-4,-2.6,-1,-3.65);riverShape.quadraticCurveTo(2,-4.5,7,-3.1);riverShape.lineTo(7,-4.1);riverShape.quadraticCurveTo(2,-5.3,-1,-4.35);riverShape.quadraticCurveTo(-4,-3.3,-7,-4.5);riverShape.closePath();const river=add(new THREE.ShapeGeometry(riverShape),water,0,.13,0);river.rotation.x=-Math.PI/2;river.position.z=0;
-// City boulevard route.
-const pathPts=[[-6,.17,2.5],[-4.8,.17,1.3],[-4.3,.17,-1],[-2.9,.17,-2.7],[-.8,.17,-3.9],[1.1,.17,-3.4],[3.4,.17,-2.3],[4.9,.17,-.2],[4.6,.17,2],[2.9,.17,3.7],[.3,.17,4.8],[-2.5,.17,4.4],[-4.9,.17,3.1]].map(p=>new THREE.Vector3(...p));
-const route=new THREE.CatmullRomCurve3(pathPts);add(new THREE.TubeGeometry(route,180,.31,10,false),roadEdge,0,0,0);add(new THREE.TubeGeometry(route,180,.23,10,false),road,0,.025,0);
-for(let i=0;i<120;i+=3){const p=route.getPoint(i/119);box(p.x,.18,p.z,.14,.025,.045,cream)}
-// Sidewalk pads.
-for(const [x,z,sx,sz] of [[-3.8,-2.8,3.1,2.1],[-.1,-2.2,2.4,2.8],[3.2,-2.2,2.2,2.0],[4.1,.9,2.3,2.4],[-4.5,.1,2.1,1.8],[1.4,4.2,2.4,1.7]])box(x,.16,z,sx,.08,sz,mat('#d9c7b7'));
-// Generic background buildings.
-function cityBlock(x,z,w,d,h,c){const m=box(x,.18+h/2,z,w,h,d,mat(c));for(let yy=.45;yy<h;yy+=.43){for(let xx=-w/2+.18;xx<w/2-.1;xx+=.3){box(x+xx,yy,z+d/2+.012,.12,.2,.025,glass)}}return m}
-const skyline=[[-6,-4.6,1.05,1,2.4],[-4.9,-5.3,.85,.9,3.5],[-3.7,-5.4,.9,.9,2.6],[-1.9,-5.8,.9,.8,3.4],[.1,-5.9,.9,.85,2.8],[2,-5.4,.8,.8,3.8],[3.8,-5.2,.95,.85,2.8],[5.4,-4.5,.8,.8,3.4],[-6,4.8,.85,.8,2.5],[-5,5.3,.9,.8,3.1],[5.8,4.2,.8,.8,2.2]];
-skyline.forEach((b,i)=>cityBlock(b[0],b[1],b[2],b[3],b[4],i%2?'#b6b2b0':'#c8b5a8'));
-// Kota Tua: colonial facade, arcade, red tile roof and clock tower.
-const kota=new THREE.Group();scene.add(kota);kota.position.set(-3.8,.18,-2.85);
-box(0,.68,0,2.5,1.05,1.15,mat('#ead9bd'),kota);box(0,1.27,-.05,2.68,.16,1.28,brick,kota);
-for(let i=0;i<6;i++){const x=-1.02+i*.41;box(x,.63,.59,.095,.92,.12,white,kota);box(x,.25,.59,.2,.1,.2,white,kota)}
-box(0,.96,.61,2.35,.17,.08,white,kota);
-box(.78,1.6,-.02,.62,.8,.62,mat('#e7d5b9'),kota);cone(.78,2.12,-.02,.48,.35,roof,kota,4);cyl(.78,1.65,.305,.2,.2,.025,white,kota,24);cyl(.78,1.65,.33,.025,.025,.035,gold,kota,16);
-for(let i=0;i<5;i++)box(-.95+i*.47,.82,.67,.22,.3,.04,glass,kota);
-// Monas: plaza, tapering white obelisk and gold flame.
-const monas=new THREE.Group();scene.add(monas);monas.position.set(.1,.18,-2.25);
-cyl(0,.12,0,1.05,1.05,.2,white,monas,32);cyl(0,.28,0,.75,.92,.18,mat('#d9d0c4'),monas,4);
-const shaft=cyl(0,1.45,0,.23,.62,2.25,white,monas,4);shaft.rotation.y=Math.PI/4;
-cyl(0,2.62,0,.31,.31,.18,gold,monas,8);sphere(0,2.88,0,.25,gold,monas);cone(0,3.16,0,.19,.43,gold,monas,7);
-// Bundaran HI: round pool and Welcome Monument abstraction.
-const hi=new THREE.Group();scene.add(hi);hi.position.set(4.3,.18,.9);
-cyl(0,.17,0,1.02,1.02,.18,roadEdge,hi,48);cyl(0,.27,0,.79,.79,.12,water,hi,48);cyl(0,.36,0,.18,.18,.95,mat('#d0c1ac'),hi,16);
-for(const x of [-.22,.22]){const figure=cyl(x,.94,0,.09,.13,.75,mat('#b78b72'),hi,12);figure.rotation.z=x<0?-.13:.13;sphere(x,1.36,0,.12,gold,hi)}
-// Thamrin mall & towers.
-const mall=new THREE.Group();scene.add(mall);mall.position.set(3.1,.18,-2.5);
-box(0,.48,0,2.1,.62,1.45,mat('#d9c5b5'),mall);
-for(const [x,h,w] of [[-.52,2.65,.62],[.35,3.35,.72]]){box(x,.75+h/2,-.12,w,h,.82,glass,mall);box(x,.75+h+.06,-.12,w+.1,.12,.88,white,mall);for(let y=1.1;y<h+.3;y+=.4)box(x,y,.305,w*.82,.045,.025,white,mall)}
-box(.88,.92,.15,.36,.94,.35,mat('#d9c1b2'),mall);box(.88,1.43,.15,.4,.09,.38,brick,mall);
-// Menteng cafe with striped canopy and outdoor table.
-const cafe=new THREE.Group();scene.add(cafe);cafe.position.set(-5,.18,2.55);
-box(0,.55,0,1.35,.85,1.05,mat('#f4e0cf'),cafe);box(0,1.02,.03,1.48,.12,1.14,brick,cafe);
-for(let i=0;i<5;i++)box(-.56+i*.28,1.12,.1,.14,.1,1.16,i%2?white:pink,cafe);
-box(0,.42,.55,.3,.48,.05,wood,cafe);
-for(const x of [-.7,.7]){cyl(x,.35,1,.055,.055,.55,wood,cafe);cyl(x,.65,1,.27,.27,.08,white,cafe)}
-// Small city park, stylized trees and benches.
-function tree(x,z,s=1,parent=scene){cyl(x,.39*s,z,.09*s,.09*s,.48*s,wood,parent);sphere(x,.78*s,z,.39*s,turf2,parent);sphere(x-.17*s,.9*s,z+.03,.27*s,turf,parent);sphere(x+.17*s,.9*s,z-.08,.26*s,turf,parent)}
-[[-6.2,-.7,1],[-5.8,-3.9,.8],[-1.4,-4.8,.9],[1.6,-4.7,.75],[5.8,-2.9,.9],[6,2.8,1],[3.1,5.4,.9],[-2.9,5.4,1],[-5.7,4.6,.85],[.2,5.8,.8]].forEach(p=>tree(...p));
-for(const [x,z] of [[-4.8,-.45],[1.8,2.1],[.2,4.9]]){box(x,.39,z,.85,.12,.26,wood);box(x,.64,z-.1,.85,.4,.09,wood)}
-// Warm street lamps.
-for(const [x,z] of [[-4.9,1],[-1.5,-1.2],[2.1,-.4],[4.9,2.4],[.2,4.8]]){cyl(x,.63,z,.035,.035,1.02,dark);sphere(x,1.2,z,.13,mat('#f7d79a',.4))}
-// A small Jakarta taxi/ride car.
-const car=new THREE.Group();scene.add(car);car.position.set(-5.25,.2,1.2);
-box(0,.34,0,.95,.32,.55,mat('#f2e9dc'),car);box(0,.57,-.02,.52,.25,.47,glass,car);
-for(const x of [-.31,.31])for(const z of [-.25,.25]){const w=cyl(x,.22,z,.12,.12,.07,dark,car,16);w.rotation.z=Math.PI/2}
-// Landmark labels as canvas sprites.
-function labelSprite(text){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='rgba(255,250,244,.94)';ctx.strokeStyle='#d8b8aa';ctx.lineWidth=4;roundRect(ctx,8,8,496,112,28);ctx.fill();ctx.stroke();ctx.fillStyle='#684d51';ctx.font='bold 37px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,65);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sp.scale.set(1.65,.42,1);return sp}
-function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-const markerMeshes=[];
-stops.forEach((s,i)=>{
- const g=new THREE.Group();scene.add(g);g.position.set(...s.pos);
- const stem=cyl(0,.25,0,.035,.035,.5,mat('#b56e79'),g);
- const orb=sphere(0,.58,0,.22,mat(i===0?'#d9a761':'#d9868c',.3));
- orb.material.emissive=new THREE.Color('#6a2c40');orb.material.emissiveIntensity=.22;g.add(orb);
- const ring=add(new THREE.TorusGeometry(.31,.035,8,28),gold,0,.58,0,g);ring.rotation.x=Math.PI/2;
- const hit=sphere(0,.58,0,.48,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),g);hit.userData.stopIndex=i;hit.userData.isHotspot=true;
- const spr=labelSprite(String(i+1).padStart(2,'0')+' · '+s.place.split(' · ')[0]);spr.position.set(0,1.15,0);g.add(spr);
- markerMeshes.push({group:g,orb,ring,hit,sprite:spr});
-});
-const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-function selectAtPointer(e){const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const found=raycaster.intersectObjects(markerMeshes.map(m=>m.hit),false)[0];if(found){choose(found.object.userData.stopIndex);}}
-canvas.addEventListener('pointerup',e=>{if(canvas.dataset.dragging!=='1')selectAtPointer(e);canvas.dataset.dragging='0'});
-canvas.addEventListener('pointerdown',()=>{canvas.dataset.dragging='0';});
-let pointerStart=null;canvas.addEventListener('pointerdown',e=>{pointerStart=[e.clientX,e.clientY]});canvas.addEventListener('pointerup',e=>{if(pointerStart&&Math.hypot(e.clientX-pointerStart[0],e.clientY-pointerStart[1])>6)canvas.dataset.dragging='1';pointerStart=null;},{capture:true});
-canvas.addEventListener('pointermove',e=>{const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);canvas.style.cursor=raycaster.intersectObjects(markerMeshes.map(m=>m.hit),false).length?'pointer':'grab';});
-let active=0;
-function choose(i){active=i;const s=stops[i];document.querySelectorAll('.stop').forEach((el,j)=>el.classList.toggle('active',j===i));document.querySelector('#selTime').textContent=s.time+' · STOP '+String(i+1).padStart(2,'0');document.querySelector('#selTitle').textContent=s.title;document.querySelector('#selPlace').textContent=s.place;document.querySelector('#selText').textContent=s.text;markerMeshes.forEach((m,j)=>{m.orb.scale.setScalar(j===i?1.45:1);m.ring.material=mat(j===i?'#e0aa65':'#c6a58d',.35,.35);m.sprite.scale.set(j===i?1.9:1.65,j===i?.49:.42,1)});const p=s.pos;controls.target.set(p[0]*.28,.55,p[2]*.28);}
+const list=document.getElementById('timeline');
+stops.forEach((s,i)=>{const li=document.createElement('li');li.className='stop'+(i===0?' active':'');li.tabIndex=0;li.innerHTML='<div class="time">'+s.time+'</div><div><div class="title">'+s.title+' <span>'+String(i+1).padStart(2,'0')+'</span></div><div class="place">'+s.place+'</div><div class="detail">'+s.short+'</div></div>';const fn=()=>choose(i);li.addEventListener('click',fn);li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}});list.appendChild(li);});
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xeee5df);
+const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(13,12,16);
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('scene'),antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(0xeee5df,1);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.target.set(0,.45,0);controls.minDistance=9;controls.maxDistance=29;controls.maxPolarAngle=Math.PI*.49;controls.autoRotate=true;controls.autoRotateSpeed=.7;
+scene.add(new THREE.HemisphereLight(0xfff5eb,0x68747a,1.9));const sun=new THREE.DirectionalLight(0xffe2c9,2.5);sun.position.set(-8,15,9);sun.castShadow=true;sun.shadow.mapSize.width=1024;sun.shadow.mapSize.height=1024;scene.add(sun);
+function material(color,rough=.8){return new THREE.MeshStandardMaterial({color:color,roughness:rough});}
+const grass=material(0xa8b99a),grassDark=material(0x80987d),road=material(0x888482),edge=material(0xe8d8ca),cream=material(0xf4e8d9),brick=material(0xb8786c),white=material(0xf2ede3),gold=material(0xd6aa63,.4),glass=material(0x9bbcc2,.35),wood=material(0x896957),water=material(0x8bb8bb,.3),dark=material(0x5c5960);
+function add(geo,mat,x,y,z,parent){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(parent||scene).add(o);return o;}
+function cube(x,y,z,w,h,d,m,p){return add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p);}
+function cylinder(x,y,z,rt,rb,h,m,p,seg){return add(new THREE.CylinderGeometry(rt,rb,h,seg||24),m,x,y,z,p);}
+function ball(x,y,z,r,m,p){return add(new THREE.SphereGeometry(r,16,12),m,x,y,z,p);}
+function cone(x,y,z,r,h,m,p,seg){return add(new THREE.ConeGeometry(r,h,seg||8),m,x,y,z,p);}
+const base=cylinder(0,-.43,0,8.1,7.7,.8,material(0xb98f7d),null,10);base.scale.z=.78;const land=cylinder(0,.02,0,7.92,7.85,.16,grass,null,10);land.scale.z=.78;
+// Road loop around the Jakarta miniature.
+const routePts=[[-6,.15,2.5],[-4.8,.15,1.2],[-4.2,.15,-1],[-2.8,.15,-2.8],[-.7,.15,-3.8],[1.1,.15,-3.4],[3.5,.15,-2.1],[4.9,.15,-.1],[4.5,.15,2],[2.9,.15,3.8],[.2,.15,4.8],[-2.5,.15,4.4],[-4.9,.15,3.1]].map(p=>new THREE.Vector3(p[0],p[1],p[2]));
+const route=new THREE.CatmullRomCurve3(routePts);add(new THREE.TubeGeometry(route,160,.32,10,false),edge,0,0,0);add(new THREE.TubeGeometry(route,160,.24,10,false),road,0,.02,0);
+for(let i=0;i<100;i+=3){const p=route.getPoint(i/99);cube(p.x,.19,p.z,.15,.025,.045,cream);}
+// City skyline blocks.
+function block(x,z,w,d,h,col){cube(x,.16+h/2,z,w,h,d,material(col));for(let yy=.48;yy<h;yy+=.42){for(let xx=-w/2+.16;xx<w/2-.08;xx+=.28){cube(x+xx,yy,z+d/2+.015,.11,.18,.025,glass);}}}
+[[-6,-4.8,1,1,2.5],[-4.8,-5.3,.8,.8,3.5],[-3.6,-5.4,.9,.8,2.7],[-1.8,-5.7,.8,.75,3.4],[.1,-5.8,.9,.8,2.8],[2,-5.4,.8,.8,3.8],[3.8,-5,.9,.85,2.9],[5.4,-4.3,.8,.8,3.3],[-6,4.7,.8,.8,2.5],[5.8,4.1,.8,.8,2.3]].forEach((b,i)=>block(b[0],b[1],b[2],b[3],b[4],i%2?0xbeb4ac:0xcdb8ab));
+// Kota Tua miniature: colonial facade and clock.
+const oldTown=new THREE.Group();scene.add(oldTown);oldTown.position.set(-3.8,.18,-2.85);
+cube(0,.65,0,2.5,1,1.12,material(0xe8d8bd),oldTown);cube(0,1.2,0,2.65,.14,1.2,brick,oldTown);
+for(let i=0;i<6;i++){const x=-1+i*.4;cube(x,.62,.59,.08,.82,.12,white,oldTown);cube(x,.2,.59,.18,.09,.18,white,oldTown);}
+cube(.78,1.48,0,.6,.6,.58,material(0xe4d0b4),oldTown);cone(.78,1.95,0,.45,.34,brick,oldTown,4);cylinder(.78,1.5,.31,.18,.18,.03,gold,oldTown,24);
+// Monas monument.
+const monas=new THREE.Group();scene.add(monas);monas.position.set(.15,.18,-2.25);
+cylinder(0,.12,0,1,1,.18,white,monas,32);cylinder(0,.25,0,.72,.9,.15,material(0xd8cfc4),monas,4);
+cylinder(0,1.35,0,.2,.58,2,white,monas,4);cylinder(0,2.43,0,.28,.28,.16,gold,monas,8);ball(0,2.68,0,.2,gold,monas);cone(0,2.99,0,.17,.42,gold,monas,7);
+// Bundaran HI round pool, statue.
+const hi=new THREE.Group();scene.add(hi);hi.position.set(4.35,.18,.8);cylinder(0,.15,0,1,1,.17,edge,hi,40);cylinder(0,.25,0,.77,.77,.12,water,hi,40);cylinder(0,.65,0,.14,.14,.75,wood,hi,14);ball(-.18,1.12,0,.11,gold,hi);ball(.18,1.12,0,.11,gold,hi);
+// Thamrin towers and mall.
+const mall=new THREE.Group();scene.add(mall);mall.position.set(3.1,.18,-2.5);cube(0,.45,0,2,.55,1.35,material(0xd5c3b5),mall);cube(-.48,1.75,-.1,.6,2.3,.78,glass,mall);cube(.36,2.1,-.1,.72,3,.8,glass,mall);cube(.36,3.65,-.1,.8,.12,.88,white,mall);cube(.88,.85,.15,.4,.9,.35,brick,mall);
+// Menteng cafe with awning and tables.
+const cafe=new THREE.Group();scene.add(cafe);cafe.position.set(-5,.18,2.55);cube(0,.52,0,1.35,.82,1.05,material(0xf0ddca),cafe);cube(0,.98,0,1.48,.12,1.14,brick,cafe);for(let i=0;i<5;i++)cube(-.56+i*.28,1.07,.08,.14,.09,1.14,i%2?white:material(0xd88c91),cafe);cube(0,.38,.55,.28,.48,.05,wood,cafe);for(let x of [-.7,.7]){cylinder(x,.35,1,.05,.05,.55,wood,cafe);cylinder(x,.64,1,.25,.25,.08,white,cafe);}
+// Park trees and lamps.
+function tree(x,z,s){cylinder(x,.36*s,z,.09*s,.09*s,.45*s,wood);ball(x,.78*s,z,.38*s,grassDark);ball(x-.16*s,.9*s,z+.02,.27*s,grass);ball(x+.16*s,.89*s,z-.07,.26*s,grass);}
+[[-6.1,-.7,1],[-5.8,-3.9,.8],[-1.4,-4.8,.9],[1.6,-4.7,.75],[5.8,-2.9,.9],[6,2.8,1],[3.1,5.4,.9],[-2.9,5.4,1],[-5.7,4.6,.85],[.2,5.8,.8]].forEach(p=>tree(p[0],p[1],p[2]));
+for(const p of [[-4.8,-.45],[1.8,2.1],[.2,4.9]]){cube(p[0],.39,p[1],.85,.12,.26,wood);cube(p[0],.64,p[1]-.1,.85,.4,.09,wood);}
+for(const p of [[-4.9,1],[-1.5,-1.2],[2.1,-.4],[4.9,2.4],[.2,4.8]]){cylinder(p[0],.62,p[1],.035,.035,1,dark);ball(p[0],1.18,p[1],.13,material(0xf3d49a,.4));}
+// Taxi.
+const taxi=new THREE.Group();scene.add(taxi);taxi.position.set(-5.2,.2,1.2);cube(0,.34,0,.95,.32,.55,material(0xf1e9df),taxi);cube(0,.57,-.02,.52,.25,.47,glass,taxi);for(const x of [-.31,.31])for(const z of [-.25,.25]){const wheel=cylinder(x,.21,z,.12,.12,.07,dark,taxi,16);wheel.rotation.z=Math.PI/2;}
+// Labels are HTML buttons overlaid at the corresponding projected marker positions.
+const markers=[];stops.forEach((s,i)=>{const g=new THREE.Group();scene.add(g);g.position.set(s.pos[0],.2,s.pos[2]);cylinder(0,.25,0,.035,.035,.5,brick,g);const orb=ball(0,.58,0,.2,material(i===0?0xd7a45e:0xd7838c,.3),g);orb.material.emissive=new THREE.Color(0x682b3b);orb.material.emissiveIntensity=.17;const ring=add(new THREE.TorusGeometry(.3,.035,8,24),gold,0,.58,0,g);ring.rotation.x=Math.PI/2;const hit=ball(0,.58,0,.47,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),g);hit.userData.stopIndex=i;markers.push({g,orb,ring,hit});});
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2(),canvas=renderer.domElement;let pointerDown=null,dragged=false;
+canvas.addEventListener('pointerdown',e=>{pointerDown=[e.clientX,e.clientY];dragged=false;});
+canvas.addEventListener('pointermove',e=>{if(pointerDown&&Math.hypot(e.clientX-pointerDown[0],e.clientY-pointerDown[1])>5)dragged=true;});
+canvas.addEventListener('pointerup',e=>{if(dragged)return;const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const found=ray.intersectObjects(markers.map(m=>m.hit),false)[0];if(found)choose(found.object.userData.stopIndex);});
+function choose(i){const s=stops[i];document.querySelectorAll('.stop').forEach((e,j)=>e.classList.toggle('active',j===i));document.getElementById('selTime').textContent=s.time+' · STOP '+String(i+1).padStart(2,'0');document.getElementById('selTitle').textContent=s.title;document.getElementById('selPlace').textContent=s.place;document.getElementById('selText').textContent=s.text;markers.forEach((m,j)=>{m.orb.scale.setScalar(j===i?1.5:1);m.ring.material=material(j===i?0xe1b06a:0xc4a28d,.4);});controls.target.set(s.pos[0]*.24,.55,s.pos[2]*.24);}
 choose(0);
-let auto=true;document.querySelector('#rotate').onclick=()=>{auto=!auto;controls.autoRotate=auto;document.querySelector('#rotate').setAttribute('aria-pressed',String(auto));document.querySelector('#rotate').textContent=auto?'⟳ Auto rotate':'Ⅱ Auto rotate'};
-document.querySelector('#reset').onclick=()=>{camera.position.set(13,12,16);controls.target.set(0,.45,0);controls.update()};
-document.querySelector('#full').onclick=()=>{const el=document.querySelector('.stage-wrap');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(canvas);resize();
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
-</script>
-</body></html>
+document.getElementById('rotate').onclick=()=>{controls.autoRotate=!controls.autoRotate;document.getElementById('rotate').setAttribute('aria-pressed',String(controls.autoRotate));document.getElementById('rotate').textContent=controls.autoRotate?'⟳ Auto rotate':'Ⅱ Auto rotate';};
+document.getElementById('reset').onclick=()=>{camera.position.set(13,12,16);controls.target.set(0,.45,0);controls.update();};
+document.getElementById('full').onclick=()=>{const el=document.querySelector('.stagewrap');if(!document.fullscreenElement)el.requestFullscreen&&el.requestFullscreen();else document.exitFullscreen&&document.exitFullscreen();};
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(canvas);resize();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
+}catch(err){console.error(err);showError('Terjadi error saat membuat scene: '+(err&&err.message?err.message:'unknown error'));}
+})();
+</script></body></html>
