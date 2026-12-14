@@ -40,6 +40,16 @@ h2{font:500 23px Georgia,serif;margin:6px 0 0;color:#eee4d6}
 body[data-time="golden"] .map-time-pill,body[data-time="night"] .map-time-pill{border-color:#48576c;background:#101827ef;color:#e8d8c3}
 body[data-time="morning"] .scene-label,body[data-time="day"] .scene-label{background:#f7faf4ef;border-color:#c7d6d9;color:#40596a}
 body[data-time="morning"] .scene-instruction,body[data-time="day"] .scene-instruction{background:#f7faf4ef;border-color:#c7d6d9;color:#526b79}
+.stop-nav{position:absolute;left:15px;bottom:14px;z-index:3;display:flex;align-items:center;gap:7px;padding:5px;border:1px solid #455369;background:#101827ef;border-radius:28px;box-shadow:0 8px 22px #02071355;color:#e8d8c3}
+.stop-nav-btn{border:0;background:transparent;color:#e8d8c3;border-radius:22px;padding:8px 12px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.stop-nav-btn:hover:not(:disabled){background:#35465b;color:#fff}
+.stop-nav-btn:disabled{opacity:.35;cursor:not-allowed}
+#stepIndicator{min-width:44px;text-align:center;color:#d0ad7d;font-size:9px;font-weight:900;letter-spacing:.1em}
+body[data-time="morning"] .stop-nav,body[data-time="day"] .stop-nav{background:#f7faf4ef;border-color:#c7d6d9;color:#40596a}
+body[data-time="morning"] .stop-nav-btn,body[data-time="day"] .stop-nav-btn{color:#40596a}
+body[data-time="morning"] .stop-nav-btn:hover:not(:disabled),body[data-time="day"] .stop-nav-btn:hover:not(:disabled){background:#e3ebeb}
+@media(max-width:620px){.stop-nav{left:8px;bottom:8px;gap:2px;padding:4px}.stop-nav-btn{padding:8px 9px;font-size:9px}.map-time-pill{right:8px;top:8px}.scene-instruction{right:8px;bottom:61px;left:auto;font-size:7px}.actions{gap:5px}}
+
 
 .loader{position:absolute;inset:0;display:grid;place-items:center;background:#0a101b;color:#c8b9a3;text-align:center;padding:20px;font:italic 17px Georgia,serif;z-index:4}
 .loader small{display:block;color:#8e98a7;font:9px/1.7 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
@@ -80,20 +90,25 @@ footer{text-align:center;color:var(--muted);font-size:8px;letter-spacing:.2em;te
 </header>
 <section class="layout">
 <article class="card">
-<div class="card-head"><div><div class="kicker">a little 3D model of our city</div><h2>Jakarta 3D landmark map</h2></div><div class="actions"><button class="btn" id="rotate" aria-pressed="true">◉ Auto orbit</button><button class="btn" id="reset">↺ Reset camera</button><button class="btn" id="full">⛶ Fullscreen</button></div></div>
+<div class="card-head"><div><div class="kicker">a little 3D model of our city</div><h2>Jakarta 3D landmark map</h2></div><div class="actions"><button class="btn" id="soundToggle" aria-pressed="false">♫ Sound: Off</button><button class="btn" id="rotate" aria-pressed="true">◉ Auto orbit</button><button class="btn" id="reset">↺ Reset camera</button><button class="btn" id="full">⛶ Fullscreen</button></div></div>
 <div class="stage-wrap" id="stageWrap">
 <canvas id="scene3d" aria-label="Peta 3D Jakarta dengan karakter kartun Nazhifa dan Bani berjalan bergandengan tangan"></canvas>
 <div class="loader" id="loader">Menyiapkan kota kecil kita…<small>building the night scene · loading 3D</small></div>
 <div class="stage-sheen"></div>
 <div class="scene-label"><span class="live-dot"></span><span>Jakarta · 3D landmark map</span></div>
 <div class="map-time-pill" id="mapTimeBadge">08.00 · PAGI CERAH</div>
-<div class="scene-instruction">Klik pin agenda · drag untuk memutar · scroll untuk zoom</div>
+<div class="stop-nav" aria-label="Navigasi tempat kencan">
+ <button class="stop-nav-btn" id="previousStop" type="button" aria-label="Tempat sebelumnya" title="Tempat sebelumnya">← Sebelumnya</button>
+ <span id="stepIndicator">01 / 09</span>
+ <button class="stop-nav-btn" id="nextStop" type="button" aria-label="Tempat berikutnya" title="Tempat berikutnya">Selanjutnya →</button>
+</div>
+<div class="scene-instruction">Klik pin atau gunakan panah kiri/kanan · drag untuk memutar · scroll untuk zoom</div>
 </div>
 <div class="credit"><span>NAZHIFA + BANI · JAKARTA DATE MAP</span><span id="renderMode">MENYIAPKAN KOTA 3D</span></div>
 </article>
 <aside class="card">
 <div class="card-head"><div><div class="kicker">from morning to city lights</div><h2>Our date itinerary</h2></div></div>
-<p class="desc">Pilih salah satu agenda. Pasangan kartun akan bergerak menyusuri jalan menuju landmark berikutnya.</p>
+<p class="desc">Pilih agenda atau gunakan tombol Sebelumnya / Selanjutnya. Pasangan akan bergerak menuju lokasi berikutnya. Musik latar dan bunyi perpindahan dapat dinyalakan melalui tombol Sound.</p>
 <ol class="timeline" id="timeline"></ol>
 <div class="selected" aria-live="polite"><small id="selTime">08.00 · STOP 01</small><h3 id="selTitle">Coffee & breakfast</h3><div class="where" id="selPlace">Menteng · Jakarta Pusat</div><p id="selText"></p></div>
 <p class="note">Catatan: model bangunan dibuat sebagai interpretasi 3D bergaya kartun berdasarkan ciri visual landmark asli. Jam operasional, tiket, reservasi, dan rute perjalanan perlu dicek mendekati tanggal kencan.</p>
@@ -118,6 +133,20 @@ const stops=[
 ];
 const timeline=document.getElementById("timeline");
 let active=0,chooseStop=null,pendingStop=0;
+function goToStop(delta){
+ const next=Math.max(0,Math.min(stops.length-1,active+delta));
+ if(next===active)return;
+ if(chooseStop)chooseStop(next);
+ else{pendingStop=next;updatePanel(next);}
+}
+document.getElementById("previousStop").addEventListener("click",function(){goToStop(-1);});
+document.getElementById("nextStop").addEventListener("click",function(){goToStop(1);});
+document.addEventListener("keydown",function(e){
+ const tag=(document.activeElement&&document.activeElement.tagName||"").toLowerCase();
+ if(tag==="input"||tag==="textarea"||tag==="select"||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==="ArrowLeft"){e.preventDefault();goToStop(-1);}
+ if(e.key==="ArrowRight"){e.preventDefault();goToStop(1);}
+});
 stops.forEach(function(s,i){
  const li=document.createElement("li");li.className="stop"+(i===0?" active":"");li.tabIndex=0;
  li.innerHTML='<div class="time">'+s.time+'</div><div><div class="stop-title"><span>'+s.title+'</span><span class="stop-num">'+String(i+1).padStart(2,"0")+'</span></div><div class="place">'+s.place+'</div><div class="detail">'+s.short+'</div></div>';
@@ -125,6 +154,63 @@ stops.forEach(function(s,i){
  li.addEventListener("click",pick);li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
  timeline.appendChild(li);
 });
+let audioContext=null,musicBus=null,musicTimer=null,soundEnabled=false,musicPhrase=0;
+function getAudioContext(){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)throw new Error("Browser ini belum mendukung Web Audio");
+ if(!audioContext)audioContext=new AudioContextClass();
+ if(audioContext.state==="suspended")audioContext.resume();
+ if(!musicBus){
+  musicBus=audioContext.createGain();musicBus.gain.value=.62;musicBus.connect(audioContext.destination);
+ }
+ return audioContext;
+}
+function softNote(freq,when,duration,volume,wave){
+ const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+ osc.type=wave||"sine";osc.frequency.setValueAtTime(freq,when);
+ gain.gain.setValueAtTime(.0001,when);
+ gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),when+.22);
+ gain.gain.setTargetAtTime(.0001,when+Math.max(.25,duration-.25),.38);
+ osc.connect(gain);gain.connect(musicBus);
+ osc.start(when);osc.stop(when+duration+.5);
+}
+function playMusicPhrase(){
+ if(!soundEnabled||!audioContext)return;
+ const now=audioContext.currentTime+.08;
+ const patterns=[[261.63,329.63,392.00,329.63],[220.00,293.66,369.99,293.66],[246.94,329.63,392.00,329.63],[196.00,293.66,349.23,293.66]];
+ const phrase=patterns[musicPhrase%patterns.length];musicPhrase++;
+ phrase.forEach(function(freq,i){softNote(freq,now+i*.72,2.1,.022,"sine");});
+ softNote(phrase[0]/2,now,3.0,.014,"triangle");
+}
+function playMoveChime(){
+ if(!soundEnabled||!audioContext)return;
+ const now=audioContext.currentTime+.02;
+ softNote(659.25,now,.78,.045,"sine");
+ softNote(880,now+.13,.95,.032,"sine");
+}
+function toggleSound(){
+ const button=document.getElementById("soundToggle");
+ try{
+  getAudioContext();
+  soundEnabled=!soundEnabled;
+  if(soundEnabled){
+   musicBus.gain.cancelScheduledValues(audioContext.currentTime);
+   musicBus.gain.setTargetAtTime(.62,audioContext.currentTime,.2);
+   button.textContent="♫ Sound: On";button.setAttribute("aria-pressed","true");
+   playMusicPhrase();musicTimer=window.setInterval(playMusicPhrase,3100);
+   playMoveChime();
+  }else{
+   if(musicTimer){window.clearInterval(musicTimer);musicTimer=null;}
+   musicBus.gain.cancelScheduledValues(audioContext.currentTime);
+   musicBus.gain.setTargetAtTime(.0001,audioContext.currentTime,.16);
+   button.textContent="♫ Sound: Off";button.setAttribute("aria-pressed","false");
+  }
+ }catch(error){
+  console.warn("Audio is unavailable:",error);
+  button.textContent="♫ Sound unavailable";button.disabled=true;
+ }
+}
+document.getElementById("soundToggle").addEventListener("click",toggleSound);
 function updatePanel(i){
  active=i;
  document.querySelectorAll(".stop").forEach(function(el,j){el.classList.toggle("active",j===i);});
@@ -132,6 +218,8 @@ function updatePanel(i){
  document.getElementById("selTitle").textContent=stops[i].title;
  document.getElementById("selPlace").textContent=stops[i].place;
  document.getElementById("selText").textContent=stops[i].text;
+ const step=document.getElementById("stepIndicator");if(step)step.textContent=String(i+1).padStart(2,"0")+" / "+String(stops.length).padStart(2,"0");
+ const prev=document.getElementById("previousStop"),next=document.getElementById("nextStop");if(prev)prev.disabled=i===0;if(next)next.disabled=i===stops.length-1;
 }
 updatePanel(0);
 
@@ -531,8 +619,8 @@ async function startScene(){
   imageTexture.encoding=THREE.sRGBEncoding;
   const avatarMaterial=new THREE.SpriteMaterial({map:imageTexture,transparent:true,alphaTest:.035,depthWrite:false,toneMapped:false});
   avatar=new THREE.Sprite(avatarMaterial);
-  avatar.scale.set(1.74,3.105,1);
-  avatar.position.set(0,1.55,0);
+  avatar.scale.set(.78,1.4,1);
+  avatar.position.set(0,.72,0);
   couple.add(avatar);
  }catch(error){
   console.warn("Could not load couple art; using a simple fallback.",error);
@@ -597,8 +685,10 @@ async function startScene(){
   walking=diff.length()>.08;
  }
  chooseStop=function(i){
+  const changed=i!==active;
   updatePanel(i);
   setTimeTheme(i);
+  if(changed)playMoveChime();
   markers.forEach(function(m,j){
    m.orb.material.color.setHex(j===i?0xe4bd7e:0x847e85);
    m.orb.material.emissive.setHex(j===i?0x895d35:0x342d36);
@@ -644,16 +734,16 @@ async function startScene(){
    if(raw>=1){couple.position.copy(movement.target);movement=null;walking=false;}
   }
   if(avatar){
-   const bob=walking?Math.abs(Math.sin(time*8.4))*.075:Math.sin(time*1.8)*.018;
-   avatar.position.y=1.55+bob;
+   const bob=walking?Math.abs(Math.sin(time*8.4))*.035:Math.sin(time*1.8)*.018;
+   avatar.position.y=.72+bob;
    avatar.material.rotation=walking?Math.sin(time*8.4)*.018:Math.sin(time*1.8)*.004;
-   avatar.scale.y=3.105+(walking?Math.sin(time*8.4)*.018:0);
+   avatar.scale.y=1.4+(walking?Math.sin(time*8.4)*.008:0);
   }
   controls.update();renderer.render(scene,camera);
  }
  tick();
  document.getElementById("loader").style.display="none";
- document.getElementById("renderMode").textContent="REAL-TIME 3D · COUPLE WALK ANIMATION";
+ document.getElementById("renderMode").textContent="REAL-TIME 3D · ANIMATED COUPLE · ORIGINAL AMBIENT SOUND";
 }
 (async function boot(){
  try{await loadThree();await startScene();}
