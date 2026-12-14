@@ -904,7 +904,7 @@ async function startScene(){
  // The inner arms of both figures meet at one shared hand.
  sphere(0,.72,.105,.105,joinedSkin,couple);
  couple.position.set(stops[0].pos[0],.04,stops[0].pos[2]);
- couple.rotation.y=-.55;
+ couple.rotation.y=.68;
  couple.position.set(stops[0].pos[0],.04,stops[0].pos[2]);
  couple.rotation.y=-.55;
  // Pin markers and their invisible pointer targets.
@@ -1001,7 +1001,7 @@ async function startScene(){
    const t=1-Math.pow(1-raw,3);
    couple.position.copy(movement.curve.getPoint(t));
    const tangent=movement.curve.getTangent(Math.max(.001,Math.min(.999,t)));
-   if(tangent.lengthSq()>.0001)couple.rotation.y=Math.atan2(-tangent.x,-tangent.z);
+   if(tangent.lengthSq()>.0001)couple.rotation.y=Math.atan2(tangent.x,tangent.z);
    if(raw>=1){couple.position.copy(movement.target);movement=null;walking=false;}
   }
   const step=walking?Math.sin(time*9.2):Math.sin(time*1.8)*.025;
