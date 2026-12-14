@@ -74,10 +74,128 @@ footer{text-align:center;color:var(--muted);font-size:8px;letter-spacing:.2em;te
 @media(max-width:970px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-quote{max-width:520px}.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}}
 @media(max-width:620px){.page{padding:15px 10px 25px}.top{font-size:8px}.hero{margin:29px 3px 22px;gap:16px}h1{font-size:53px}.intro{font-size:12px}.hero-quote{font-size:15px}.card-head{align-items:flex-start;flex-direction:column;padding:15px}.actions{justify-content:flex-start}.stage-wrap{margin:0 7px}#scene3d{height:420px}.timeline{grid-template-columns:1fr}.credit{font-size:7px}.scene-instruction{left:10px;right:auto;font-size:8px}.love{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Romantic opening letter and five-question invitation gate */
+body.gate-active{overflow:hidden;background:#f3e9dd;color:#60493f}
+body.gate-active:before{opacity:.09;background-image:radial-gradient(#9b765e .6px,transparent .6px);background-size:23px 23px}
+body.gate-active #appMain{display:none!important}
+#welcomeGate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;padding:26px 16px;background:radial-gradient(ellipse at 10% 10%,#fff9ec 0,transparent 36rem),radial-gradient(ellipse at 92% 92%,#f2c9b9 0,transparent 34rem),linear-gradient(145deg,#f5eadb,#f4ddd4 55%,#e8d9ca);color:#60483d}
+.gate-wrap{width:min(100%,760px);position:relative;margin:auto}
+.gate-screen{position:relative;width:100%;padding:clamp(25px,5vw,54px);border:1px solid #e4cdb9;border-radius:27px;background:linear-gradient(145deg,#fffaf0,#f7e9d9);box-shadow:0 30px 100px #734c3528,0 5px 14px #71452b12;text-align:center;overflow:hidden;animation:gate-rise .6s cubic-bezier(.2,.75,.25,1) both}
+.gate-screen[hidden]{display:none!important}
+.gate-screen:before{content:"";position:absolute;inset:12px;border:1px dashed #d7bca4;border-radius:19px;pointer-events:none}
+.gate-screen:after{content:"";position:absolute;right:-44px;top:-56px;width:165px;height:165px;border-radius:50%;background:#eeb7a522;pointer-events:none}
+@keyframes gate-rise{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.gate-sparkle{position:fixed;z-index:0;color:#d88785;opacity:.45;font-size:28px}.sparkle-one{left:8%;top:18%}.sparkle-two{right:9%;bottom:16%;font-size:22px}
+.envelope-art{width:158px;height:112px;margin:0 auto 24px;position:relative;border:2px solid #d4a987;border-radius:12px;background:linear-gradient(145deg,#f2d9bc,#e8c6a9);box-shadow:0 12px 25px #70452d20;display:grid;place-items:center;transform:rotate(-3deg)}
+.envelope-art:before{content:"";position:absolute;left:0;right:0;top:-1px;height:63px;background:linear-gradient(145deg,#f8e8d1,#e5c2a4);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;filter:drop-shadow(0 2px 2px #8d65452a)}
+.envelope-art:after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;background:linear-gradient(135deg,#f2d9bd,#dfb99a);clip-path:polygon(0 100%,50% 0,100% 100%);border-radius:0 0 10px 10px}
+.envelope-stamp{position:absolute;z-index:2;bottom:16px;left:calc(50% - 14px);width:28px;height:28px;border-radius:50%;background:#b65c5c;color:#ffe5d9;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 5px #6a302b44}
+.envelope-mark{position:absolute;z-index:1;top:17px;color:#966c50;font-size:31px}
+.envelope-text{position:absolute;z-index:1;bottom:27px;right:14px;font-size:7px;letter-spacing:.15em;font-weight:900;color:#9c7357}
+.gate-eyebrow{position:relative;z-index:1;color:#b87970;font-size:9px;letter-spacing:.24em;font-weight:900}
+.gate-title{position:relative;z-index:1;color:#6e4b3d;font:500 clamp(34px,6vw,56px)/1.08 Georgia,serif;margin:15px 0}
+.gate-title em{font-style:italic;color:#bc7776}
+.gate-copy{position:relative;z-index:1;max-width:540px;margin:0 auto 25px;color:#80695c;font:15px/1.8 Georgia,serif}
+.gate-primary,.gate-secondary{position:relative;z-index:1;border-radius:999px;padding:13px 22px;font:800 12px Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.gate-primary{border:1px solid #c96d6d;background:linear-gradient(135deg,#e88b88,#c85f6b);color:#fffaf4;box-shadow:0 8px 20px #c66e6a35}
+.gate-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 26px #c66e6a44}
+.gate-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.gate-secondary{border:1px solid #dfc7b6;background:#f7eadc;color:#886a5b;box-shadow:0 5px 14px #79513912}
+.gate-secondary:hover{background:#f2e1d2;transform:translateY(-1px)}
+.gate-footer{position:relative;z-index:1;margin-top:26px;color:#b69a83;font-size:8px;letter-spacing:.2em;font-weight:900}
+.paper-top{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;color:#b17d68;font-size:8px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.letter-heart{position:relative;z-index:1;font:40px Georgia,serif;color:#c87679;margin:23px 0 12px}
+.letter-greeting{position:relative;z-index:1;color:#704e3f;font:italic 23px Georgia,serif;margin:0 0 12px}
+.letter-body{position:relative;z-index:1;max-width:590px;margin:0 auto;color:#826a5a;font:15px/1.9 Georgia,serif}
+.letter-question{position:relative;z-index:1;max-width:560px;margin:24px auto 24px;padding:19px 18px;border-top:1px solid #e3c8af;border-bottom:1px solid #e3c8af;color:#744f42;font:italic 23px/1.45 Georgia,serif}
+.letter-actions{position:relative;z-index:1;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.paper-sign{position:relative;z-index:1;margin-top:26px;color:#967865;font:italic 14px/1.6 Georgia,serif}.paper-sign strong{font:italic 23px Georgia,serif;color:#bd7472}
+.decline-heart{position:relative;z-index:1;margin:2px auto 18px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#f4ddd5;color:#c97979;font-size:32px}
+.quiz-screen{text-align:left}
+.quiz-screen:before{inset:12px}
+.quiz-progress{position:relative;z-index:1;display:flex;gap:7px;margin:20px 0 24px}
+.quiz-progress i{height:5px;flex:1;border-radius:6px;background:#ead8c7;transition:background .25s}
+.quiz-progress i.active,.quiz-progress i.done{background:#d77977}
+.quiz-title{position:relative;z-index:1;margin:11px 0 6px;color:#6e4b3d;font:500 clamp(25px,4.4vw,36px)/1.14 Georgia,serif}
+.quiz-helper{position:relative;z-index:1;margin:0 0 20px;color:#927866;font:13px/1.6 Georgia,serif}
+.question-count{position:relative;z-index:1;color:#bd7773;font-size:9px;letter-spacing:.15em;font-weight:900;margin-bottom:8px}
+.question-title{position:relative;z-index:1;color:#644a3d;font:500 21px/1.3 Georgia,serif;margin:0 0 17px}
+.answer-list{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.answer-choice{min-height:56px;padding:12px 15px;text-align:left;border:1px solid #e4cdbc;border-radius:14px;background:#fff7ec;color:#765d4e;font:700 12px/1.45 Inter,system-ui,sans-serif;cursor:pointer;transition:.18s}
+.answer-choice:hover{border-color:#d79a8d;background:#fff0e7;transform:translateY(-1px)}
+.answer-choice.selected{border-color:#c76c70;background:#f9e2df;color:#8f4e51;box-shadow:inset 0 0 0 1px #d88e89}
+.quiz-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px}
+#answerHint{color:#ad9180;font-size:10px}
+.quiz-bottom .gate-primary{white-space:nowrap}
+.question-count,#quizCount{font-variant-numeric:tabular-nums}
+.complete-seal{position:relative;z-index:1;width:66px;height:66px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;background:#f5d9d0;color:#c46e71;font-size:30px;box-shadow:0 0 0 8px #f9e9df}
+.answer-summary{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:23px auto}
+.answer-summary div{padding:10px 12px;border:1px solid #ead5c1;border-radius:12px;background:#fff6eb;text-align:left;color:#8a6d5c;font-size:10px;line-height:1.5}
+.answer-summary b{display:block;margin-bottom:3px;color:#b87773;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.gate-unlock{font-size:13px;padding:15px 28px}
+@media(max-width:600px){#welcomeGate{padding:12px}.gate-screen{padding:25px 19px;border-radius:21px}.letter-actions{flex-direction:column}.letter-actions button{width:100%}.letter-question{font-size:20px}.answer-list{grid-template-columns:1fr}.quiz-bottom{align-items:stretch;flex-direction:column}.quiz-bottom .gate-primary{width:100%}.paper-top{font-size:7px}.answer-summary{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-<body>
-<main class="page">
+<body class="gate-active">
+<section id="welcomeGate" aria-live="polite">
+ <div class="gate-sparkle sparkle-one">♡</div><div class="gate-sparkle sparkle-two">✦</div>
+ <div class="gate-wrap">
+  <section class="gate-screen" id="gateEnvelope">
+   <div class="envelope-art"><div class="envelope-stamp">♡</div><div class="envelope-mark">✉</div><div class="envelope-text">UNTUK NAZHIFA</div></div>
+   <div class="gate-eyebrow">A LITTLE LETTER, JUST FOR YOU</div>
+   <h1 class="gate-title">Ada surat kecil<br><em>untukmu, Nazhifa.</em></h1>
+   <p class="gate-copy">Aku punya satu rencana sederhana. Tapi sebelum kamu melihatnya, ada surat yang ingin kusampaikan lebih dulu.</p>
+   <button class="gate-primary" id="openLetter" type="button">Buka surat ♡</button>
+   <div class="gate-footer">DARI BANI · DENGAN SEPENUH HATI</div>
+  </section>
+
+  <section class="gate-screen" id="gateProposal" hidden>
+   <div class="paper-top"><span>✦ SURAT UNTUK NAZHIFA ✦</span><span>14 · 12 · 2026</span></div>
+   <div class="letter-heart">♡</div>
+   <p class="letter-greeting">Hai, Nazhifa.</p>
+   <p class="letter-body">Aku ingin mengajakmu menghabiskan satu hari bersama. Kita bisa menjelajahi Jakarta, mengunjungi tempat-tempat yang seru, mencicipi makanan enak, mengambil foto, dan membuat cerita kecil yang bisa kita ingat nanti.</p>
+   <div class="letter-question">Apakah kamu mau menghabiskan waktu kamu seharian bersamaku?</div>
+   <div class="letter-actions">
+    <button class="gate-primary" id="acceptDate" type="button">♥ Iya, aku mau</button>
+    <button class="gate-secondary" id="declineDate" type="button">Tidak, aku tidak mau</button>
+   </div>
+   <div class="paper-sign">Dengan harapan dan senyum,<br><strong>Bani ♡</strong></div>
+  </section>
+
+  <section class="gate-screen" id="gateDecline" hidden>
+   <div class="decline-heart">♡</div>
+   <div class="gate-eyebrow">A LITTLE NOTE FOR YOU</div>
+   <h2 class="gate-title">Yah... tidak apa-apa. <em>♡</em></h2>
+   <p class="gate-copy">Kalau kamu belum mau, aku mengerti. Peta dan rundown perjalanan kita akan tetap tertutup. Terima kasih sudah membaca surat kecil ini.</p>
+   <button class="gate-secondary" id="returnLetter" type="button">Kembali ke surat</button>
+   <div class="gate-footer">THE LITTLE CITY ADVENTURE IS STILL CLOSED</div>
+  </section>
+
+  <section class="gate-screen quiz-screen" id="gateQuiz" hidden>
+   <div class="paper-top"><span>✦ SEBELUM KITA BERANGKAT ✦</span><span id="quizCount">01 / 05</span></div>
+   <div class="quiz-progress" id="quizProgress"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+   <div class="gate-eyebrow">FIVE LITTLE QUESTIONS</div>
+   <h2 class="quiz-title">Biar aku tahu hari seperti apa yang kamu suka.</h2>
+   <p class="quiz-helper">Tidak ada jawaban benar atau salah. Pilih yang paling kamu suka, ya. ♡</p>
+   <div class="question-count" id="questionCount">PERTANYAAN 1 DARI 5</div>
+   <h3 class="question-title" id="questionTitle"></h3>
+   <div class="answer-list" id="answerList"></div>
+   <div class="quiz-bottom"><span id="answerHint">Pilih satu jawaban untuk melanjutkan.</span><button class="gate-primary" id="nextQuestion" type="button" disabled>Selanjutnya →</button></div>
+  </section>
+
+  <section class="gate-screen" id="gateComplete" hidden>
+   <div class="complete-seal">♥</div>
+   <div class="gate-eyebrow">ALL FIVE ANSWERS, CHECKED!</div>
+   <h2 class="gate-title">Yeay, kita berangkat! <em>♡</em></h2>
+   <p class="gate-copy">Terima kasih sudah menjawab semuanya. Sekarang waktunya melihat peta kecil kita dan perjalanan seharian di Jakarta.</p>
+   <div class="answer-summary" id="answerSummary"></div>
+   <button class="gate-primary gate-unlock" id="unlockDate" type="button">Buka peta & rundown kita ♡</button>
+   <div class="gate-footer">NAZHIFA & BANI · A DAY TO REMEMBER</div>
+  </section>
+ </div>
+</section>
+<main class="page" id="appMain" hidden>
 <nav class="top"><div class="brand"><span class="brand-mark">∞</span><span>Our little city escape</span></div><div>JAKARTA · LANDMARK DATE EDITION</div></nav>
 <header class="hero">
 <div>
@@ -120,6 +238,69 @@ footer{text-align:center;color:var(--muted);font-size:8px;letter-spacing:.2em;te
 <script>
 (function(){
 "use strict";
+
+const quizQuestions=[
+ {title:"Kalau kita mulai hari, suasana seperti apa yang kamu suka?",answers:["Kopi dan sarapan santai ☕","Matcha atau teh hangat 🍵","Jalan pagi cari camilan 🥐","Apa saja, asal sama kamu ♡"]},
+ {title:"Saat jalan-jalan, tempat seperti apa yang paling kamu suka?",answers:["Bangunan klasik dan Kota Tua 🏛️","Museum dan cerita sejarah 📚","Taman, landmark, dan foto-foto 📸","Mall dan tempat yang nyaman 🛍️"]},
+ {title:"Kalau waktunya makan, kamu paling ingin apa?",answers:["Makanan Indonesia 🍚","Pasta atau makanan western 🍝","Café dan dessert manis 🍰","Aku ikut pilihanmu ♡"]},
+ {title:"Menjelang sore, kegiatan mana yang paling kamu pilih?",answers:["Menikmati sunset dan foto berdua 🌇","Window shopping santai 🛍️","Jalan-jalan sambil ngobrol 🌿","Cari minuman dan camilan 🧋"]},
+ {title:"Bagaimana cara paling menyenangkan untuk menutup hari?",answers:["Dinner romantis 🕯️","Dessert dan minuman manis 🍨","Menikmati lampu kota malam 🌃","Yang penting pulang dengan senyum ♡"]}
+];
+const quizAnswers=Array(5).fill(null);
+let quizIndex=0;
+function showGateScreen(id){
+ document.querySelectorAll("#welcomeGate .gate-screen").forEach(function(screen){screen.hidden=screen.id!==id;});
+}
+document.getElementById("openLetter").addEventListener("click",function(){showGateScreen("gateProposal");});
+document.getElementById("acceptDate").addEventListener("click",function(){quizIndex=0;renderQuestion();showGateScreen("gateQuiz");});
+document.getElementById("declineDate").addEventListener("click",function(){showGateScreen("gateDecline");});
+document.getElementById("returnLetter").addEventListener("click",function(){showGateScreen("gateProposal");});
+function renderQuestion(){
+ const q=quizQuestions[quizIndex];
+ document.getElementById("quizCount").textContent=String(quizIndex+1).padStart(2,"0")+" / 05";
+ document.getElementById("questionCount").textContent="PERTANYAAN "+(quizIndex+1)+" DARI 5";
+ document.getElementById("questionTitle").textContent=q.title;
+ document.getElementById("answerHint").textContent="Pilih satu jawaban untuk melanjutkan.";
+ const progress=document.querySelectorAll("#quizProgress i");
+ progress.forEach(function(dot,i){dot.classList.toggle("active",i===quizIndex);dot.classList.toggle("done",i<quizIndex);});
+ const list=document.getElementById("answerList");list.innerHTML="";
+ q.answers.forEach(function(answer,i){
+  const button=document.createElement("button");button.type="button";button.className="answer-choice"+(quizAnswers[quizIndex]===i?" selected":"");button.textContent=answer;
+  button.setAttribute("aria-pressed",String(quizAnswers[quizIndex]===i));
+  button.addEventListener("click",function(){
+   quizAnswers[quizIndex]=i;
+   list.querySelectorAll(".answer-choice").forEach(function(el,j){el.classList.toggle("selected",j===i);el.setAttribute("aria-pressed",String(j===i));});
+   document.getElementById("answerHint").textContent="Jawabanmu sudah tersimpan ♡";
+   const next=document.getElementById("nextQuestion");next.disabled=false;
+   next.textContent=quizIndex===4?"Selesaikan & buka peta ♡":"Selanjutnya →";
+  });
+  list.appendChild(button);
+ });
+ const next=document.getElementById("nextQuestion");
+ next.disabled=quizAnswers[quizIndex]===null;
+ next.textContent=quizIndex===4?"Selesaikan & buka peta ♡":"Selanjutnya →";
+}
+document.getElementById("nextQuestion").addEventListener("click",function(){
+ if(quizAnswers[quizIndex]===null)return;
+ if(quizIndex<4){quizIndex++;renderQuestion();}
+ else{
+  const summary=document.getElementById("answerSummary");summary.innerHTML="";
+  quizQuestions.forEach(function(q,i){
+   const item=document.createElement("div");
+   const label=document.createElement("b");label.textContent="Pilihan "+(i+1);
+   const value=document.createElement("span");value.textContent=q.answers[quizAnswers[i]];
+   item.appendChild(label);item.appendChild(value);summary.appendChild(item);
+  });
+  showGateScreen("gateComplete");
+ }
+});
+document.getElementById("unlockDate").addEventListener("click",function(){
+ document.body.classList.remove("gate-active");
+ document.getElementById("welcomeGate").style.display="none";
+ document.getElementById("appMain").hidden=false;
+ window.dispatchEvent(new Event("resize"));
+});
+
 const stops=[
 {time:"08.00",title:"Coffee & breakfast ☕",place:"Agreya Coffee · Menteng",short:"Sarapan santai sebelum menjelajahi kota.",text:"Mulai hari dengan kopi dan sarapan di Agreya Coffee, area Menteng. Suasana rindang dan bangunan-bangunan khas Menteng menjadi latar yang pas sebelum berangkat ke Kota Tua.",pos:[-5.65,0,3.15]},
 {time:"09.30",title:"Kota Tua stroll 📸",place:"Taman Fatahillah · Kota Tua",short:"Jalan santai di antara bangunan klasik.",text:"Jalan santai di Taman Fatahillah, menikmati fasad kolonial Museum Sejarah Jakarta, bangunan tua di sekeliling alun-alun, dan mengambil foto bersama.",pos:[-4.55,0,-3.65]},
@@ -608,32 +789,123 @@ async function startScene(){
  const couple=new THREE.Group();scene.add(couple);
  const coupleShadow=add(new THREE.CircleGeometry(.66,40),new THREE.MeshBasicMaterial({color:0x08111c,transparent:true,opacity:.32,depthWrite:false}),0,.02,0,couple);
  coupleShadow.rotation.x=-Math.PI/2;
- let avatar=null;
- try{
-  const imageResponse=await fetch("./couple-avatar.webp.b64",{cache:"no-cache"});
-  if(!imageResponse.ok)throw new Error("Couple image asset unavailable");
-  const imageBase64=(await imageResponse.text()).trim();
-  const imageTexture=await new Promise(function(resolve,reject){
-   new THREE.TextureLoader().load("data:image/webp;base64,"+imageBase64,resolve,undefined,reject);
-  });
-  imageTexture.encoding=THREE.sRGBEncoding;
-  const avatarMaterial=new THREE.SpriteMaterial({map:imageTexture,transparent:true,alphaTest:.035,depthWrite:false,toneMapped:false});
-  avatar=new THREE.Sprite(avatarMaterial);
-  avatar.scale.set(.78,1.4,1);
-  avatar.position.set(0,.72,0);
-  couple.add(avatar);
- }catch(error){
-  console.warn("Could not load couple art; using a simple fallback.",error);
-  const fallback=new THREE.Group();
-  for(const item of [{x:-.3,top:0xe3b15e,pants:0xf2eee5},{x:.3,top:0xe2b765,pants:0xf5eee5}]){
-   const shirt=mat(item.top,.65),lower=mat(item.pants,.7),skin=mat(0xd29a7e,.8),hair=mat(0x2b2525,.9);
-   sphere(item.x,1.22,0,.24,shirt,fallback,.95,1.25,.8);
-   sphere(item.x,1.86,0,.28,skin,fallback,1,1,1);
-   sphere(item.x,2.08,.02,.29,item.x<0?hair:mat(0xf1e9dc,.8),fallback,1,.55,.9);
-   cylinder(item.x,.52,0,.1,.11,.74,lower,fallback,12);
-  }
-  couple.add(fallback);
+ // Fully modeled chibi couple: oversized heads, expressive eyes and linked hands.
+ function stickBetween(parent,a,b,radius,material){
+  const start=new THREE.Vector3(a[0],a[1],a[2]),end=new THREE.Vector3(b[0],b[1],b[2]);
+  const delta=end.clone().sub(start),length=delta.length();
+  const mesh=add(new THREE.CylinderGeometry(radius,radius,length,12),material,0,0,0,parent);
+  mesh.position.copy(start.clone().add(end).multiplyScalar(.5));
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
+  sphere(start.x,start.y,start.z,radius,material,parent);
+  sphere(end.x,end.y,end.z,radius,material,parent);
+  return mesh;
  }
+ function addEye(parent,x,y,z,eyeMat){
+  sphere(x,y,z,.082,mat(0xfff8ee,.24),parent,1,.95,.55);
+  sphere(x,y,z+.044,.054,eyeMat,parent,1,1,.68);
+  sphere(x-.014,y+.022,z+.078,.018,mat(0xffffff,.12),parent,1,1,.7);
+ }
+ function addSmile(parent,y,z,width){
+  const points=[new THREE.Vector3(-width/2,y+.018,z),new THREE.Vector3(-width*.25,y-.018,z+.01),new THREE.Vector3(0,y-.025,z+.012),new THREE.Vector3(width*.25,y-.018,z+.01),new THREE.Vector3(width/2,y+.018,z)];
+  const curve=new THREE.CatmullRomCurve3(points);
+  add(new THREE.TubeGeometry(curve,14,.012,6,false),mat(0x75423e,.55),0,0,0,parent);
+ }
+ function makeChibiBoy(){
+  const root=new THREE.Group();
+  const skin=mat(0xf2bc9a,.82),hair=mat(0x302421,.88),hairLite=mat(0x514039,.82);
+  const yellow=mat(0xe4ad51,.8),yellowShade=mat(0xc88a39,.85),white=mat(0xf5f1e8,.86),dark=mat(0x29232a,.22),shoe=mat(0x8b6950,.8);
+  const body=new THREE.Group();root.add(body);
+  sphere(0,.87,0,.3,yellow,body,.94,1.23,.82);
+  box(0,.88,.247,.16,.53,.022,yellowShade,body);
+  box(0,.88,.267,.025,.48,.018,mat(0xffe7b2,.72),body);
+  box(-.16,.91,.225,.15,.17,.025,yellowShade,body);
+  box(.16,.91,.225,.15,.17,.025,yellowShade,body);
+  // White collar and belt-like lower edge.
+  const collar=cone(0,1.12,.02,.16,.16,white,body,4);collar.rotation.y=Math.PI/4;
+  const legPivots=[];
+  [-.13,.13].forEach(function(x){
+   const pivot=new THREE.Group();pivot.position.set(x,.52,0);body.add(pivot);
+   cylinder(0,-.2,0,.105,.115,.42,white,pivot,14);
+   sphere(0,-.4,.085,.12,shoe,pivot,1,.48,1.45);
+   legPivots.push(pivot);
+  });
+  const armPivots=[];
+  [-1,1].forEach(function(side){
+   const pivot=new THREE.Group();pivot.position.set(side*.25,1.02,.015);body.add(pivot);
+   stickBetween(pivot,[0,0,0],[side*.10,-.29,.035],.075,yellow);
+   sphere(side*.10,-.31,.04,.083,skin,pivot);
+   armPivots.push(pivot);
+  });
+  const head=new THREE.Group();head.position.set(0,1.47,.035);root.add(head);
+  sphere(0,0,0,.39,skin,head,1,.99,.88);
+  // Soft rounded fringe with swept side locks.
+  sphere(0,.245,-.018,.365,hair,head,1.02,.58,.94);
+  sphere(-.16,.205,.225,.19,hairLite,head,1,.72,.55);
+  sphere(.015,.22,.258,.18,hair,head,1.0,.64,.5);
+  sphere(.17,.19,.22,.17,hair,head,1,.75,.55);
+  sphere(-.29,.04,.035,.12,hair,head,1.2,1.3,1);
+  sphere(.29,.035,.035,.12,hair,head,1.2,1.3,1);
+  addEye(head,-.135,.015,.322,dark);addEye(head,.135,.015,.322,dark);
+  // Brows and rosy cheeks.
+  sphere(-.135,.14,.315,.07,hair,head,1.2,.25,.35);sphere(.135,.14,.315,.07,hair,head,1.2,.25,.35);
+  sphere(-.23,-.13,.306,.065,mat(0xf09c91,.9),head,1.35,.65,.3);
+  sphere(.23,-.13,.306,.065,mat(0xf09c91,.9),head,1.35,.65,.3);
+  addSmile(head,-.19,.332,.15);
+  return {root:root,body:body,head:head,legs:legPivots,arms:armPivots};
+ }
+ function makeChibiHijabGirl(){
+  const root=new THREE.Group(),skin=mat(0xf4c6a8,.84),hijab=mat(0xf5f0e7,.9),hijabShade=mat(0xd8d2ca,.9);
+  const yellow=mat(0xe9b65f,.84),white=mat(0xf8f4ec,.9),dark=mat(0x29232a,.22),gold=mat(0xd5b26e,.8);
+  const body=new THREE.Group();root.add(body);
+  // White flowing skirt and golden-yellow top.
+  const skirt=add(new THREE.CylinderGeometry(.22,.39,.54,24,1),white,0,.38,0,body);
+  box(0,.68,.015,.53,.075,.4,gold,body);
+  sphere(0,.91,0,.29,yellow,body,.98,1.18,.82);
+  box(0,.89,.24,.14,.39,.02,mat(0xd79e4c,.82),body);
+  const legPivots=[];
+  [-.12,.12].forEach(function(x){
+   const pivot=new THREE.Group();pivot.position.set(x,.17,0);body.add(pivot);
+   cylinder(0,-.035,0,.07,.075,.26,white,pivot,12);
+   sphere(0,-.17,.055,.105,mat(0x9c765c,.82),pivot,1,.45,1.2);
+   legPivots.push(pivot);
+  });
+  const armPivots=[];
+  [-1,1].forEach(function(side){
+   const pivot=new THREE.Group();pivot.position.set(side*.25,1.02,.015);body.add(pivot);
+   stickBetween(pivot,[0,0,0],[side*.09,-.28,.035],.073,yellow);
+   sphere(side*.09,-.3,.045,.08,skin,pivot);
+   armPivots.push(pivot);
+  });
+  // The hijab frames the face and falls softly over the shoulders.
+  const head=new THREE.Group();head.position.set(0,1.48,.04);root.add(head);
+  sphere(0,0,-.035,.43,hijabShade,head,1.13,1.13,.93);
+  sphere(0,.015,.055,.405,hijab,head,1.1,1.12,.89);
+  sphere(0,-.015,.23,.31,skin,head,1,.94,.62);
+  // Face opening, oversized eyes, blush and a gentle smile.
+  sphere(-.128,.015,.405,.084,mat(0xfffbf5,.2),head,1,.95,.55);
+  sphere(.128,.015,.405,.084,mat(0xfffbf5,.2),head,1,.95,.55);
+  sphere(-.128,.015,.452,.058,dark,head,1,1,.6);sphere(.128,.015,.452,.058,dark,head,1,1,.6);
+  sphere(-.144,.04,.48,.018,mat(0xffffff,.1),head);sphere(.112,.04,.48,.018,mat(0xffffff,.1),head);
+  sphere(-.13,.14,.394,.064,hijabShade,head,1.2,.22,.4);sphere(.13,.14,.394,.064,hijabShade,head,1.2,.22,.4);
+  sphere(-.225,-.12,.39,.062,mat(0xf3a29b,.9),head,1.35,.65,.3);
+  sphere(.225,-.12,.39,.062,mat(0xf3a29b,.9),head,1.35,.65,.3);
+  addSmile(head,-.2,.43,.14);
+  // A small flower detail on her hijab near the shoulder.
+  const flowerX=.265,flowerY=-.31,flowerZ=.37;
+  for(let k=0;k<5;k++){const a=k*Math.PI*2/5;sphere(flowerX+Math.cos(a)*.045,flowerY+Math.sin(a)*.045,flowerZ,.035,mat(0xffffff,.5),head);}
+  sphere(flowerX,flowerY,flowerZ+.025,.025,mat(0xb6b96d,.55),head);
+  return {root:root,body:body,head:head,legs:legPivots,arms:armPivots};
+ }
+ const chibiPair={boy:makeChibiBoy(),girl:makeChibiHijabGirl()};
+ chibiPair.boy.root.position.x=-.36;chibiPair.girl.root.position.x=.36;
+ couple.add(chibiPair.boy.root,chibiPair.girl.root);
+ // Arms meet in the middle so they remain visibly hand-in-hand while walking.
+ const joinedSkin=mat(0xf3c2a2,.82),sleeve=mat(0xe6b35a,.83);
+ stickBetween(couple,[-.13,1.02,.08],[-.035,.79,.18],.073,sleeve);
+ stickBetween(couple,[.13,1.02,.08],[.035,.79,.18],.073,mat(0xe9b85f,.83));
+ sphere(0,.78,.19,.09,joinedSkin,couple);
+ couple.position.set(stops[0].pos[0],.04,stops[0].pos[2]);
+ couple.rotation.y=-.55;
  couple.position.set(stops[0].pos[0],.04,stops[0].pos[2]);
  couple.rotation.y=-.55;
  // Pin markers and their invisible pointer targets.
@@ -733,12 +1005,18 @@ async function startScene(){
    if(tangent.lengthSq()>.0001)couple.rotation.y=Math.atan2(-tangent.x,-tangent.z);
    if(raw>=1){couple.position.copy(movement.target);movement=null;walking=false;}
   }
-  if(avatar){
-   const bob=walking?Math.abs(Math.sin(time*8.4))*.035:Math.sin(time*1.8)*.018;
-   avatar.position.y=.72+bob;
-   avatar.material.rotation=walking?Math.sin(time*8.4)*.018:Math.sin(time*1.8)*.004;
-   avatar.scale.y=1.4+(walking?Math.sin(time*8.4)*.008:0);
-  }
+  const step=walking?Math.sin(time*9.2):Math.sin(time*1.8)*.025;
+  chibiPair.boy.legs[0].rotation.x=step*.36;chibiPair.boy.legs[1].rotation.x=-step*.36;
+  chibiPair.girl.legs[0].rotation.x=-step*.3;chibiPair.girl.legs[1].rotation.x=step*.3;
+  chibiPair.boy.arms[0].rotation.x=walking?-step*.22:Math.sin(time*1.5)*.012;
+  chibiPair.boy.arms[1].rotation.x=walking?step*.22:Math.sin(time*1.5)*.012;
+  chibiPair.girl.arms[0].rotation.x=walking?step*.2:Math.sin(time*1.5+.4)*.012;
+  chibiPair.girl.arms[1].rotation.x=walking?-step*.2:Math.sin(time*1.5+.4)*.012;
+  const bodyBob=walking?Math.abs(Math.sin(time*9.2))*.022:Math.sin(time*1.8)*.008;
+  chibiPair.boy.body.position.y=bodyBob;chibiPair.girl.body.position.y=bodyBob;
+  chibiPair.boy.head.rotation.z=walking?Math.sin(time*9.2)*.018:Math.sin(time*1.4)*.012;
+  chibiPair.girl.head.rotation.z=walking?-Math.sin(time*9.2)*.018:Math.sin(time*1.4+.3)*.012;
+  couple.position.y=.04+bodyBob*.65;
   controls.update();renderer.render(scene,camera);
  }
  tick();
