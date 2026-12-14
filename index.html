@@ -196,6 +196,9 @@ function startScene(){
  const cylinder=function(x,y,z,rt,rb,h,material,parent,n){
   return add(new THREE.CylinderGeometry(rt,rb,h,n||24),material,x,y,z,parent);
  };
+ const cone=function(x,y,z,r,h,material,parent,n){
+  return add(new THREE.ConeGeometry(r,h,n||16),material,x,y,z,parent);
+ };
  const plane=function(x,y,z,w,h,material,parent){
   const p=add(new THREE.PlaneGeometry(w,h),material,x,y,z,parent);return p;
  };
