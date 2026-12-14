@@ -109,7 +109,7 @@ function cone(x,y,z,r,h,m,parent=scene,n=8){return add(new THREE.ConeGeometry(r,
 const island=cyl(0,-.46,0,8.2,7.75,.82,mat('#bd927f'),scene,10);island.scale.z=.77;
 const lawn=cyl(0,.025,0,7.95,7.9,.18,turf,scene,10);lawn.scale.z=.77;
 // River/reflecting pool on one edge.
-const river=add(new THREE.ShapeGeometry(new THREE.Shape().moveTo(-7,-3.7).quadraticCurveTo(-4,-2.6,-1,-3.65).quadraticCurveTo(2,-4.5,7,-3.1).lineTo(7,-4.1).quadraticCurveTo(2,-5.3,-1,-4.35).quadraticCurveTo(-4,-3.3,-7,-4.5).closePath()),water,0,.13,0);river.rotation.x=-Math.PI/2;river.position.z=0;
+const riverShape=new THREE.Shape();riverShape.moveTo(-7,-3.7);riverShape.quadraticCurveTo(-4,-2.6,-1,-3.65);riverShape.quadraticCurveTo(2,-4.5,7,-3.1);riverShape.lineTo(7,-4.1);riverShape.quadraticCurveTo(2,-5.3,-1,-4.35);riverShape.quadraticCurveTo(-4,-3.3,-7,-4.5);riverShape.closePath();const river=add(new THREE.ShapeGeometry(riverShape),water,0,.13,0);river.rotation.x=-Math.PI/2;river.position.z=0;
 // City boulevard route.
 const pathPts=[[-6,.17,2.5],[-4.8,.17,1.3],[-4.3,.17,-1],[-2.9,.17,-2.7],[-.8,.17,-3.9],[1.1,.17,-3.4],[3.4,.17,-2.3],[4.9,.17,-.2],[4.6,.17,2],[2.9,.17,3.7],[.3,.17,4.8],[-2.5,.17,4.4],[-4.9,.17,3.1]].map(p=>new THREE.Vector3(...p));
 const route=new THREE.CatmullRomCurve3(pathPts);add(new THREE.TubeGeometry(route,180,.31,10,false),roadEdge,0,0,0);add(new THREE.TubeGeometry(route,180,.23,10,false),road,0,.025,0);
