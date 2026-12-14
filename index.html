@@ -222,6 +222,24 @@ body:not(.gate-active) .map-time-pill{z-index:3}
 .quiz-bottom .gate-primary{background:linear-gradient(135deg,#e78e88,#c9646e)}
 @media(max-width:700px){.quiz-layout{grid-template-columns:1fr}.quiz-visual{max-width:260px;width:100%;margin:0 auto;padding:3px}.quiz-scene-card{min-height:175px}.quiz-scene-skyline{top:30px}.quiz-scene-card .chibi-illustration{max-width:170px}.quiz-main{order:1}.quiz-visual{order:0}.letter-art{max-width:180px}}
 @media(max-width:600px){.gate-audio{top:8px;right:8px;font-size:9px;padding:7px 10px}.envelope-art{width:206px;height:132px}.envelope-text{bottom:29px;font-size:9px}}
+
+/* Recipient is deliberately outside the envelope so no fold or seal can cover it. */
+.envelope-art .envelope-text{display:none!important}
+.envelope-recipient{
+ position:relative;z-index:7;display:block;width:max-content;max-width:100%;
+ margin:2px auto 24px;padding:7px 18px 8px;
+ color:#835b45;background:#fff6e9;border:1px solid #dfb99c;
+ border-radius:999px;box-shadow:0 4px 12px #80543816;
+ font:900 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.2em;
+ text-align:center;text-shadow:none;transform:rotate(-1deg)
+}
+.envelope-recipient span{color:#c86d72;font-size:15px;margin-left:4px}
+.envelope-art{isolation:isolate}
+.envelope-art:before{z-index:1}
+.envelope-art:after{z-index:2}
+.envelope-mark{z-index:4}
+.envelope-stamp{z-index:5}
+@media(max-width:600px){.envelope-recipient{font-size:10px;letter-spacing:.16em;margin-bottom:20px}}
 </style>
 </head>
 <body class="gate-active">
@@ -230,7 +248,7 @@ body:not(.gate-active) .map-time-pill{z-index:3}
  <div class="gate-sparkle sparkle-one">♡</div><div class="gate-sparkle sparkle-two">✦</div>
  <div class="gate-wrap">
   <section class="gate-screen" id="gateEnvelope">
-   <div class="envelope-art" aria-label="Amplop surat untuk Nazhifa"><div class="envelope-mark">✉</div><div class="envelope-text">UNTUK NAZHIFA ♡</div><div class="envelope-stamp">♡</div></div>
+   <div class="envelope-art" aria-label="Amplop surat"><div class="envelope-mark">✉</div><div class="envelope-stamp">♡</div></div><div class="envelope-recipient">UNTUK NAZHIFA <span>♡</span></div>
    <div class="gate-eyebrow">A LITTLE LETTER, JUST FOR YOU</div>
    <h1 class="gate-title">Ada surat kecil<br><em>untukmu, Nazhifa.</em></h1>
    <p class="gate-copy">Aku punya satu rencana sederhana. Tapi sebelum kamu melihatnya, ada surat yang ingin kusampaikan lebih dulu.</p>
