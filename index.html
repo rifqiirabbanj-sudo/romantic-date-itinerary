@@ -108,447 +108,182 @@ footer{text-align:center;color:var(--muted);font-size:8px;letter-spacing:.2em;te
 (function(){
 "use strict";
 const stops=[
-{time:"08.00",title:"Coffee & breakfast ☕",place:"Menteng · Jakarta Pusat",short:"Sarapan santai sebelum menjelajahi kota.",text:"Kita mulai dengan sarapan dan kopi di area Menteng. Cari sudut yang cozy, pesan minuman favorit, lalu ngobrol santai sambil menentukan mood untuk seharian. Pelan-pelan saja — hari ini milik kita.",pos:[-5.65,0,3.15]},
-{time:"09.30",title:"Kota Tua stroll 📸",place:"Kawasan Kota Tua · Jakarta Barat",short:"Jalan santai di antara bangunan klasik.",text:"Kita berjalan di antara bangunan tua dan halaman Kota Tua. Cari spot foto dengan latar arsitektur klasik, menikmati suasana, dan membuat beberapa foto kenangan berdua.",pos:[-4.55,0,-3.65]},
-{time:"10.45",title:"Museum & little stories 🏛️",place:"Area museum Kota Tua · Jakarta Barat",short:"Menemukan cerita di balik kota.",text:"Masuk ke salah satu museum di kawasan Kota Tua yang sedang buka. Kita melihat koleksi, menemukan cerita sejarah Jakarta, dan saling berbagi hal menarik yang ditemukan. Pilihan museum dan jam kunjungan dicek kembali mendekati hari-H.",pos:[-2.65,0,-4.25]},
-{time:"12.15",title:"Lunch together 🍽️",place:"Sekitar Taman Fatahillah · Kota Tua",short:"Makan siang dan istirahat bersama.",text:"Saatnya istirahat setelah berjalan-jalan. Kita mencari tempat makan di sekitar Kota Tua, menikmati menu pilihan, dan ngobrol tanpa perlu terburu-buru.",pos:[-4.75,0,-1.0]},
-{time:"13.45",title:"Monas & Merdeka Square ✨",place:"Monumen Nasional · Jakarta Pusat",short:"Mengunjungi ikon kota dan area sekitarnya.",text:"Lanjut ke Monas untuk melihat landmark Jakarta. Kita berfoto dengan Monas sebagai latar dan berjalan di sekitar kawasan Medan Merdeka. Bila ingin naik ke puncak, tiket serta jam kunjungan perlu dicek lebih dulu.",pos:[0.0,0,-3.05]},
-{time:"15.30",title:"City break & window shopping 🛍️",place:"Kawasan Thamrin · Jakarta Pusat",short:"Ngadem, window shopping, atau cari dessert.",text:"Kita pindah ke kawasan Thamrin untuk istirahat di dalam ruangan. Bisa window shopping, mencari dessert, melihat toko favorit, atau memilih aktivitas indoor ringan sesuai energi dan suasana hati.",pos:[3.0,0,-2.75]},
-{time:"17.15",title:"Golden hour at Bundaran HI 🌇",place:"Bundaran HI · Jakarta Pusat",short:"Menikmati city view menjelang senja.",text:"Menjelang senja, kita mampir ke Bundaran HI untuk menikmati suasana pusat kota dan melihat Monumen Selamat Datang. Ambil foto bersama saat langit mulai berubah warna.",pos:[5.25,0,.25]},
-{time:"19.00",title:"Dinner date 🕯️",place:"Menteng / Thamrin · Jakarta Pusat",short:"Makan malam yang sedikit lebih spesial.",text:"Kita tutup petualangan dengan makan malam yang sedikit lebih spesial. Pilih restoran sesuai selera dan budget, saling cerita tentang bagian hari yang paling disukai, lalu simpan satu foto terakhir.",pos:[1.15,0,3.55]},
-{time:"21.00",title:"Safe trip home 🌙",place:"Perjalanan pulang",short:"Pulang dengan cerita baru.",text:"Setelah seharian bersama, waktunya pulang dengan aman. Semoga hari ini meninggalkan banyak cerita kecil yang nanti ingin kita ulang lagi. Terima kasih sudah jadi bagian terbaik dari perjalanan ini.",pos:[-5.55,0,5.25]}
+ {time:"08.00",period:"PAGI CERAH",theme:"morning",title:"Coffee & breakfast ☕",place:"Agreya Coffee · Menteng",address:"Jl. Taman Sunda Kelapa, Menteng, Jakarta Pusat, Indonesia",lat:-6.20175,lng:106.8328,short:"Sarapan santai di area Masjid Sunda Kelapa.",text:"Mulai hari dengan kopi dan sarapan di Agreya Coffee, area Taman Sunda Kelapa, Menteng. Suasananya rindang dan cocok untuk mengawali hari sebelum berangkat ke Kota Tua.",kind:"Cafe"},
+ {time:"09.30",period:"PAGI",theme:"day",title:"Kota Tua stroll 📸",place:"Taman Fatahillah · Kota Tua",address:"Jl. Taman Fatahillah No. 1, Pinangsia, Taman Sari, Jakarta Barat, Indonesia",lat:-6.1376,lng:106.8124,short:"Jelajah alun-alun bersejarah dan foto berdua.",text:"Jalan santai di Lapangan Fatahillah yang dikelilingi bangunan bersejarah. Kita bisa menikmati suasana kawasan Kota Tua, berfoto, atau menyewa sepeda ontel bila tersedia.",kind:"Landmark"},
+ {time:"10.45",period:"MENJELANG SIANG",theme:"day",title:"Museum & little stories 🏛️",place:"Museum Sejarah Jakarta · Museum Fatahillah",address:"Jl. Taman Fatahillah No. 1, Pinangsia, Taman Sari, Jakarta Barat, Indonesia",lat:-6.13514,lng:106.8133,short:"Menelusuri cerita dan sejarah Jakarta.",text:"Masuk ke Museum Sejarah Jakarta untuk mengenal perjalanan kota dari masa ke masa. Jam kunjungan dan tiket sebaiknya dicek kembali menjelang tanggal kencan.",kind:"Museum"},
+ {time:"12.15",period:"SIANG",theme:"day",title:"Lunch at Café Batavia 🍽️",place:"Café Batavia · Kota Tua",address:"Jl. Pintu Besar Utara No. 14, Pinangsia, Taman Sari, Jakarta Barat, Indonesia",lat:-6.13441,lng:106.81274,short:"Makan siang di bangunan kolonial bersejarah.",text:"Makan siang di Café Batavia, bangunan bersejarah yang menghadap kawasan Taman Fatahillah. Interior klasiknya memberi suasana berbeda untuk istirahat sebelum melanjutkan perjalanan.",kind:"Restaurant"},
+ {time:"13.45",period:"SIANG TERANG",theme:"day",title:"Monas & Merdeka Square ✨",place:"Monumen Nasional · Gambir",address:"Lapangan Merdeka, Gambir, Jakarta Pusat, Indonesia",lat:-6.1754,lng:106.8272,short:"Berfoto di ikon utama Jakarta.",text:"Menuju Monumen Nasional dan kawasan Lapangan Merdeka. Kita bisa berjalan di area taman, berfoto dengan Monas, atau mengecek jadwal kunjungan ke pelataran dan puncak Monas.",kind:"Landmark"},
+ {time:"15.30",period:"SORE",theme:"day",title:"City break & window shopping 🛍️",place:"Grand Indonesia · Thamrin",address:"Jl. M.H. Thamrin No. 1, Menteng, Jakarta Pusat, Indonesia",lat:-6.1956,lng:106.8221,short:"Istirahat indoor, window shopping, atau dessert.",text:"Mampir ke Grand Indonesia untuk beristirahat di dalam ruangan, window shopping, atau mencari dessert. Banyak pilihan toko dan tempat makan dalam satu kompleks.",kind:"Shopping mall"},
+ {time:"17.15",period:"GOLDEN HOUR 🌇",theme:"golden",title:"Golden hour at Bundaran HI",place:"Bundaran Hotel Indonesia · Thamrin",address:"Bundaran Hotel Indonesia, Jl. M.H. Thamrin, Jakarta Pusat, Indonesia",lat:-6.1936,lng:106.82305,short:"Menikmati cahaya senja dan city view.",text:"Berjalan ke area Bundaran HI saat cahaya sore mulai hangat. Kita bisa menikmati suasana pusat kota dan berfoto dengan Monumen Selamat Datang sebagai latar.",kind:"Landmark"},
+ {time:"19.00",period:"MALAM",theme:"night",title:"Dinner date 🕯️",place:"Grand Café · Grand Hyatt Jakarta",address:"Grand Hyatt Jakarta, Jl. M.H. Thamrin, Menteng, Jakarta Pusat, Indonesia",lat:-6.19365,lng:106.82217,short:"Makan malam bersama di kawasan Thamrin.",text:"Menutup hari dengan makan malam di Grand Café, Grand Hyatt Jakarta. Lokasinya dekat Bundaran HI sehingga perjalanan setelah menikmati senja tetap praktis. Reservasi dan pilihan menu perlu dikonfirmasi.",kind:"Restaurant"},
+ {time:"21.00",period:"MALAM · PERJALANAN PULANG",theme:"night",title:"Safe trip home 🌙",place:"Kembali ke area Menteng · titik awal",address:"Area Taman Sunda Kelapa, Menteng, Jakarta Pusat, Indonesia",lat:-6.20175,lng:106.8328,short:"Pulang dengan cerita baru.",text:"Setelah seharian bersama, kembali ke area Menteng sebagai titik akhir rute contoh. Titik ini hanya penanda kawasan, bukan alamat rumah atau titik antar pribadi.",kind:"Return"}
 ];
+
 const timeline=document.getElementById("timeline");
-let active=0,chooseStop=null,pendingStop=0;
-stops.forEach(function(s,i){
- const li=document.createElement("li");li.className="stop"+(i===0?" active":"");li.tabIndex=0;
- li.innerHTML='<div class="time">'+s.time+'</div><div><div class="stop-title"><span>'+s.title+'</span><span class="stop-num">'+String(i+1).padStart(2,"0")+'</span></div><div class="place">'+s.place+'</div><div class="detail">'+s.short+'</div></div>';
- const pick=function(){if(chooseStop)chooseStop(i);else{pendingStop=i;updatePanel(i);}};
- li.addEventListener("click",pick);li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
- timeline.appendChild(li);
-});
+let active=0,chooseStop=null,map=null,avatarMarker=null,routeLayer=null,routeSegments=[],routeVisible=true,currentTile=null,dayLayer=null,goldenLayer=null,nightLayer=null,markers=[],moving=false,moveToken=0;
+
 function updatePanel(i){
  active=i;
  document.querySelectorAll(".stop").forEach(function(el,j){el.classList.toggle("active",j===i);});
- document.getElementById("selTime").textContent=stops[i].time+" · STOP "+String(i+1).padStart(2,"0");
+ document.getElementById("selTime").textContent=stops[i].time+" · "+stops[i].period;
  document.getElementById("selTitle").textContent=stops[i].title;
  document.getElementById("selPlace").textContent=stops[i].place;
  document.getElementById("selText").textContent=stops[i].text;
+ const link=document.getElementById("mapLink");
+ link.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(stops[i].lat+","+stops[i].lng);
 }
+stops.forEach(function(s,i){
+ const li=document.createElement("li");li.className="stop"+(i===0?" active":"");li.tabIndex=0;
+ li.innerHTML='<div class="time">'+s.time+'</div><div><div class="stop-title"><span>'+s.title+'</span><span class="stop-num">'+String(i+1).padStart(2,"0")+'</span></div><div class="place">'+s.place+'</div><div class="detail">'+s.short+'</div></div>';
+ const pick=function(){if(chooseStop)chooseStop(i);else updatePanel(i);};
+ li.addEventListener("click",pick);
+ li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
+ timeline.appendChild(li);
+});
 updatePanel(0);
 
 function loadScript(src){
  return new Promise(function(resolve,reject){
   const s=document.createElement("script");s.src=src;s.async=true;
-  s.onload=function(){resolve();};s.onerror=function(){s.remove();reject(new Error("Gagal memuat "+src));};
+  s.onload=function(){resolve();};s.onerror=function(){s.remove();reject(new Error("Tidak dapat memuat "+src));};
   document.head.appendChild(s);
  });
 }
-async function loadThree(){
- const sources=[
-  {core:"https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js",controls:"https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"},
-  {core:"https://unpkg.com/three@0.132.2/build/three.min.js",controls:"https://unpkg.com/three@0.132.2/examples/js/controls/OrbitControls.js"}
- ];
+async function loadLeaflet(){
+ if(window.L&&L.map)return;
+ const sources=["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js","https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"];
  let lastError=null;
- for(const source of sources){
-  try{
-   if(!window.THREE)await loadScript(source.core);
-   if(!window.THREE||!THREE.OrbitControls)await loadScript(source.controls);
-   if(window.THREE&&THREE.OrbitControls)return;
-  }catch(e){lastError=e;}
+ for(const src of sources){
+  try{await loadScript(src);if(window.L&&L.map)return;}catch(e){lastError=e;}
  }
- throw lastError||new Error("Library 3D tidak tersedia");
+ throw lastError||new Error("Leaflet tidak tersedia");
 }
-function startScene(){
- const canvas=document.getElementById("scene3d");
- const scene=new THREE.Scene();
- scene.background=new THREE.Color(0x090f1c);
- scene.fog=new THREE.Fog(0x090f1c,19,38);
- const camera=new THREE.PerspectiveCamera(37,1,.1,100);
- camera.position.set(13,18,16);
- const renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.outputEncoding=THREE.sRGBEncoding;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;
- const controls=new THREE.OrbitControls(camera,renderer.domElement);
- controls.enableDamping=true;controls.dampingFactor=.065;controls.target.set(0,.45,0);
- controls.minDistance=11;controls.maxDistance=31;controls.maxPolarAngle=Math.PI*.48;
- controls.autoRotate=true;controls.autoRotateSpeed=.38;
-
- const hemi=new THREE.HemisphereLight(0x91a7c4,0x14101c,.78);scene.add(hemi);
- const ambient=new THREE.AmbientLight(0x5d6981,.28);scene.add(ambient);
- const moon=new THREE.DirectionalLight(0x90a9d0,1.65);moon.position.set(-7,14,-9);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);moon.shadow.camera.left=-14;moon.shadow.camera.right=14;moon.shadow.camera.top=14;moon.shadow.camera.bottom=-14;scene.add(moon);
- const warm=new THREE.PointLight(0xc58b5c,1.15,20);warm.position.set(-6,6,5);scene.add(warm);
- const glow=new THREE.PointLight(0x617fa8,.75,22);glow.position.set(7,5,-5);scene.add(glow);
-
- const mat=function(color,roughness,metalness,emissive,intensity){
-  const opts={color:color,roughness:roughness===undefined ? .75 : roughness,metalness:metalness||0};
-  if(emissive){opts.emissive=emissive;opts.emissiveIntensity=intensity===undefined ? .35 : intensity;}
-  return new THREE.MeshStandardMaterial(opts);
- };
- const M={
-  base:mat(0x252b36,.92),ground:mat(0x1b2930,.96),edge:mat(0x5b4a42,.8),
-  road:mat(0x343d49,.92),roadline:mat(0x9b8268,.6),
-  wall:mat(0x574b4a,.9),stone:mat(0x77716d,.85),roof:mat(0x68484a,.86),
-  cream:mat(0xafa18e,.85),glass:mat(0x536c79,.35,.28),glass2:mat(0x304b5b,.32,.25),
-  window:mat(0x946f4c,.25,.05,0x8b5d37,.6),windowCool:mat(0x536b83,.3,.12,0x405a7b,.28),
-  gold:mat(0xb38b5c,.4,.2,0x9d6937,.4),water:mat(0x254b59,.25,.32,0x102b3a,.15),
-  foliage:mat(0x263d39,.95),foliage2:mat(0x40584b,.95),trunk:mat(0x493a35,.9)
- };
- const add=function(geo,material,x,y,z,parent){
-  const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;(parent||scene).add(mesh);return mesh;
- };
- const box=function(x,y,z,w,h,d,material,parent){return add(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);};
- const sphere=function(x,y,z,r,material,parent,sx,sy,sz){
-  const m=add(new THREE.SphereGeometry(r,20,16),material,x,y,z,parent);
-  if(sx!==undefined)m.scale.set(sx,sy,sz);return m;
- };
- const cylinder=function(x,y,z,rt,rb,h,material,parent,n){
-  return add(new THREE.CylinderGeometry(rt,rb,h,n||24),material,x,y,z,parent);
- };
- const cone=function(x,y,z,r,h,material,parent,n){
-  return add(new THREE.ConeGeometry(r,h,n||16),material,x,y,z,parent);
- };
- const plane=function(x,y,z,w,h,material,parent){
-  const p=add(new THREE.PlaneGeometry(w,h),material,x,y,z,parent);return p;
- };
- // Rectangular, street-map layout — no floating circular island.
- function roundedMapShape(w,h,r){
-  const s=new THREE.Shape(),x=w/2,y=h/2;
-  s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);
-  s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);
-  s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);
-  s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);
-  return s;
+function mapIcon(i,activePin){
+ return L.divIcon({className:"date-map-icon",html:'<div class="map-pin'+(activePin?' active':'')+'"><span>'+String(i+1).padStart(2,"0")+'</span></div>',iconSize:[34,36],iconAnchor:[17,32]});
+}
+function setTheme(s){
+ document.body.dataset.time=s.theme;
+ document.getElementById("mapTimeBadge").innerHTML='<span class="sun"></span><span>'+s.time+' · '+s.period+'</span>';
+ const el=document.getElementById("sceneMap");el.classList.toggle("map-night",s.theme==="night");
+ const desired=s.theme==="night"?nightLayer:(s.theme==="golden"?goldenLayer:dayLayer);
+ if(currentTile!==desired){
+  if(currentTile&&map.hasLayer(currentTile))map.removeLayer(currentTile);
+  desired.addTo(map);currentTile=desired;
  }
- const baseGeo=new THREE.ExtrudeGeometry(roundedMapShape(19.1,15.1,.46),{depth:.48,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.1,bevelThickness:.07});
- baseGeo.rotateX(-Math.PI/2);
- add(baseGeo,M.base,0,-.48,0);
- const mapTopGeo=new THREE.ShapeGeometry(roundedMapShape(18.95,14.95,.4));
- mapTopGeo.rotateX(-Math.PI/2);
- add(mapTopGeo,M.ground,0,-.002,0);
- // Quiet district blocks and pavements help the scene read like a real city map.
- const blockMat=mat(0x24333a,.94),pavement=mat(0x3b424b,.88),parkMat=mat(0x263d36,.96);
- function district(x,z,w,d,material){
-  box(x,.025,z,w,.045,d,material);
-  const line=mat(0x56605f,.9);
-  box(x,.052,z-d/2,w,.018,.035,line);
+}
+function routeBetween(from,to){
+ const points=[];
+ if(from<to){
+  for(let k=from;k<to;k++){const seg=routeSegments[k];if(seg&&seg.length)points.push.apply(points,points.length?seg.slice(1):seg);}
+ }else if(from>to){
+  for(let k=from-1;k>=to;k--){const seg=routeSegments[k];if(seg&&seg.length){const rev=seg.slice().reverse();points.push.apply(points,points.length?rev.slice(1):rev);}}
  }
- [[-4.2,-5.65,3.1,1.55],[3.8,-5.7,4.8,1.55],[-4.7,-2.05,3.0,2.4],[3.8,-2.1,4.6,2.4],[-4.1,2.15,3.2,2.3],[3.8,2.1,4.7,2.3],[-4.3,5.9,3.2,1.4],[3.7,5.8,4.8,1.45]].forEach(function(p){district(p[0],p[1],p[2],p[3],blockMat);});
- // A legible grid of city streets.
- const roadY=.075;
- [-6.45,-2.15,2.25,6.45].forEach(function(x){
-  box(x,roadY,0,.72,.085,14.7,M.road);
-  box(x-.4,.115,0,.035,.018,14.5,M.roadline);
-  box(x+.4,.115,0,.035,.018,14.5,M.roadline);
-  for(let z=-6.6;z<=6.4;z+=1.25)box(x,.125,z,.035,.014,.24,M.roadline);
- });
- [-4.45,-.15,4.15].forEach(function(z){
-  box(0,roadY,z,18.4,.085,.72,M.road);
-  box(0,.115,z-.4,18.1,.018,.035,M.roadline);
-  box(0,.115,z+.4,18.1,.018,.035,M.roadline);
-  for(let x=-8.2;x<=8.2;x+=1.25)box(x,.125,z,.24,.014,.035,M.roadline);
- });
- // A wider avenue and a marked route connect all nine date stops.
- box(0,.08,-.15,18.4,.09,1.02,mat(0x303b49,.9));
- const routePoints=[
-  new THREE.Vector3(-5.65,.18,3.15),new THREE.Vector3(-4.9,.18,1.0),new THREE.Vector3(-4.75,.18,-1.0),
-  new THREE.Vector3(-4.55,.18,-3.65),new THREE.Vector3(-2.65,.18,-4.25),new THREE.Vector3(0,.18,-3.05),
-  new THREE.Vector3(3,.18,-2.75),new THREE.Vector3(5.25,.18,.25),new THREE.Vector3(3.7,.18,2.2),
-  new THREE.Vector3(1.15,.18,3.55),new THREE.Vector3(-1.9,.18,4.7),new THREE.Vector3(-5.55,.18,5.25)
- ];
- const routeCurve=new THREE.CatmullRomCurve3(routePoints);
- const routeTrim=mat(0xd0a36e,.42,.16,0x9a6634,.58);
- add(new THREE.TubeGeometry(routeCurve,240,.055,8,false),routeTrim,0,0,0);
- // Green pockets between blocks; these read as parks on the map.
- box(-1.9,.045,2.05,2.5,.055,2.1,parkMat);
- box(5.15,.045,5.45,2.15,.055,1.15,parkMat);
-
- function makeTower(x,z,w,d,h,baseMat,variant){
-  const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
-  box(0,h/2+.08,0,w,h,d,baseMat,g);
-  box(0,h+.13,0,w+.12,.15,d+.12,mat(0x303b4c,.48,.16),g);
-  const rows=Math.floor(h/.34),cols=Math.max(2,Math.floor(w/.29));
-  const winMat=variant%2?M.windowCool:M.window;
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-   if((r+c+variant)%5===0)continue;
-   const xx=-w/2+.15+c*(w-.3)/Math.max(1,cols-1);
-   const yy=.29+r*.34;
-   box(xx,yy,d/2+.012,.095,.14,.025,winMat,g);
-  }
-  box(w/2+.012,h*.53,0,.025,h*.76,d*.58,M.glass2,g);
-  return g;
+ return points;
+}
+function animateMarker(points,targetIndex){
+ if(!avatarMarker)return;
+ moveToken++;const token=moveToken;
+ const start=avatarMarker.getLatLng(),dest=L.latLng(stops[targetIndex].lat,stops[targetIndex].lng);
+ if(start.distanceTo(dest)<8){avatarMarker.setLatLng(dest);moving=false;return;}
+ if(!points||points.length<2)points=[start,dest];
+ else if(start.distanceTo(points[0])>5)points.unshift(start);
+ if(points[points.length-1].distanceTo(dest)>10)points.push(dest);else points[points.length-1]=dest;
+ const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+points[i-1].distanceTo(points[i]));
+ const total=lengths[lengths.length-1]||1,duration=Math.max(1400,Math.min(4400,total/190*1000)),started=performance.now();
+ moving=true;
+ function frame(now){
+  if(token!==moveToken)return;
+  const raw=Math.min(1,(now-started)/duration),t=raw*raw*(3-2*raw),distance=t*total;
+  let idx=1;while(idx<lengths.length-1&&lengths[idx]<distance)idx++;
+  const span=lengths[idx]-lengths[idx-1]||1,f=(distance-lengths[idx-1])/span,a=points[idx-1],b=points[idx];
+  avatarMarker.setLatLng([a.lat+(b.lat-a.lat)*f,a.lng+(b.lng-a.lng)*f]);
+  if(raw<1)requestAnimationFrame(frame);else{avatarMarker.setLatLng(dest);moving=false;}
  }
- makeTower(-6.35,-5.45,.72,.78,2.15,mat(0x283746,.72),1);
- makeTower(-5.25,-5.75,.85,.84,2.7,mat(0x34414b,.72),2);
- makeTower(-3.95,-5.8,.66,.78,2.05,mat(0x35414a,.72),3);
- makeTower(1.75,-5.65,.82,.85,3.25,mat(0x293748,.5,.16),2);
- makeTower(3.05,-5.2,.92,.88,4.1,mat(0x26394b,.44,.18),3);
- makeTower(4.42,-4.65,.85,.82,3.45,mat(0x34404b,.55,.14),4);
- makeTower(5.75,-3.7,.75,.8,2.8,mat(0x293a48,.6,.14),1);
- makeTower(6.4,2.65,.7,.72,2.5,mat(0x2e3d49,.7),1);
- // Old Jakarta: low colonial blocks and a warm museum facade.
- function oldBuilding(x,z,w,d,h,roofColor){
-  const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
-  box(0,h/2+.08,0,w,h,d,M.cream,g);
-  box(0,h+.12,0,w+.18,.2,d+.18,mat(roofColor,.84),g);
-  for(let c=0;c<Math.floor(w/.34);c++){
-   const xx=-w/2+.2+c*.34;
-   box(xx,.65,d/2+.015,.12,.82,.04,M.glass2,g);
-   box(xx,.22,d/2+.045,.18,.08,.04,M.gold,g);
-  }
-  box(0,h+.26,0,w*.35,.17,d*.35,mat(0x8c7762,.9),g);
-  return g;
- }
- oldBuilding(-4.8,-3.75,1.65,.95,1.35,0x694b4b);
- oldBuilding(-2.75,-4.72,1.25,.85,1.1,0x574347);
- // The National Monument.
- const monas=new THREE.Group();scene.add(monas);monas.position.set(0,0,-3.0);
- cylinder(0,.14,0,1.0,.98,.22,M.stone,monas,48);
- cylinder(0,.27,0,.74,.87,.1,M.cream,monas,4);
- cylinder(0,1.05,0,.18,.46,1.55,mat(0xc8c1b4,.65),monas,4);
- cylinder(0,1.92,0,.25,.25,.12,M.gold,monas,8);
- sphere(0,2.14,0,.18,M.gold,monas,1,.8,1);
- const flame=cone(0,2.43,0,.14,.42,mat(0xd39a53,.35,.05,0xb16b30,.7),monas,8);
- // Bundaran HI: a dark reflecting pool and the welcoming monument.
- const hi=new THREE.Group();scene.add(hi);hi.position.set(5.25,.02,.25);
- cylinder(0,.12,0,1.12,1.12,.17,M.edge,hi,48);
- cylinder(0,.22,0,.94,.94,.1,M.water,hi,48);
- cylinder(0,.29,0,.17,.17,.65,M.gold,hi,16);
- sphere(-.17,.75,0,.12,M.gold,hi);sphere(.17,.75,0,.12,M.gold,hi);
- const arm1=box(-.22,.59,0,.08,.38,.08,M.gold,hi);arm1.rotation.z=-.35;
- const arm2=box(.22,.59,0,.08,.38,.08,M.gold,hi);arm2.rotation.z=.35;
- // Menteng cafe and a dinner pavilion.
- function cafeBlock(x,z,accent){
-  const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
-  box(0,.57,0,1.5,1.03,1.1,mat(0x51433f,.84),g);
-  box(0,1.12,0,1.68,.16,1.27,mat(accent,.7),g);
-  box(0,.7,.565,.96,.58,.04,M.glass2,g);
-  box(-.42,.7,.59,.06,.58,.025,M.gold,g);box(.42,.7,.59,.06,.58,.025,M.gold,g);
-  box(0,1.25,0,1.05,.09,.84,mat(0x2b3744,.7),g);
-  return g;
- }
- cafeBlock(-5.65,3.15,0x765453);
- cafeBlock(1.15,3.55,0x71545a);
- // Trees and tiny pools of lamplight around the blocks.
- function tree(x,z,scale){
-  const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);g.scale.setScalar(scale);
-  cylinder(0,.35,0,.075,.095,.7,M.trunk,g,10);
-  sphere(0,.92,0,.43,M.foliage,g,1,1.05,1);
-  sphere(-.22,1.02,.02,.3,M.foliage2,g,1,1,1);
-  sphere(.22,1.02,-.04,.28,M.foliage,g,1,1,1);
- }
- [[-7,-2,.9],[-6.2,1,.8],[-6.7,4.8,.8],[-3.6,1.6,.72],[-1.5,-5.8,.8],[.9,-5.4,.7],[5.8,-1.6,.85],[6.8,1.7,.7],[3.2,5.3,.9],[-2.8,5.6,.8]].forEach(function(p){tree(p[0],p[1],p[2]);});
- function lamp(x,z){
-  const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
-  cylinder(0,.58,0,.025,.035,1.16,M.gold,g,8);
-  const light=sphere(0,1.18,0,.095,mat(0xe2b879,.35,.05,0xffbe71,1.4),g);
-  const glowMat=new THREE.PointLight(0xd19a64,.55,3.2);glowMat.position.set(0,1.1,0);g.add(glowMat);
- }
- [[-6.9,2],[-3.5,-2.1],[2.3,-3.8],[4.3,3.1],[-2.6,4.6]].forEach(function(p){lamp(p[0],p[1]);});
- // A small vehicle adds scale and a hint of city motion.
- const car=new THREE.Group();scene.add(car);car.position.set(-1.4,.04,.5);car.rotation.y=-.45;
- box(0,.23,0,.92,.32,.48,mat(0x626a72,.45,.12),car);
- box(0,.46,-.02,.52,.22,.4,mat(0x8198a0,.28,.2),car);
- for(const xx of [-.3,.3])for(const zz of [-.24,.24]){
-  const wheel=cylinder(xx,.16,zz,.11,.11,.07,mat(0x151921,.8),car,14);wheel.rotation.z=Math.PI/2;
- }
- // Low-poly styled date couple. The inner arms meet at one shared hand.
- function bone(parent,a,b,r,material){
-  const va=new THREE.Vector3(a[0],a[1],a[2]),vb=new THREE.Vector3(b[0],b[1],b[2]);
-  const dir=vb.clone().sub(va);
-  const mesh=add(new THREE.CylinderGeometry(r*.82,r,dir.length(),12),material,0,0,0,parent);
-  mesh.position.copy(va).add(vb).multiplyScalar(.5);
-  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
-  sphere(b[0],b[1],b[2],r,material,parent);
-  return mesh;
- }
- function makePerson(isGirl){
-  const root=new THREE.Group();
-  const motion=new THREE.Group();root.add(motion);
-  const skin=mat(0xd49d83,.78),hair=mat(0x211b20,.9);
-  const outfit=mat(isGirl?0x855363:0x3b566b,.78);
-  const pants=mat(isGirl?0x403947:0x343c49,.84),shoe=mat(0x171c25,.72);
-  const hijab=mat(0xc7a98f,.82);
-  const eyeWhite=mat(0xffeee1,.42),eyeDark=mat(0x20202a,.38);
-  const blush=mat(0xc87978,.72);
-  // Chibi proportions: oversized head, rounded torso and short legs.
-  sphere(0,1.27,0,.36,outfit,motion,.9,1.18,.72);
-  if(isGirl){
-   // Hijab cap wraps the crown and back of the head; soft side panels drape to the shoulders.
-   sphere(0,1.96,.105,.365,hijab,motion,1.08,1.12,.86);
-   sphere(-.265,1.58,.07,.17,hijab,motion,.9,1.42,.82);
-   sphere(.265,1.58,.07,.17,hijab,motion,.9,1.42,.82);
-   sphere(0,1.38,-.015,.29,hijab,motion,1.02,.61,.72);
-   // A neat face opening sits over the front of the scarf.
-   sphere(0,1.88,-.135,.296,skin,motion,1,1.02,.82);
-   const scarfEdge=add(new THREE.TorusGeometry(.285,.045,12,36),mat(0xd8bea5,.72),0,1.91,-.348,motion);
-   scarfEdge.scale.set(1.02,1.12,1);
-   // Rounded tunic and long skirt silhouette.
-   sphere(0,.86,.015,.34,mat(0x76505d,.82),motion,1.03,.94,.78);
-   sphere(0,.58,.02,.35,mat(0x554653,.86),motion,1.12,.57,.86);
-  }else{
-   // Soft side-parted hair and a small fringe give the boy a friendly cartoon look.
-   sphere(0,2.12,.04,.335,hair,motion,1.08,.6,.92);
-   sphere(-.18,2.06,-.235,.13,hair,motion,1,.78,.8);
-   sphere(0,2.09,-.255,.14,hair,motion,1,.72,.8);
-   sphere(.17,2.04,-.22,.12,hair,motion,1,.72,.8);
-   sphere(0,1.88,-.105,.305,skin,motion,1.02,1.04,.88);
-   cylinder(0,.74,0,.22,.22,.55,pants,motion,20);
-  }
-  // Big glossy cartoon eyes, tiny nose, smile and warm cheeks.
-  [-1,1].forEach(function(side){
-   sphere(side*.105,1.92,-.382,.068,eyeWhite,motion,1,.98,.62);
-   sphere(side*.105,1.92,-.418,.039,eyeDark,motion,1,1,.62);
-   sphere(side*.09,1.945,-.443,.014,mat(0xffffff,.25),motion);
-   sphere(side*.19,1.805,-.366,.052,blush,motion,1.2,.62,.32);
+ requestAnimationFrame(frame);
+}
+function choose(i){
+ const previous=active,wasMoving=moving,start=avatarMarker?avatarMarker.getLatLng():L.latLng(stops[previous].lat,stops[previous].lng);
+ active=i;updatePanel(i);setTheme(stops[i]);
+ markers.forEach(function(m,j){m.setIcon(mapIcon(j,j===i));m.setZIndexOffset(j===i?500:0);});
+ let path=[];
+ if(!wasMoving&&routeSegments.length===stops.length-1)path=routeBetween(previous,i);
+ if(!path.length)path=[start,L.latLng(stops[i].lat,stops[i].lng)];
+ animateMarker(path,i);
+ const target=L.latLng(stops[i].lat,stops[i].lng);
+ if(!map.getBounds().pad(-.12).contains(target))map.panTo(target,{animate:true,duration:.8});
+}
+async function getRoadRoute(){
+ const coords=stops.map(s=>s.lng+","+s.lat).join(";");
+ const url="https://router.project-osrm.org/route/v1/driving/"+coords+"?overview=full&geometries=geojson&steps=true";
+ try{
+  const response=await fetch(url,{headers:{"Accept":"application/json"}});
+  if(!response.ok)throw new Error("Routing unavailable");
+  const data=await response.json();if(data.code!=="Ok"||!data.routes||!data.routes[0])throw new Error("No route");
+  const route=data.routes[0],full=route.geometry.coordinates.map(p=>L.latLng(p[1],p[0]));
+  routeLayer.setLatLngs(full);
+  routeSegments=(route.legs||[]).map(function(leg){
+   const coords=[];(leg.steps||[]).forEach(function(step){
+    (step.geometry&&step.geometry.coordinates||[]).forEach(function(p){
+     const ll=L.latLng(p[1],p[0]);if(!coords.length||coords[coords.length-1].distanceTo(ll)>1)coords.push(ll);
+    });
+   });return coords;
   });
-  sphere(0,1.84,-.393,.026,mat(0x9a6256,.72),motion);
-  const smileCurve=new THREE.QuadraticBezierCurve3(
-   new THREE.Vector3(-.065,1.765,-.392),
-   new THREE.Vector3(0,1.73,-.414),
-   new THREE.Vector3(.065,1.765,-.392)
-  );
-  add(new THREE.TubeGeometry(smileCurve,12,.012,6,false),mat(0x754b4a,.8),0,0,0,motion);
-  // The two inner arms angle toward one shared hand.
-  const inner=isGirl?-1:1;
-  bone(motion,[inner*.2,1.48,0],[inner*.31,1.31,-.055],.09,outfit);
-  bone(motion,[inner*.31,1.31,-.055],[inner*.385,1.235,-.11],.068,skin);
-  const outer=new THREE.Group();outer.position.set(-inner*.22,1.46,0);motion.add(outer);
-  bone(outer,[0,0,0],[-inner*.04,-.23,-.02],.09,outfit);
-  bone(outer,[-inner*.04,-.23,-.02],[-inner*.105,-.47,-.065],.061,skin);
-  const legs=[];
-  [-1,1].forEach(function(side){
-   const pivot=new THREE.Group();pivot.position.set(side*.14,.54,0);motion.add(pivot);
-   cylinder(0,-.21,0,.098,.087,.43,pants,pivot,16);
-   sphere(0,-.44,-.075,.125,shoe,pivot,1,.48,1.42);
-   legs.push(pivot);
-  });
-  return {root:root,motion:motion,legs:legs,outer:outer};
+  document.getElementById("renderMode").textContent="OPENSTREETMAP · RUTE JALAN";
+ }catch(error){
+  console.warn("OSRM route unavailable; using direct links between map points.",error);
+  const linear=stops.map(s=>L.latLng(s.lat,s.lng));routeLayer.setLatLngs(linear);
+  routeSegments=linear.slice(0,-1).map((p,i)=>[p,linear[i+1]]);
+  document.getElementById("renderMode").textContent="OPENSTREETMAP · RUTE LOKASI";
  }
- const couple=new THREE.Group();scene.add(couple);
- const bani=makePerson(false),nazhifa=makePerson(true);
- bani.root.position.x=-.39;nazhifa.root.position.x=.39;
- couple.add(bani.root);couple.add(nazhifa.root);
- sphere(0,1.235,-.095,.085,mat(0xc58f78,.8),couple);
- couple.position.set(stops[0].pos[0],.04,stops[0].pos[2]);
- couple.rotation.y=-.65;
- // Small circular plinth beneath the pair.
- const coupleShadow=add(new THREE.CircleGeometry(.82,32),new THREE.MeshBasicMaterial({color:0x060a12,transparent:true,opacity:.34}),0,.12,0,couple);
- coupleShadow.rotation.x=-Math.PI/2;
- // Pin markers and their invisible pointer targets.
- const markers=[],pickTargets=[];
- function numberSprite(number){
-  const c=document.createElement("canvas");c.width=128;c.height=128;
-  const ctx=c.getContext("2d");ctx.clearRect(0,0,128,128);
-  ctx.beginPath();ctx.arc(64,64,49,0,Math.PI*2);ctx.fillStyle="#182333";ctx.fill();
-  ctx.lineWidth=7;ctx.strokeStyle="#d0aa77";ctx.stroke();
-  ctx.fillStyle="#f1e4ce";ctx.font="bold 48px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(number),64,66);
-  const texture=new THREE.CanvasTexture(c);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
-  sprite.scale.set(.47,.47,1);return sprite;
- }
- function mapLabel(text,x,z){
-  const cnv=document.createElement("canvas");cnv.width=512;cnv.height=112;
-  const ctx=cnv.getContext("2d");ctx.clearRect(0,0,512,112);
-  ctx.fillStyle="rgba(9,16,27,.88)";
-  ctx.beginPath();ctx.moveTo(26,12);ctx.lineTo(486,12);ctx.quadraticCurveTo(500,12,500,27);ctx.lineTo(500,85);ctx.quadraticCurveTo(500,100,486,100);ctx.lineTo(26,100);ctx.quadraticCurveTo(12,100,12,85);ctx.lineTo(12,27);ctx.quadraticCurveTo(12,12,26,12);ctx.fill();
-  ctx.strokeStyle="#b99a70";ctx.lineWidth=3;ctx.stroke();
-  ctx.fillStyle="#e6d3b8";ctx.font="bold 34px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,256,58);
-  const tex=new THREE.CanvasTexture(cnv);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
-  sprite.position.set(x,.24,z);sprite.scale.set(1.2,.26,1);scene.add(sprite);
- }
- mapLabel("KOTA TUA",-4.65,-5.28);
- mapLabel("MENTENG",-6.65,4.45);
- mapLabel("MONAS",-.05,-5.15);
- mapLabel("THAMRIN",4.45,-3.45);
- mapLabel("BUNDARAN HI",6.6,.95);
- stops.forEach(function(s,i){
-  const g=new THREE.Group();scene.add(g);g.position.set(s.pos[0],.04,s.pos[2]);
-  const ring=add(new THREE.TorusGeometry(.27,.025,8,32),mat(0x9c805f,.4,.2,0x916a42,.35),0,.08,0,g);ring.rotation.x=Math.PI/2;
-  cylinder(0,.37,0,.025,.035,.56,M.gold,g,10);
-  const orb=sphere(0,.69,0,.14,mat(i===0?0xe2ba7c:0x9d8490,.3,.2,0x805c46,.4),g);
-  const sprite=numberSprite(i+1);sprite.position.set(0,1.02,0);g.add(sprite);
-  const hit=sphere(0,.69,0,.38,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),g);
-  hit.userData.stopIndex=i;pickTargets.push(hit);markers.push({group:g,orb:orb,ring:ring});
+}
+function setupMap(coupleSrc){
+ const mapEl=document.getElementById("sceneMap");
+ map=L.map(mapEl,{zoomControl:false,scrollWheelZoom:true,preferCanvas:true});
+ const attrib='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+ dayLayer=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:attrib,subdomains:"abc"});
+ goldenLayer=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:20,attribution:attrib,subdomains:"abcd"});
+ nightLayer=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:20,attribution:attrib,subdomains:"abcd"});
+ dayLayer.addTo(map);currentTile=dayLayer;
+ L.control.zoom({position:"bottomright"}).addTo(map);
+ L.control.scale({metric:true,imperial:false,position:"bottomleft"}).addTo(map);
+ map.setView([-6.17,106.822],12);
+ routeLayer=L.polyline([],{color:"#c08a52",weight:5,opacity:.9,dashArray:"9 9",lineCap:"round",lineJoin:"round"}).addTo(map);
+ const bounds=[];
+ markers=stops.map(function(s,i){
+  const ll=L.latLng(s.lat,s.lng);bounds.push(ll);
+  const marker=L.marker(ll,{icon:mapIcon(i,i===0),keyboard:true,title:s.place,alt:s.place}).addTo(map);
+  marker.bindPopup('<b>'+s.place+'</b><br><span class="popup-muted">'+s.address+'</span><br><a href="https://www.google.com/maps/search/?api=1&query='+s.lat+','+s.lng+'" target="_blank" rel="noopener">Buka di Google Maps ↗</a>');
+  marker.on("click",function(){choose(i);});return marker;
  });
- // Camera lighting glow is subtle; dark surfaces retain visible material detail.
- const clock=new THREE.Clock();let movement=null,walking=false;
- function animateTo(i){
-  const start=couple.position.clone();const target=new THREE.Vector3(stops[i].pos[0],.04,stops[i].pos[2]);
-  const diff=target.clone().sub(start);
-  const side=new THREE.Vector3(-diff.z,0,diff.x);
-  if(side.lengthSq()>0)side.normalize().multiplyScalar(.58);
-  const mid=start.clone().lerp(target,.5).add(side);mid.y=.1;
-  const curve=new THREE.QuadraticBezierCurve3(start,mid,target);
-  movement={curve:curve,start:clock.elapsedTime,duration:Math.min(3.3,1.65+diff.length()*.13),target:target};
-  walking=diff.length()>.08;
- }
- chooseStop=function(i){
-  updatePanel(i);
-  markers.forEach(function(m,j){
-   m.orb.material.color.setHex(j===i?0xe4bd7e:0x847e85);
-   m.orb.material.emissive.setHex(j===i?0x895d35:0x342d36);
-   m.ring.material.color.setHex(j===i?0xc89b65:0x625d63);
-   m.group.scale.setScalar(j===i?1.12:1);
-  });
-  animateTo(i);
- };
- chooseStop(pendingStop);
- const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let pointerDown=null;
- canvas.addEventListener("pointerdown",function(e){pointerDown={x:e.clientX,y:e.clientY};});
- canvas.addEventListener("pointerup",function(e){
-  if(!pointerDown||Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y)>7){pointerDown=null;return;}
-  const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
-  raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(pickTargets,false)[0];
-  if(hit)chooseStop(hit.object.userData.stopIndex);pointerDown=null;
+ const avatarIcon=L.divIcon({className:"couple-avatar",html:'<div class="couple-figure"><img src="'+coupleSrc+'" alt="Nazhifa dan Bani, pasangan kartun bergandengan tangan" onerror="this.remove();this.parentElement.textContent=\'👫\';this.parentElement.style.fontSize=\'42px\'"></div>',iconSize:[108,178],iconAnchor:[54,151]});
+ avatarMarker=L.marker([stops[0].lat,stops[0].lng],{icon:avatarIcon,interactive:false,zIndexOffset:1200,keyboard:false}).addTo(map);
+ map.fitBounds(L.latLngBounds(bounds),{padding:[45,45],maxZoom:13});
+ chooseStop=choose;
+ document.getElementById("routeToggle").addEventListener("click",function(){
+  routeVisible=!routeVisible;if(routeVisible)routeLayer.addTo(map);else map.removeLayer(routeLayer);
+  this.setAttribute("aria-pressed",String(routeVisible));this.textContent=routeVisible?"◎ Sembunyikan rute":"◎ Tampilkan rute";
  });
- document.getElementById("rotate").addEventListener("click",function(){
-  controls.autoRotate=!controls.autoRotate;this.setAttribute("aria-pressed",String(controls.autoRotate));this.textContent=controls.autoRotate?"◉ Auto orbit":"Ⅱ Auto orbit";
- });
- document.getElementById("reset").addEventListener("click",function(){
-  camera.position.set(13,18,16);controls.target.set(0,.45,0);controls.update();
- });
+ document.getElementById("fitAll").addEventListener("click",function(){map.fitBounds(L.latLngBounds(bounds),{padding:[45,45],maxZoom:13});});
  document.getElementById("full").addEventListener("click",function(){
   const el=document.getElementById("stageWrap");
   if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen();
+  setTimeout(function(){map.invalidateSize();},250);
  });
- function resize(){
-  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
- }
- if(window.ResizeObserver){new ResizeObserver(resize).observe(canvas);}else{window.addEventListener("resize",resize);}
- resize();
- function tick(){
-  requestAnimationFrame(tick);const dt=clock.getDelta(),time=clock.elapsedTime;
-  if(movement){
-   const raw=Math.min(1,(time-movement.start)/movement.duration);
-   const t=1-Math.pow(1-raw,3);
-   couple.position.copy(movement.curve.getPoint(t));
-   const tangent=movement.curve.getTangent(Math.max(.001,Math.min(.999,t)));
-   if(tangent.lengthSq()>.0001)couple.rotation.y=Math.atan2(-tangent.x,-tangent.z);
-   if(raw>=1){couple.position.copy(movement.target);movement=null;walking=false;}
-  }
-  const stride=walking?Math.sin(time*9.5):Math.sin(time*1.7)*.035;
-  [bani,nazhifa].forEach(function(person,index){
-   person.legs[0].rotation.x=walking?stride*.46:0;
-   person.legs[1].rotation.x=walking?-stride*.46:0;
-   person.outer.rotation.z=walking?Math.sin(time*9.5+index*.16)*.25:Math.sin(time*1.4+index)*.025;
-   person.motion.position.y=walking?Math.abs(Math.sin(time*9.5))*.025:Math.sin(time*1.8+index)*.009;
-  });
-  controls.update();renderer.render(scene,camera);
- }
- tick();
- document.getElementById("loader").style.display="none";
- document.getElementById("renderMode").textContent="REAL-TIME 3D · COUPLE WALK ANIMATION";
+ setTheme(stops[0]);map.whenReady(function(){setTimeout(function(){map.invalidateSize();},150);});
+ getRoadRoute();document.getElementById("loader").style.display="none";
+ document.getElementById("renderMode").textContent="OPENSTREETMAP · REAL LOCATIONS";
 }
 (async function boot(){
- try{await loadThree();startScene();}
- catch(error){
-  console.error("3D scene failed:",error);
-  const loader=document.getElementById("loader");
-  loader.innerHTML='Model 3D belum dapat dimuat di browser ini.<small>Periksa koneksi internet, lalu refresh halaman. Coba buka melalui Chrome atau Edge.</small>';
-  document.getElementById("renderMode").textContent="3D LIBRARY NOT AVAILABLE";
+ try{
+  const response=await fetch("./couple-avatar.webp.b64",{cache:"no-cache"});
+  if(!response.ok)throw new Error("Aset karakter tidak ditemukan");
+  const b64=(await response.text()).trim();
+  if(!/^[A-Za-z0-9+/]+={0,2}$/.test(b64)||b64.length%4!==0)throw new Error("Aset karakter tidak valid");
+  await loadLeaflet();setupMap("data:image/webp;base64,"+b64);
+ }catch(error){
+  console.error("Map initialization failed:",error);
+  document.getElementById("loader").innerHTML='Peta belum dapat dimuat.<small>Pastikan koneksi internet aktif dan muat ulang halaman.</small>';
+  document.getElementById("renderMode").textContent="MAP NOT AVAILABLE";
  }
 })();
 })();
