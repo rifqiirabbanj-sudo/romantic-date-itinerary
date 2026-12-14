@@ -128,7 +128,7 @@ stops.forEach(function(s,i){
 function updatePanel(i){
  active=i;
  document.querySelectorAll(".stop").forEach(function(el,j){el.classList.toggle("active",j===i);});
- document.getElementById("selTime").textContent=stops[i].time+" · STOP "+String(i+1).padStart(2,"0");
+ document.getElementById("selTime").textContent=stops[i].time+" · "+(i===0?"PAGI":(i===6?"SENJA":(i>=7?"MALAM":"SIANG")));
  document.getElementById("selTitle").textContent=stops[i].title;
  document.getElementById("selPlace").textContent=stops[i].place;
  document.getElementById("selText").textContent=stops[i].text;
@@ -157,7 +157,7 @@ async function loadThree(){
  }
  throw lastError||new Error("Library 3D tidak tersedia");
 }
-function startScene(){
+async function startScene(){
  const canvas=document.getElementById("scene3d");
  const scene=new THREE.Scene();
  scene.background=new THREE.Color(0x090f1c);
@@ -186,8 +186,8 @@ function startScene(){
   return new THREE.MeshStandardMaterial(opts);
  };
  const M={
-  base:mat(0x252b36,.92),ground:mat(0x1b2930,.96),edge:mat(0x5b4a42,.8),
-  road:mat(0x343d49,.92),roadline:mat(0x9b8268,.6),
+  base:mat(0x333943,.92),ground:mat(0x526457,.96),edge:mat(0x74665a,.8),
+  road:mat(0x525961,.92),roadline:mat(0xc3b9a4,.6),
   wall:mat(0x574b4a,.9),stone:mat(0x77716d,.85),roof:mat(0x68484a,.86),
   cream:mat(0xafa18e,.85),glass:mat(0x536c79,.35,.28),glass2:mat(0x304b5b,.32,.25),
   window:mat(0x946f4c,.25,.05,0x8b5d37,.6),windowCool:mat(0x536b83,.3,.12,0x405a7b,.28),
@@ -211,6 +211,41 @@ function startScene(){
  const plane=function(x,y,z,w,h,material,parent){
   const p=add(new THREE.PlaneGeometry(w,h),material,x,y,z,parent);return p;
  };
+ const skyCanvas=document.createElement("canvas");skyCanvas.width=512;skyCanvas.height=256;
+ const skyCtx=skyCanvas.getContext("2d");
+ const skyTexture=new THREE.CanvasTexture(skyCanvas);
+ const skyDome=new THREE.Mesh(new THREE.SphereGeometry(88,32,24),new THREE.MeshBasicMaterial({map:skyTexture,side:THREE.BackSide,depthWrite:false,fog:false}));
+ skyDome.renderOrder=-2;scene.add(skyDome);
+ const timeThemes={
+  morning:{kind:"morning",label:"PAGI CERAH",top:"#8eb5cd",middle:"#d7c7ad",horizon:"#f2d5a8",back:0xb8cbd5,fog:0xb8cbd5,sky:0xd8e6eb,ground:0x655c50,hemi:1.35,ambient:.5,key:2.2,keyColor:0xffe2b6,warm:.5,glow:.2,exposure:1.02,windows:.06},
+  day:{kind:"day",label:"SIANG TERANG",top:"#78a8c7",middle:"#cadde5",horizon:"#e9e5d5",back:0xb9d0dc,fog:0xb9d0dc,sky:0xd9edf6,ground:0x606052,hemi:1.45,ambient:.54,key:2.35,keyColor:0xfff1d8,warm:.22,glow:.12,exposure:1.0,windows:.025},
+  golden:{kind:"golden",label:"GOLDEN HOUR",top:"#4d536c",middle:"#ba826c",horizon:"#efb47b",back:0x795f65,fog:0x98756f,sky:0xedb67f,ground:0x41353a,hemi:.82,ambient:.28,key:1.25,keyColor:0xffb16e,warm:1.25,glow:.36,exposure:.92,windows:.38},
+  night:{kind:"night",label:"MALAM",top:"#070d1b",middle:"#17243a",horizon:"#29374c",back:0x0b1322,fog:0x141f31,sky:0x9aabc7,ground:0x10131c,hemi:.46,ambient:.2,key:1.0,keyColor:0x8fa7d2,warm:1.5,glow:.85,exposure:.82,windows:1.0}
+ };
+ function setTimeTheme(index){
+  const key=index===0?"morning":(index===6?"golden":(index>=7?"night":"day"));
+  const t=timeThemes[key];
+  document.body.dataset.time=t.kind;
+  scene.background.setHex(t.back);scene.fog.color.setHex(t.fog);
+  hemi.color.setHex(t.sky);hemi.groundColor.setHex(t.ground);hemi.intensity=t.hemi;
+  ambient.intensity=t.ambient;
+  moon.color.setHex(t.keyColor);moon.intensity=t.key;
+  warm.intensity=t.warm;glow.intensity=t.glow;
+  M.window.emissiveIntensity=t.windows;M.windowCool.emissiveIntensity=t.windows*.65;
+  renderer.toneMappingExposure=t.exposure;
+  const grad=skyCtx.createLinearGradient(0,0,0,256);
+  grad.addColorStop(0,t.top);grad.addColorStop(.58,t.middle);grad.addColorStop(1,t.horizon);
+  skyCtx.fillStyle=grad;skyCtx.fillRect(0,0,512,256);
+  if(key==="morning"||key==="golden"){
+   const sun=skyCtx.createRadialGradient(376,184,5,376,184,145);
+   sun.addColorStop(0,key==="morning"?"rgba(255,231,184,.7)":"rgba(255,177,112,.68)");
+   sun.addColorStop(1,"rgba(255,177,112,0)");
+   skyCtx.fillStyle=sun;skyCtx.fillRect(210,25,300,231);
+  }
+  skyTexture.needsUpdate=true;
+  document.getElementById("mapTimeBadge").textContent=stops[index].time+" · "+t.label;
+ }
+
  // Rectangular, street-map layout — no floating circular island.
  function roundedMapShape(w,h,r){
   const s=new THREE.Shape(),x=w/2,y=h/2;
@@ -481,89 +516,38 @@ function startScene(){
  for(const xx of [-.3,.3])for(const zz of [-.24,.24]){
   const wheel=cylinder(xx,.16,zz,.11,.11,.07,mat(0x151921,.8),car,14);wheel.rotation.z=Math.PI/2;
  }
- // Low-poly styled date couple. The inner arms meet at one shared hand.
- function bone(parent,a,b,r,material){
-  const va=new THREE.Vector3(a[0],a[1],a[2]),vb=new THREE.Vector3(b[0],b[1],b[2]);
-  const dir=vb.clone().sub(va);
-  const mesh=add(new THREE.CylinderGeometry(r*.82,r,dir.length(),12),material,0,0,0,parent);
-  mesh.position.copy(va).add(vb).multiplyScalar(.5);
-  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
-  sphere(b[0],b[1],b[2],r,material,parent);
-  return mesh;
- }
- function makePerson(isGirl){
-  const root=new THREE.Group();
-  const motion=new THREE.Group();root.add(motion);
-  const skin=mat(0xd49d83,.78),hair=mat(0x211b20,.9);
-  const outfit=mat(isGirl?0x855363:0x3b566b,.78);
-  const pants=mat(isGirl?0x403947:0x343c49,.84),shoe=mat(0x171c25,.72);
-  const hijab=mat(0xc7a98f,.82);
-  const eyeWhite=mat(0xffeee1,.42),eyeDark=mat(0x20202a,.38);
-  const blush=mat(0xc87978,.72);
-  // Chibi proportions: oversized head, rounded torso and short legs.
-  sphere(0,1.27,0,.36,outfit,motion,.9,1.18,.72);
-  if(isGirl){
-   // Hijab cap wraps the crown and back of the head; soft side panels drape to the shoulders.
-   sphere(0,1.96,.105,.365,hijab,motion,1.08,1.12,.86);
-   sphere(-.265,1.58,.07,.17,hijab,motion,.9,1.42,.82);
-   sphere(.265,1.58,.07,.17,hijab,motion,.9,1.42,.82);
-   sphere(0,1.38,-.015,.29,hijab,motion,1.02,.61,.72);
-   // A neat face opening sits over the front of the scarf.
-   sphere(0,1.88,-.135,.296,skin,motion,1,1.02,.82);
-   const scarfEdge=add(new THREE.TorusGeometry(.285,.045,12,36),mat(0xd8bea5,.72),0,1.91,-.348,motion);
-   scarfEdge.scale.set(1.02,1.12,1);
-   // Rounded tunic and long skirt silhouette.
-   sphere(0,.86,.015,.34,mat(0x76505d,.82),motion,1.03,.94,.78);
-   sphere(0,.58,.02,.35,mat(0x554653,.86),motion,1.12,.57,.86);
-  }else{
-   // Soft side-parted hair and a small fringe give the boy a friendly cartoon look.
-   sphere(0,2.12,.04,.335,hair,motion,1.08,.6,.92);
-   sphere(-.18,2.06,-.235,.13,hair,motion,1,.78,.8);
-   sphere(0,2.09,-.255,.14,hair,motion,1,.72,.8);
-   sphere(.17,2.04,-.22,.12,hair,motion,1,.72,.8);
-   sphere(0,1.88,-.105,.305,skin,motion,1.02,1.04,.88);
-   cylinder(0,.74,0,.22,.22,.55,pants,motion,20);
-  }
-  // Big glossy cartoon eyes, tiny nose, smile and warm cheeks.
-  [-1,1].forEach(function(side){
-   sphere(side*.105,1.92,-.382,.068,eyeWhite,motion,1,.98,.62);
-   sphere(side*.105,1.92,-.418,.039,eyeDark,motion,1,1,.62);
-   sphere(side*.09,1.945,-.443,.014,mat(0xffffff,.25),motion);
-   sphere(side*.19,1.805,-.366,.052,blush,motion,1.2,.62,.32);
-  });
-  sphere(0,1.84,-.393,.026,mat(0x9a6256,.72),motion);
-  const smileCurve=new THREE.QuadraticBezierCurve3(
-   new THREE.Vector3(-.065,1.765,-.392),
-   new THREE.Vector3(0,1.73,-.414),
-   new THREE.Vector3(.065,1.765,-.392)
-  );
-  add(new THREE.TubeGeometry(smileCurve,12,.012,6,false),mat(0x754b4a,.8),0,0,0,motion);
-  // The two inner arms angle toward one shared hand.
-  const inner=isGirl?-1:1;
-  bone(motion,[inner*.2,1.48,0],[inner*.31,1.31,-.055],.09,outfit);
-  bone(motion,[inner*.31,1.31,-.055],[inner*.385,1.235,-.11],.068,skin);
-  const outer=new THREE.Group();outer.position.set(-inner*.22,1.46,0);motion.add(outer);
-  bone(outer,[0,0,0],[-inner*.04,-.23,-.02],.09,outfit);
-  bone(outer,[-inner*.04,-.23,-.02],[-inner*.105,-.47,-.065],.061,skin);
-  const legs=[];
-  [-1,1].forEach(function(side){
-   const pivot=new THREE.Group();pivot.position.set(side*.14,.54,0);motion.add(pivot);
-   cylinder(0,-.21,0,.098,.087,.43,pants,pivot,16);
-   sphere(0,-.44,-.075,.125,shoe,pivot,1,.48,1.42);
-   legs.push(pivot);
-  });
-  return {root:root,motion:motion,legs:legs,outer:outer};
- }
+ // A transparent 3D-cartoon couple cutout matching the supplied reference image.
  const couple=new THREE.Group();scene.add(couple);
- const bani=makePerson(false),nazhifa=makePerson(true);
- bani.root.position.x=-.39;nazhifa.root.position.x=.39;
- couple.add(bani.root);couple.add(nazhifa.root);
- sphere(0,1.235,-.095,.085,mat(0xc58f78,.8),couple);
- couple.position.set(stops[0].pos[0],.04,stops[0].pos[2]);
- couple.rotation.y=-.65;
- // Small circular plinth beneath the pair.
- const coupleShadow=add(new THREE.CircleGeometry(.82,32),new THREE.MeshBasicMaterial({color:0x060a12,transparent:true,opacity:.34}),0,.12,0,couple);
+ const coupleShadow=add(new THREE.CircleGeometry(.66,40),new THREE.MeshBasicMaterial({color:0x08111c,transparent:true,opacity:.32,depthWrite:false}),0,.02,0,couple);
  coupleShadow.rotation.x=-Math.PI/2;
+ let avatar=null;
+ try{
+  const imageResponse=await fetch("./couple-avatar.webp.b64",{cache:"no-cache"});
+  if(!imageResponse.ok)throw new Error("Couple image asset unavailable");
+  const imageBase64=(await imageResponse.text()).trim();
+  const imageTexture=await new Promise(function(resolve,reject){
+   new THREE.TextureLoader().load("data:image/webp;base64,"+imageBase64,resolve,undefined,reject);
+  });
+  imageTexture.encoding=THREE.sRGBEncoding;
+  const avatarMaterial=new THREE.SpriteMaterial({map:imageTexture,transparent:true,alphaTest:.035,depthWrite:false,toneMapped:false});
+  avatar=new THREE.Sprite(avatarMaterial);
+  avatar.scale.set(1.74,3.105,1);
+  avatar.position.set(0,1.55,0);
+  couple.add(avatar);
+ }catch(error){
+  console.warn("Could not load couple art; using a simple fallback.",error);
+  const fallback=new THREE.Group();
+  for(const item of [{x:-.3,top:0xe3b15e,pants:0xf2eee5},{x:.3,top:0xe2b765,pants:0xf5eee5}]){
+   const shirt=mat(item.top,.65),lower=mat(item.pants,.7),skin=mat(0xd29a7e,.8),hair=mat(0x2b2525,.9);
+   sphere(item.x,1.22,0,.24,shirt,fallback,.95,1.25,.8);
+   sphere(item.x,1.86,0,.28,skin,fallback,1,1,1);
+   sphere(item.x,2.08,.02,.29,item.x<0?hair:mat(0xf1e9dc,.8),fallback,1,.55,.9);
+   cylinder(item.x,.52,0,.1,.11,.74,lower,fallback,12);
+  }
+  couple.add(fallback);
+ }
+ couple.position.set(stops[0].pos[0],.04,stops[0].pos[2]);
+ couple.rotation.y=-.55;
  // Pin markers and their invisible pointer targets.
  const markers=[],pickTargets=[];
  function numberSprite(number){
@@ -613,6 +597,7 @@ function startScene(){
  }
  chooseStop=function(i){
   updatePanel(i);
+  setTimeTheme(i);
   markers.forEach(function(m,j){
    m.orb.material.color.setHex(j===i?0xe4bd7e:0x847e85);
    m.orb.material.emissive.setHex(j===i?0x895d35:0x342d36);
@@ -621,6 +606,7 @@ function startScene(){
   });
   animateTo(i);
  };
+ setTimeTheme(0);
  chooseStop(pendingStop);
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let pointerDown=null;
  canvas.addEventListener("pointerdown",function(e){pointerDown={x:e.clientX,y:e.clientY};});
@@ -656,13 +642,12 @@ function startScene(){
    if(tangent.lengthSq()>.0001)couple.rotation.y=Math.atan2(-tangent.x,-tangent.z);
    if(raw>=1){couple.position.copy(movement.target);movement=null;walking=false;}
   }
-  const stride=walking?Math.sin(time*9.5):Math.sin(time*1.7)*.035;
-  [bani,nazhifa].forEach(function(person,index){
-   person.legs[0].rotation.x=walking?stride*.46:0;
-   person.legs[1].rotation.x=walking?-stride*.46:0;
-   person.outer.rotation.z=walking?Math.sin(time*9.5+index*.16)*.25:Math.sin(time*1.4+index)*.025;
-   person.motion.position.y=walking?Math.abs(Math.sin(time*9.5))*.025:Math.sin(time*1.8+index)*.009;
-  });
+  if(avatar){
+   const bob=walking?Math.abs(Math.sin(time*8.4))*.075:Math.sin(time*1.8)*.018;
+   avatar.position.y=1.55+bob;
+   avatar.material.rotation=walking?Math.sin(time*8.4)*.018:Math.sin(time*1.8)*.004;
+   avatar.scale.y=3.105+(walking?Math.sin(time*8.4)*.018:0);
+  }
   controls.update();renderer.render(scene,camera);
  }
  tick();
@@ -670,7 +655,7 @@ function startScene(){
  document.getElementById("renderMode").textContent="REAL-TIME 3D · COUPLE WALK ANIMATION";
 }
 (async function boot(){
- try{await loadThree();startScene();}
+ try{await loadThree();await startScene();}
  catch(error){
   console.error("3D scene failed:",error);
   const loader=document.getElementById("loader");
