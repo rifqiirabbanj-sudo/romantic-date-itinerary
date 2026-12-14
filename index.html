@@ -192,7 +192,7 @@ function startScene(){
   cream:mat(0xafa18e,.85),glass:mat(0x536c79,.35,.28),glass2:mat(0x304b5b,.32,.25),
   window:mat(0x946f4c,.25,.05,0x8b5d37,.6),windowCool:mat(0x536b83,.3,.12,0x405a7b,.28),
   gold:mat(0xb38b5c,.4,.2,0x9d6937,.4),water:mat(0x254b59,.25,.32,0x102b3a,.15),
-  foliage:mat(0x263d39,.95),foliage2:mat(0x40584b,.95),trunk:mat(0x493a35,.9)
+  foliage:mat(0x263d39,.95),foliage2:mat(0x40584b,.95),trunk:mat(0x493a35,.9),shutter:mat(0x355447,.88)
  };
  const add=function(geo,material,x,y,z,parent){
   const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;(parent||scene).add(mesh);return mesh;
@@ -263,88 +263,217 @@ function startScene(){
  box(-1.9,.045,2.05,2.5,.055,2.1,parkMat);
  box(5.15,.045,5.45,2.15,.055,1.15,parkMat);
 
- function makeTower(x,z,w,d,h,baseMat,variant){
+ // Landmark architecture inspired by recognizable Jakarta buildings.
+ function gableRoof(parent,w,d,baseY,rise,roofMat,faceMat){
+  const length=Math.sqrt((w/2)*(w/2)+rise*rise),angle=Math.atan2(rise,w/2);
+  const left=box(-w/4,baseY+rise/2,0,length,.13,d*1.1,roofMat,parent);left.rotation.z=angle;
+  const right=box(w/4,baseY+rise/2,0,length,.13,d*1.1,roofMat,parent);right.rotation.z=-angle;
+  const shape=new THREE.Shape();shape.moveTo(-w/2,baseY);shape.lineTo(w/2,baseY);shape.lineTo(0,baseY+rise);shape.closePath();
+  add(new THREE.ShapeGeometry(shape),faceMat,0,0,d/2,parent);
+  const back=add(new THREE.ShapeGeometry(shape),faceMat,0,0,-d/2,parent);back.rotation.y=Math.PI;
+ }
+ function makeSign(parent,label,w,h,x,y,z,bg,fg){
+  const cv=document.createElement("canvas");cv.width=512;cv.height=128;
+  const cx=cv.getContext("2d");cx.fillStyle=bg;cx.fillRect(0,0,512,128);
+  cx.strokeStyle="#d4bd92";cx.lineWidth=5;cx.strokeRect(6,6,500,116);
+  cx.fillStyle=fg;cx.textAlign="center";cx.textBaseline="middle";cx.font="bold 42px Georgia";cx.fillText(label,256,66);
+  const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;
+  return add(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,transparent:true,side:THREE.DoubleSide}),x,y,z,parent);
+ }
+ function colonialWindow(parent,x,y,z,w,h,shutterMat){
+  box(x,y,z,w+.12,h+.13,.035,M.stone,parent);
+  box(x,y,z+.025,w,h,.035,M.glass2,parent);
+  box(x-w*.34,y,z+.055,w*.27,h*.94,.035,shutterMat,parent);
+  box(x+w*.34,y,z+.055,w*.27,h*.94,.035,shutterMat,parent);
+  box(x,y-h*.52,z+.065,w+.12,.07,.06,M.cream,parent);
+  box(x,y+h*.52,z+.065,w+.12,.055,.055,M.cream,parent);
+  box(x,y,z+.055,.025,h*.92,.025,M.cream,parent);
+ }
+ function makeFatahillah(x,z){
   const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
-  box(0,h/2+.08,0,w,h,d,baseMat,g);
-  box(0,h+.13,0,w+.12,.15,d+.12,mat(0x303b4c,.48,.16),g);
-  const rows=Math.floor(h/.34),cols=Math.max(2,Math.floor(w/.29));
-  const winMat=variant%2?M.windowCool:M.window;
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-   if((r+c+variant)%5===0)continue;
-   const xx=-w/2+.15+c*(w-.3)/Math.max(1,cols-1);
-   const yy=.29+r*.34;
-   box(xx,yy,d/2+.012,.095,.14,.025,winMat,g);
+  const w=3.45,d=1.2,h=1.13;
+  box(0,h/2,0,w,h,d,M.cream,g);
+  box(0,.09,0,w+.16,.18,d+.16,M.stone,g);
+  gableRoof(g,w+.1,d+.14,h,.54,mat(0x944f3c,.88),M.cream);
+  // Symmetric white colonial facade with green shutters.
+  for(let k=0;k<9;k++){
+   const xx=-1.36+k*.34;
+   if(k===4)continue;
+   colonialWindow(g,xx,.69,d/2+.045,.17,.49,M.shutter);
   }
-  box(w/2+.012,h*.53,0,.025,h*.76,d*.58,M.glass2,g);
+  // Central projecting portico, columns and pediment.
+  box(0,.64,d/2+.09,.93,.88,.18,mat(0xe1d9c8,.9),g);
+  for(const xx of [-.37,-.12,.12,.37])cylinder(xx,.62,d/2+.205,.043,.052,.76,M.cream,g,12);
+  box(0,1.05,d/2+.22,1.05,.12,.22,M.cream,g);
+  const ped=new THREE.Shape();ped.moveTo(-.55,1.12);ped.lineTo(.55,1.12);ped.lineTo(0,1.47);ped.closePath();
+  add(new THREE.ShapeGeometry(ped),mat(0xe9e1d1,.85),0,0,d/2+.24,g);
+  box(0,.43,d/2+.19,.31,.55,.045,mat(0x3a3b39,.88),g);
+  // Octagonal clock tower and terracotta cap.
+  box(0,1.51,0,.58,.72,.58,M.cream,g);
+  for(const xx of [-.19,.19])box(xx,1.52,.3,.075,.31,.035,M.glass2,g);
+  const clock=cylinder(0,1.66,.34,.12,.12,.035,M.stone,g,24);clock.rotation.x=Math.PI/2;
+  const hand1=box(0,1.67,.365,.014,.08,.012,mat(0x252b2d,.7),g);
+  const hand2=box(.025,1.69,.366,.06,.012,.012,mat(0x252b2d,.7),g);hand2.rotation.z=-.45;
+  cylinder(0,1.92,0,.3,.38,.18,mat(0x61544b,.88),g,8);
+  cone(0,2.16,0,.34,.42,mat(0x89503e,.88),g,8);
+  // Entry steps, Indonesian flag and heritage plaque.
+  box(0,.14,d/2+.37,1.2,.18,.48,M.stone,g);
+  box(0,.055,d/2+.55,1.38,.1,.64,mat(0x9a9286,.92),g);
+  cylinder(.86,.83,d/2+.25,.018,.026,1.28,M.stone,g,8);
+  box(1.01,1.32,d/2+.25,.3,.18,.018,mat(0xb93835,.8),g);
+  box(1.01,1.22,d/2+.25,.3,.18,.018,mat(0xf2eee3,.8),g);
+  makeSign(g,"MUSEUM JAKARTA",1.08,.19,0,1.13,d/2+.34,"#e8dfcf","#52614d");
   return g;
  }
- makeTower(-6.35,-5.45,.72,.78,2.15,mat(0x283746,.72),1);
- makeTower(-5.25,-5.75,.85,.84,2.7,mat(0x34414b,.72),2);
- makeTower(-3.95,-5.8,.66,.78,2.05,mat(0x35414a,.72),3);
- makeTower(1.75,-5.65,.82,.85,3.25,mat(0x293748,.5,.16),2);
- makeTower(3.05,-5.2,.92,.88,4.1,mat(0x26394b,.44,.18),3);
- makeTower(4.42,-4.65,.85,.82,3.45,mat(0x34404b,.55,.14),4);
- makeTower(5.75,-3.7,.75,.8,2.8,mat(0x293a48,.6,.14),1);
- makeTower(6.4,2.65,.7,.72,2.5,mat(0x2e3d49,.7),1);
- // Old Jakarta: low colonial blocks and a warm museum facade.
- function oldBuilding(x,z,w,d,h,roofColor){
+ function makeMuseumWing(x,z,w,roofColor){
   const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
-  box(0,h/2+.08,0,w,h,d,M.cream,g);
-  box(0,h+.12,0,w+.18,.2,d+.18,mat(roofColor,.84),g);
-  for(let c=0;c<Math.floor(w/.34);c++){
-   const xx=-w/2+.2+c*.34;
-   box(xx,.65,d/2+.015,.12,.82,.04,M.glass2,g);
-   box(xx,.22,d/2+.045,.18,.08,.04,M.gold,g);
+  box(0,.52,0,w,1.02,.95,M.cream,g);
+  gableRoof(g,w+.06,1.02,1.02,.34,mat(roofColor,.88),M.cream);
+  const count=Math.max(3,Math.floor(w/.32));
+  for(let k=0;k<count;k++){
+   const xx=-w/2+.18+k*(w-.36)/(count-1);
+   colonialWindow(g,xx,.56,.505,.13,.43,M.shutter);
   }
-  box(0,h+.26,0,w*.35,.17,d*.35,mat(0x8c7762,.9),g);
   return g;
  }
- oldBuilding(-4.8,-3.75,1.65,.95,1.35,0x694b4b);
- oldBuilding(-2.75,-4.72,1.25,.85,1.1,0x574347);
- // The National Monument.
- const monas=new THREE.Group();scene.add(monas);monas.position.set(0,0,-3.0);
- cylinder(0,.14,0,1.0,.98,.22,M.stone,monas,48);
- cylinder(0,.27,0,.74,.87,.1,M.cream,monas,4);
- cylinder(0,1.05,0,.18,.46,1.55,mat(0xc8c1b4,.65),monas,4);
- cylinder(0,1.92,0,.25,.25,.12,M.gold,monas,8);
- sphere(0,2.14,0,.18,M.gold,monas,1,.8,1);
- const flame=cone(0,2.43,0,.14,.42,mat(0xd39a53,.35,.05,0xb16b30,.7),monas,8);
- // Bundaran HI: a dark reflecting pool and the welcoming monument.
+ makeFatahillah(-4.62,-5.42);
+ makeMuseumWing(-7.05,-4.55,1.25,0x8f493b);
+ makeMuseumWing(-1.8,-5.0,1.45,0x9a5141);
+
+ function makeCafeBatavia(x,z){
+  const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+  const w=2.35,d=1.14;
+  box(0,.77,0,w,1.54,d,M.cream,g);
+  box(0,.12,0,w+.14,.18,d+.16,M.stone,g);
+  gableRoof(g,w+.18,d+.22,1.54,.42,mat(0x8d4939,.88),M.cream);
+  // Tall dark timber shutters and repeated upper windows.
+  for(let k=0;k<6;k++){
+   const xx=-.91+k*.365;
+   box(xx,1.08,d/2+.025,.23,.42,.05,M.glass2,g);
+   box(xx-.105,1.08,d/2+.07,.035,.47,.055,mat(0x46362e,.88),g);
+   box(xx+.105,1.08,d/2+.07,.035,.47,.055,mat(0x46362e,.88),g);
+   box(xx,.44,d/2+.035,.23,.55,.05,mat(0x49392f,.85),g);
+   for(let sl=0;sl<5;sl++)box(xx,.22+sl*.105,d/2+.07,.2,.018,.025,mat(0x987b5b,.82),g);
+  }
+  // Signature green awning and cafe sign.
+  box(0,.82,d/2+.16,2.25,.22,.48,mat(0x24584f,.82),g);
+  box(0,.68,d/2+.27,2.18,.055,.12,mat(0x193f3a,.86),g);
+  makeSign(g,"CAFE BATAVIA",1.24,.23,0,.83,d/2+.43,"#24584f","#f1e5d1");
+  for(const xx of [-.87,.87]){
+   box(xx,.35,d/2+.3,.09,.68,.1,M.cream,g);
+   sphere(xx,.83,d/2+.32,.12,M.foliage,g,1,1.35,1);
+  }
+  return g;
+ }
+ makeCafeBatavia(-4.75,-1.65);
+
+ function makeMentengCafe(x,z){
+  const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+  const w=1.78,d=1.05;
+  box(0,.58,0,w,1.16,d,M.cream,g);
+  gableRoof(g,w+.12,d+.12,1.16,.42,mat(0x86503f,.87),M.cream);
+  box(0,.57,d/2+.04,1.1,.58,.06,M.glass2,g);
+  for(const xx of [-.39,0,.39])box(xx,.57,d/2+.085,.035,.61,.035,M.gold,g);
+  for(const xx of [-.68,.68])colonialWindow(g,xx,.67,d/2+.035,.18,.55,M.shutter);
+  box(0,1.21,d/2+.09,1.5,.11,.16,mat(0x4d5146,.8),g);
+  makeSign(g,"AGREYA COFFEE",1.08,.2,0,1.22,d/2+.19,"#4f5145","#f2e8d7");
+  box(0,.06,0,2.05,.12,1.34,mat(0xb8aa98,.9),g);
+  for(const xx of [-.76,.76]){
+   cylinder(xx,.26,d/2+.28,.025,.03,.5,M.gold,g,8);
+   sphere(xx,.55,d/2+.28,.15,M.foliage,g,1,1.3,1);
+  }
+  return g;
+ }
+ makeMentengCafe(-5.65,4.15);
+
+ function makeModernTower(x,z,w,d,h,shade,variant){
+  const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+  box(0,h/2+.06,0,w,h,d,mat(shade,.42,.18),g);
+  box(0,h+.12,0,w+.1,.16,d+.1,mat(0x384b58,.48,.22),g);
+  const rows=Math.max(5,Math.floor(h/.3)),cols=Math.max(3,Math.floor(w/.18));
+  for(let rr=0;rr<rows;rr++){
+   const yy=.22+rr*(h-.3)/rows;
+   box(0,yy,d/2+.013,w-.06,.025,.025,mat(0x91a0a2,.52,.2),g);
+   for(let col=0;col<cols;col++){
+    const xx=-w/2+.12+col*(w-.24)/Math.max(1,cols-1);
+    const win=(rr+col+variant)%6===0?M.window:M.windowCool;
+    box(xx,yy+.12,d/2+.025,.085,.16,.035,win,g);
+   }
+  }
+  box(w/2+.012,h*.54,0,.025,h*.84,d*.72,mat(0x536b7a,.3,.3),g);
+  box(-w/2-.012,h*.54,0,.025,h*.84,d*.72,mat(0x536b7a,.3,.3),g);
+  return g;
+ }
+ // Grand Indonesia: broad shopping podium with the paired glass towers.
+ const gi=new THREE.Group();scene.add(gi);gi.position.set(3.85,0,-5.12);
+ box(0,.48,0,2.5,.96,1.4,mat(0x5b6064,.68,.14),gi);
+ box(0,.99,0,2.62,.11,1.5,mat(0x3c4c57,.46,.18),gi);
+ box(0,.48,.72,2.18,.48,.05,mat(0x344e5a,.38,.24),gi);
+ for(let k=0;k<9;k++)box(-1.0+k*.25,.49,.755,.018,.36,.02,mat(0xa6b3b5,.4,.14),gi);
+ makeSign(gi,"GRAND INDONESIA",1.5,.2,0,.77,.78,"#263b49","#eee7d8");
+ makeModernTower(-.52,-.12,.75,.85,3.7,0x455967,1);
+ makeModernTower(.55,-.08,.68,.8,3.25,0x526875,2);
+ makeModernTower(6.62,-4.45,.72,.83,2.85,0x485967,3);
+ makeModernTower(6.62,-1.95,.7,.8,2.4,0x5b6870,2);
+ makeModernTower(1.55,-5.8,.65,.75,2.8,0x52616a,4);
+
+ // Monas: tapered white obelisk, stepped plaza and golden flame.
+ const monasPark=new THREE.Group();scene.add(monasPark);monasPark.position.set(0,0,-3.05);
+ box(0,.035,0,3.35,.08,3.45,mat(0x405c4a,.96),monasPark);
+ box(0,.09,0,2.9,.05,2.95,mat(0x778176,.9),monasPark);
+ for(const xx of [-.95,.95])box(xx,.12,0,.07,.04,2.45,mat(0xc6bba7,.84),monasPark);
+ for(const zz of [-.95,.95])box(0,.12,zz,2.45,.04,.07,mat(0xc6bba7,.84),monasPark);
+ const monas=new THREE.Group();monasPark.add(monas);
+ box(0,.18,0,1.65,.22,1.65,mat(0xb9b4aa,.8),monas);
+ box(0,.34,0,1.25,.12,1.25,mat(0xe0d9ca,.78),monas);
+ const obelisk=cylinder(0,1.95,0,.13,.42,3.08,mat(0xd9d4c9,.56,.08),monas,4);obelisk.rotation.y=Math.PI/4;
+ cylinder(0,3.55,0,.2,.2,.16,mat(0xc6bda9,.65),monas,8);
+ sphere(0,3.78,0,.17,mat(0xe2ad45,.36,.28,0x9f641b,.55),monas,1,.9,1);
+ const flame=cone(0,4.05,0,.15,.47,mat(0xd8a34a,.3,.12,0xb9752b,.8),monas,8);flame.rotation.z=-.16;
+
+ // Bundaran HI: reflecting pool, fountain rings and two raised-arm figures.
  const hi=new THREE.Group();scene.add(hi);hi.position.set(5.25,.02,.25);
- cylinder(0,.12,0,1.12,1.12,.17,M.edge,hi,48);
- cylinder(0,.22,0,.94,.94,.1,M.water,hi,48);
- cylinder(0,.29,0,.17,.17,.65,M.gold,hi,16);
- sphere(-.17,.75,0,.12,M.gold,hi);sphere(.17,.75,0,.12,M.gold,hi);
- const arm1=box(-.22,.59,0,.08,.38,.08,M.gold,hi);arm1.rotation.z=-.35;
- const arm2=box(.22,.59,0,.08,.38,.08,M.gold,hi);arm2.rotation.z=.35;
- // Menteng cafe and a dinner pavilion.
- function cafeBlock(x,z,accent){
-  const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
-  box(0,.57,0,1.5,1.03,1.1,mat(0x51433f,.84),g);
-  box(0,1.12,0,1.68,.16,1.27,mat(accent,.7),g);
-  box(0,.7,.565,.96,.58,.04,M.glass2,g);
-  box(-.42,.7,.59,.06,.58,.025,M.gold,g);box(.42,.7,.59,.06,.58,.025,M.gold,g);
-  box(0,1.25,0,1.05,.09,.84,mat(0x2b3744,.7),g);
-  return g;
+ cylinder(0,.1,0,1.02,1.02,.18,mat(0x777d7d,.72),hi,56);
+ cylinder(0,.2,0,.89,.89,.08,M.water,hi,56);
+ const waterRing=add(new THREE.TorusGeometry(.75,.025,8,64),mat(0x88a5a5,.45,.2),0,.26,0,hi);waterRing.rotation.x=Math.PI/2;
+ cylinder(0,.39,0,.2,.25,.43,mat(0x8c8e89,.72),hi,12);
+ for(const xx of [-.14,.14]){
+  cylinder(xx,.78,0,.055,.075,.38,mat(0x8e7853,.54,.42),hi,10);
+  sphere(xx,.99,0,.07,mat(0x9d8158,.48,.4),hi);
+  const arm=box(xx+(xx<0?-.15:.15),.91,0,.29,.045,.05,mat(0x9d8158,.48,.4),hi);arm.rotation.z=xx<0?.42:-.42;
+  sphere(xx+(xx<0?-.28:.28),1.05,0,.045,mat(0x9d8158,.48,.4),hi);
  }
- cafeBlock(-5.65,3.15,0x765453);
- cafeBlock(1.15,3.55,0x71545a);
- // Trees and tiny pools of lamplight around the blocks.
+ const fountainMat=mat(0x85bac5,.22,.28,0x2b6075,.25);
+ for(let k=0;k<12;k++){
+  const a=k*Math.PI/6,jet=cylinder(Math.cos(a)*.59,.38,Math.sin(a)*.59,.012,.018,.34,fountainMat,hi,6);
+  jet.rotation.z=Math.cos(a)*-.3;jet.rotation.x=Math.sin(a)*.3;
+ }
+ // Dinner pavilion by Thamrin with glass frontage and a warm terrace.
+ const dinner=new THREE.Group();scene.add(dinner);dinner.position.set(1.15,0,3.55);
+ box(0,.55,0,1.72,1.1,1.15,mat(0xc9b99f,.8),dinner);
+ box(0,1.13,0,1.86,.16,1.28,mat(0x5c4940,.78),dinner);
+ box(0,.58,.59,1.28,.66,.045,mat(0x354a51,.34,.18),dinner);
+ for(const xx of [-.48,-.16,.16,.48])box(xx,.58,.63,.025,.64,.025,M.gold,dinner);
+ makeSign(dinner,"DINNER",.8,.16,0,1.03,.65,"#4d594e","#f0e4cf");
+ box(0,.07,0,2.05,.12,1.5,mat(0xaaa08d,.9),dinner);
+
+ // Trees, palms and street furniture.
  function tree(x,z,scale){
   const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);g.scale.setScalar(scale);
-  cylinder(0,.35,0,.075,.095,.7,M.trunk,g,10);
-  sphere(0,.92,0,.43,M.foliage,g,1,1.05,1);
-  sphere(-.22,1.02,.02,.3,M.foliage2,g,1,1,1);
-  sphere(.22,1.02,-.04,.28,M.foliage,g,1,1,1);
+  cylinder(0,.37,0,.07,.09,.74,M.trunk,g,10);
+  sphere(0,.97,0,.4,M.foliage,g,1,1.1,1);
+  sphere(-.22,1.02,.04,.28,M.foliage2,g,1,1.04,1);
+  sphere(.22,1.02,-.05,.27,M.foliage,g,1,1.04,1);
+  sphere(0,1.22,0,.22,M.foliage2,g,1,1,1);
  }
- [[-7,-2,.9],[-6.2,1,.8],[-6.7,4.8,.8],[-3.6,1.6,.72],[-1.5,-5.8,.8],[.9,-5.4,.7],[5.8,-1.6,.85],[6.8,1.7,.7],[3.2,5.3,.9],[-2.8,5.6,.8]].forEach(function(p){tree(p[0],p[1],p[2]);});
+ [[-7.2,-2.0,.9],[-6.5,1.25,.78],[-6.8,4.7,.84],[-3.45,1.7,.75],[-1.55,-5.8,.74],[.95,-5.4,.68],[5.95,-1.65,.82],[7.1,1.65,.72],[3.2,5.55,.9],[-2.8,5.7,.82],[-6.9,-5.9,.55],[6.9,-5.95,.6]].forEach(function(p){tree(p[0],p[1],p[2]);});
  function lamp(x,z){
   const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
   cylinder(0,.58,0,.025,.035,1.16,M.gold,g,8);
-  const light=sphere(0,1.18,0,.095,mat(0xe2b879,.35,.05,0xffbe71,1.4),g);
-  const glowMat=new THREE.PointLight(0xd19a64,.55,3.2);glowMat.position.set(0,1.1,0);g.add(glowMat);
+  sphere(0,1.18,0,.085,mat(0xe2b879,.35,.05,0xffbe71,1.4),g);
+  const glowMat=new THREE.PointLight(0xd19a64,.42,3.1);glowMat.position.set(0,1.1,0);g.add(glowMat);
  }
- [[-6.9,2],[-3.5,-2.1],[2.3,-3.8],[4.3,3.1],[-2.6,4.6]].forEach(function(p){lamp(p[0],p[1]);});
+ [[-6.9,2],[-3.5,-2.1],[2.3,-3.8],[4.3,3.1],[-2.6,4.6],[6.4,.3]].forEach(function(p){lamp(p[0],p[1]);});
  // A small vehicle adds scale and a hint of city motion.
  const car=new THREE.Group();scene.add(car);car.position.set(-1.4,.04,.5);car.rotation.y=-.45;
  box(0,.23,0,.92,.32,.48,mat(0x626a72,.45,.12),car);
