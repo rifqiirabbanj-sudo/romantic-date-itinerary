@@ -141,6 +141,7 @@ def main():
     with wave.open(wavfile,"wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
     subprocess.run(["ffmpeg","-y","-hide_banner","-loglevel","error","-i",wavfile,"-codec:a","libmp3lame","-b:a","40k","-ar",str(SR),"-ac","1",mp3file],check=True)
+    os.remove(wavfile)
     print(f"Generated {mp3file} ({duration:.1f}s)")
 
 
