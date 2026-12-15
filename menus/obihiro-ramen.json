@@ -1,0 +1,422 @@
+{
+  "name": "Obihiro Ramen",
+  "category": "Japanese rice bowl · yakiniku · ramen",
+  "intro": "Menu Obihiro sesuai dokumen yang kamu kirim. Nama item, ukuran, gramasi, dan harga dipertahankan sesuai daftar sumber.",
+  "photo": "https://awsimages.detik.net.id/community/media/visual/2026/04/01/obihiro-nikudon-blok-m-1775016913903.jpeg?q=90&w=700",
+  "photoCredit": "Foto hidangan Obihiro Nikudon · detikFood",
+  "photoSource": "https://food.detik.com/resto-dan-kafe/d-8424595/antre-jam-8-pagi-demi-obihiro-nikudon-yang-antreannya-gak-putus-putus",
+  "priceNote": "Harga mengikuti dokumen menu yang kamu kirim; promo dan harga outlet dapat berubah.",
+  "sections": [
+    {
+      "title": "Menu Murah",
+      "items": [
+        [
+          "Miso soup",
+          "Rp8.000",
+          "Harga normal Rp13.600."
+        ],
+        [
+          "50g Yakiniku Beef",
+          "Rp25.000",
+          "Harga normal Rp33.400."
+        ]
+      ]
+    },
+    {
+      "title": "Promo & Hot Selling Combos",
+      "items": [
+        [
+          "M (100g) Obihiro Yakiniku Aburi Don + Kimchi",
+          "Rp87.462",
+          "Normal Rp147.908."
+        ],
+        [
+          "M (100g) Aburi Yakiniku Don + Kimchi",
+          "Rp77.946",
+          "Normal Rp119.846."
+        ],
+        [
+          "M (100g) Obihiro Chicken Aburi Don + Kimchi",
+          "Rp64.685",
+          "Normal Rp109.323."
+        ],
+        [
+          "Obihiro Yakiniku Aburi Don M (100g) + Kimchi",
+          "Rp96.208",
+          "Normal Rp147.908."
+        ],
+        [
+          "Aburi Yakiniku Don M (100g) + Kimchi",
+          "Rp77.946",
+          "Normal Rp119.846."
+        ],
+        [
+          "Obihiro Chicken Aburi Don M (100g) + Kimchi",
+          "Rp71.123",
+          "Normal Rp109.323."
+        ]
+      ]
+    },
+    {
+      "title": "Obihiro Yakiniku Don & Special Obihiro Don",
+      "items": [
+        [
+          "Obihiro Yakiniku Aburi Don S (80g)",
+          "Rp71.100"
+        ],
+        [
+          "Obihiro Yakiniku Aburi Don M (100g)",
+          "Rp82.600"
+        ],
+        [
+          "Obihiro Yakiniku Aburi Don L (150g)",
+          "Rp113.900"
+        ],
+        [
+          "Special Obihiro Aburi Don",
+          "Rp85.700",
+          "Salmon, tuna, ayam, dan sapi."
+        ]
+      ]
+    },
+    {
+      "title": "Obihiro Chicken Don",
+      "items": [
+        [
+          "Obihiro Chicken Aburi Don S (80g)",
+          "Rp52.300"
+        ],
+        [
+          "Obihiro Chicken Aburi Don M (100g)",
+          "Rp57.500"
+        ],
+        [
+          "Obihiro Chicken Aburi Don L (150g)",
+          "Rp71.100"
+        ]
+      ]
+    },
+    {
+      "title": "Obihiro Salmon & Tuna Don",
+      "items": [
+        [
+          "Obihiro Salmon Aburi Don M (50g)",
+          "Rp76.200"
+        ],
+        [
+          "Obihiro Salmon Aburi Don L (80g)",
+          "Rp107.500"
+        ],
+        [
+          "Obihiro Tuna Aburi Don M (50g)",
+          "Rp52.300"
+        ],
+        [
+          "Obihiro Tuna Aburi Don L (80g)",
+          "Rp66.900"
+        ]
+      ]
+    },
+    {
+      "title": "Yakiniku Teppanyaki & Don",
+      "items": [
+        [
+          "Chicken Teppan with Fried Egg (30g)",
+          "Rp39.700"
+        ],
+        [
+          "Yakiniku Teppan with Fried Egg (30g)",
+          "Rp43.900"
+        ],
+        [
+          "Salmon Teppan with Fried Egg (20g)",
+          "Rp51.200"
+        ],
+        [
+          "S (80g) Aburi Yakiniku Don",
+          "Rp59.800"
+        ],
+        [
+          "S (80g) Spicy Yakiniku Don",
+          "Rp58.000"
+        ]
+      ]
+    },
+    {
+      "title": "Salad & Poke Bowl",
+      "items": [
+        [
+          "Poke Bowl Salmon Tuna M (20g+20g)",
+          "Rp63.500"
+        ],
+        [
+          "Poke Bowl Salmon M (40g)",
+          "Rp74.100"
+        ],
+        [
+          "Protein Poke Bowl",
+          "Rp67.900"
+        ],
+        [
+          "10 Healthy Poke Bowl",
+          "Rp75.200"
+        ]
+      ]
+    },
+    {
+      "title": "Fresh Salmon Don",
+      "items": [
+        [
+          "Aburi Salmon Don M (40g)",
+          "Rp63.700"
+        ],
+        [
+          "Aburi Butter Salmon Don M (40g)",
+          "Rp74.100"
+        ],
+        [
+          "Fresh Salmon Don M (40g)",
+          "Rp63.700"
+        ],
+        [
+          "Salmon Tuna Don M (20g+20g)",
+          "Rp53.300"
+        ],
+        [
+          "Sunflower Salmon Don M (70g)",
+          "Rp97.000"
+        ]
+      ]
+    },
+    {
+      "title": "Mentai Mayo",
+      "items": [
+        [
+          "Mentai Mayo with Aburi Salmon & Tuna",
+          "Rp41.800"
+        ],
+        [
+          "Mentai Mayo with Tobikko, Aburi Salmon & Tuna",
+          "Rp52.200"
+        ],
+        [
+          "Mentai Mayo with Yakiniku",
+          "Rp47.000"
+        ]
+      ]
+    },
+    {
+      "title": "Beauty Bibimbap",
+      "items": [
+        [
+          "Beef Bulgogi Bibimbap with Fried Egg (30g)",
+          "Rp72.100"
+        ],
+        [
+          "Korean Bibimbap with Fried Egg",
+          "Rp61.700"
+        ],
+        [
+          "Sundubu Jjigae (With Rice)",
+          "Rp62.700",
+          "Mengandung kerang."
+        ],
+        [
+          "Korean Bibimbap",
+          "Rp52.300"
+        ],
+        [
+          "Beef Bulgogi Bibimbap (30g)",
+          "Rp62.700"
+        ]
+      ]
+    },
+    {
+      "title": "Creamy Cheese Don",
+      "items": [
+        [
+          "M (40g) Aburi Creamy Cheese Salmon Don",
+          "Rp74.100"
+        ],
+        [
+          "M (20g+20g) Poke Bowl Creamy Cheese Salmon Tuna",
+          "Rp71.000"
+        ],
+        [
+          "S (80g) Aburi Creamy Cheese Yakiniku Don",
+          "Rp70.000"
+        ],
+        [
+          "S (80g) Obihiro Creamy Cheese Yakiniku Aburi Don",
+          "Rp79.400"
+        ],
+        [
+          "(30g) Creamy Cheese Yakiniku Teppanyaki",
+          "Rp47.000"
+        ]
+      ]
+    },
+    {
+      "title": "Crunchy Tanuki Series",
+      "items": [
+        [
+          "Crunchy Honey Red Tori Don (80g)",
+          "Rp36.700",
+          "Harga normal Rp40.700."
+        ],
+        [
+          "Aburi Salmon Don M (40g) + Crunchy Tanuki",
+          "Rp66.600",
+          "Harga normal Rp74.000."
+        ],
+        [
+          "Poke Bowl Salmon Tuna M (20g+20g) + Crunchy Tanuki",
+          "Rp66.600",
+          "Harga normal Rp73.900."
+        ],
+        [
+          "Obihiro Yakiniku Aburi Don S (80g) + Crunchy Tanuki",
+          "Rp75.300",
+          "Harga normal Rp83.600."
+        ],
+        [
+          "Aburi Yakiniku Don S (80g) + Crunchy Tanuki",
+          "Rp65.700",
+          "Harga normal Rp72.900."
+        ],
+        [
+          "Mentai Mayo with Aburi Salmon & Tuna + Crunchy Tanuki",
+          "Rp44.900",
+          "Harga normal Rp49.800."
+        ]
+      ]
+    },
+    {
+      "title": "Ramen Kenta",
+      "items": [
+        [
+          "S (30g) Aburi Tori Mazesoba (Chicken Ramen)",
+          "Rp40.800"
+        ],
+        [
+          "S (30g) Aburi Yakiniku Mazesoba (Beef Ramen)",
+          "Rp42.800"
+        ],
+        [
+          "S (20g) Aburi Butter Salmon Mazesoba (Salmon Ramen)",
+          "Rp47.000"
+        ],
+        [
+          "S (80g) OBIHIRO Yakiniku Mazesoba (Beef Ramen)",
+          "Rp85.700"
+        ]
+      ]
+    },
+    {
+      "title": "Flash Sale",
+      "items": [
+        [
+          "Yakiniku Teppanyaki with Fried Egg + Miso Soup",
+          "Rp47.000",
+          "Harga normal Rp72.300."
+        ],
+        [
+          "#B1G1 (30g) Yakiniku Teppanyaki",
+          "Rp72.900",
+          "Harga normal Rp112.100."
+        ],
+        [
+          "#B1G1 (20g) Salmon Teppanyaki",
+          "Rp83.500",
+          "Harga normal Rp128.400."
+        ],
+        [
+          "#B1G1 (30g) Chicken Teppanyaki",
+          "Rp62.500",
+          "Harga normal Rp96.100."
+        ]
+      ]
+    },
+    {
+      "title": "Add On & Kimchi",
+      "items": [
+        [
+          "Moyashi",
+          "Rp5.200"
+        ],
+        [
+          "Edamame Kupas",
+          "Rp9.400"
+        ],
+        [
+          "Yude Tamago",
+          "Rp10.500"
+        ],
+        [
+          "Spinach",
+          "Rp10.500"
+        ],
+        [
+          "(180g) Extra Rice",
+          "Rp10.500"
+        ],
+        [
+          "Air Mineral",
+          "Rp10.500"
+        ],
+        [
+          "Korean style Namul",
+          "Rp13.100"
+        ],
+        [
+          "Kimchi 50g",
+          "Rp13.600"
+        ],
+        [
+          "Onsen egg",
+          "Rp13.600"
+        ],
+        [
+          "Chukawakame",
+          "Rp15.700"
+        ],
+        [
+          "Tobikko",
+          "Rp19.300"
+        ],
+        [
+          "Kimchi 100g",
+          "Rp19.900"
+        ],
+        [
+          "Broccoli Namul",
+          "Rp19.900"
+        ],
+        [
+          "Tamago Salad",
+          "Rp20.900"
+        ],
+        [
+          "100g Yakiniku Beef",
+          "Rp61.700"
+        ],
+        [
+          "Kimchi 400g",
+          "Rp54.300"
+        ],
+        [
+          "150g Yakiniku Beef",
+          "Rp89.900"
+        ],
+        [
+          "Cucumber Kimchi 50g",
+          "Rp13.000"
+        ],
+        [
+          "Cucumber Kimchi 100g",
+          "Rp19.000"
+        ]
+      ]
+    }
+  ]
+}
