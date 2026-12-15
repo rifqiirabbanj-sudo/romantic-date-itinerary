@@ -1,0 +1,104 @@
+{
+  "name": "Shori Sushi Bar",
+  "category": "Japanese sushi · sashimi",
+  "intro": "Daftar porsi dan harga Shori Sushi Bar sesuai dokumen yang kamu kirim. Semua harga ditampilkan sesuai penulisan harga dalam ribuan pada sumber.",
+  "photo": "https://cdn.tatlerasia.com/tatlerasia/i/2023/08/08123327-shori-ashta-8_cover_1080x1350.JPG",
+  "photoCredit": "Foto interior Shori Sushi Bar · Tatler Asia",
+  "photoSource": "https://www.tatlerasia.com/dining/food/shoris-artful-delight",
+  "priceNote": "Menu sumber menuliskan harga dalam format k; pada tampilan website saya ubah menjadi rupiah.",
+  "sections": [
+    {
+      "title": "Menu (Porsi) & Harga",
+      "items": [
+        [
+          "Tamago (2 pcs)",
+          "Rp15.000"
+        ],
+        [
+          "Tako Sashimi (2 pcs)",
+          "Rp20.000"
+        ],
+        [
+          "Ika Sashimi (2 pcs)",
+          "Rp20.000"
+        ],
+        [
+          "Tobiko Sashimi",
+          "Rp25.000"
+        ],
+        [
+          "Salmon Sashimi (2 pcs)",
+          "Rp35.000"
+        ],
+        [
+          "Aburi Tamago Salmon Mentai (2 pcs)",
+          "Rp35.000"
+        ],
+        [
+          "Aburi Tamago Salmon Cheese (2 pcs)",
+          "Rp35.000"
+        ],
+        [
+          "Tamago Salmon Spicy (2 pcs)",
+          "Rp35.000"
+        ],
+        [
+          "Maguro Zuke Sashimi (2 pcs)",
+          "Rp35.000"
+        ],
+        [
+          "Maguro Sashimi (2 pcs)",
+          "Rp35.000"
+        ],
+        [
+          "Ika Geso Sashimi (1 pc)",
+          "Rp35.000"
+        ],
+        [
+          "Smoked Duck Sashimi (2 pcs)",
+          "Rp35.000"
+        ],
+        [
+          "Hotate Sashimi (1 pc) ★",
+          "Rp40.000"
+        ],
+        [
+          "Salmon Belly Sashimi (2 pcs)",
+          "Rp40.000"
+        ],
+        [
+          "Tamago Salmon Volcano (2 pcs)",
+          "Rp40.000"
+        ],
+        [
+          "Unagi Sashimi (2 pcs)",
+          "Rp50.000"
+        ],
+        [
+          "Ikura Sashimi",
+          "Rp50.000"
+        ],
+        [
+          "Ama Ebi Sashimi (2 pcs)",
+          "Rp70.000"
+        ],
+        [
+          "Otoro Sashimi (1 pc)",
+          "Rp80.000"
+        ],
+        [
+          "Kanpachi Sashimi (1 pc)",
+          "Rp110.000"
+        ],
+        [
+          "Ama Ebi Salmon Spicy Sashimi (1 pc)",
+          "Rp150.000"
+        ],
+        [
+          "Uni Sashimi (1 pc)",
+          "Rp180.000"
+        ]
+      ]
+    }
+  ]
+}
