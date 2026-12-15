@@ -9,7 +9,7 @@
 .paper{width:min(100%,680px);position:relative;padding:clamp(25px,5vw,48px);border:1px solid #e5cbb5;border-radius:26px;background:linear-gradient(145deg,#fffaf1,#f8eadd);box-shadow:0 28px 90px #79513722,0 4px 12px #76533b12;text-align:center;overflow:hidden;animation:rise .6s ease both}
 .paper:before{content:"";position:absolute;inset:12px;border:1px dashed #dfc4ad;border-radius:18px;pointer-events:none}.paper[hidden]{display:none!important}
 @keyframes rise{from{opacity:0;transform:translateY(17px) scale(.985)}to{opacity:1;transform:none}}
-.audio-toggle{position:fixed;z-index:5;right:18px;top:16px;border:1px solid #e0c2a9;border-radius:30px;background:#fff8eb;color:#8b6250;padding:9px 13px;font-size:10px;font-weight:850;cursor:pointer;box-shadow:0 4px 14px #77533a15}.audio-toggle[aria-pressed="true"]{background:#f7e1dc;color:#a65d60;border-color:#d99c91}
+.audio-toggle{position:fixed;z-index:5;right:18px;top:16px;display:flex;align-items:center;gap:7px;border:1px solid #e0c2a9;border-radius:30px;background:#fff8eb;color:#8b6250;padding:8px 12px;font-size:10px;font-weight:850;box-shadow:0 4px 14px #77533a15}.audio-toggle select{border:0;outline:0;background:transparent;color:inherit;font:inherit;font-weight:900;cursor:pointer;padding:2px 1px}
 .envelope-art{width:218px;height:138px;margin:0 auto 2px;position:relative;border:2px solid #d4a987;border-radius:16px;background:linear-gradient(145deg,#f5dfc4,#e8c3a4);box-shadow:0 12px 28px #70452d20;overflow:hidden;transform:rotate(-2deg);isolation:isolate}
 .envelope-art:before{content:"";position:absolute;z-index:1;left:0;right:0;top:-1px;height:70px;background:linear-gradient(145deg,#f9e8d1,#e7c3a3);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px #8d65452a)}
 .envelope-art:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:72px;background:linear-gradient(135deg,#f4dcc0,#dfb697);clip-path:polygon(0 100%,50% 0,100% 100%)}
@@ -174,10 +174,10 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
 #itineraryAudio button{border:1px solid #d9aaa0;border-radius:30px;background:#fff4e9;color:#9e625e;padding:9px 15px;font-size:10px;font-weight:900;cursor:pointer}
 #itineraryAudio button[aria-pressed="true"]{background:#d9827d;color:#fffaf4;border-color:#d9827d}
 .soundtrack-caption{color:#a48672;font:italic 11px Georgia,serif}
-.audio-toggle{min-width:165px}
+.audio-toggle{min-width:150px}
 </style></head><body>
 <div id="invite">
- <button class="audio-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Putar lagu dengan vokal</button>
+ <div class="audio-toggle"><span>♫ Musik</span><select id="musicChoice" aria-label="Musik"><option value="off" selected>Off</option><option value="on">On</option></select></div>
  <section class="paper" id="envelopeScreen">
   <div class="envelope-art" aria-label="Amplop surat"><div class="envelope-mark">✉</div><div class="envelope-stamp">♡</div></div>
   <div class="recipient-label">UNTUK NAZHIFA <span>♡</span></div>
@@ -276,8 +276,8 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
   <h1 class="menu-title">A Day <em>Together</em></h1>
   <p class="menu-subtitle">Satu hari di Jakarta: mulai dari jogging pagi, window shopping, ngopi cantik, sampai jajan malam dan menikmati city lights.</p>
   <div class="menu-meta"><span class="meta-chip">08 AGENDA</span><span class="meta-chip">08.00 — TBA</span><span class="meta-chip">JAKARTA</span></div>
-  <div id="itineraryAudio"><button id="itineraryMusicToggle" type="button" aria-pressed="false">♫ Putar lagu dengan vokal</button><span class="soundtrack-caption">Satu Hari Bersamamu · Original vocal song</span></div>
-  <audio id="vocalTrack" src="./assets/satu-hari-bersamamu-vokal.mp3" preload="auto" loop></audio>
+  <div id="itineraryAudio"><span class="soundtrack-caption">♫ Di Sudut Waktu · Pilih On untuk memutar lagu</span></div>
+  <audio id="vocalTrack" src="./assets/di-sudut-waktu.ogg" preload="metadata" loop></audio>
   <p class="click-hint">Tip: klik <strong>ASHTA District 8</strong> atau <strong>Blok M</strong> untuk membuka rekomendasi tempat dan menu. Klik <strong>Kurasu Kissaten</strong> untuk melihat pilihan minumannya.</p>
  </header>
  <section class="menu-sheet">
@@ -497,32 +497,33 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
 const invite=document.getElementById("invite"),envelope=document.getElementById("envelopeScreen"),proposal=document.getElementById("proposalScreen"),declined=document.getElementById("declined"),itinerary=document.getElementById("itinerary");
 let musicOn=false;
 const vocalTrack=document.getElementById("vocalTrack");
-function updateAudioButtons(){
- ["musicToggle","itineraryMusicToggle"].forEach(function(id){
-  const b=document.getElementById(id);
-  if(b){b.textContent=musicOn?"♫ Jeda lagu":"♫ Putar lagu dengan vokal";b.setAttribute("aria-pressed",String(musicOn));}
- });
+const musicChoice=document.getElementById("musicChoice");
+function setMusicState(on){
+ musicOn=on;
+ if(musicChoice)musicChoice.value=on?"on":"off";
 }
 async function startMusic(){
  if(!vocalTrack)return;
  try{
-  vocalTrack.volume=.82;
+  vocalTrack.volume=.86;
   await vocalTrack.play();
-  musicOn=true;updateAudioButtons();
+  setMusicState(true);
  }catch(error){
-  musicOn=false;updateAudioButtons();
-  console.warn("Browser memblokir pemutaran lagu; tekan tombol musik untuk mencoba lagi.",error);
+  setMusicState(false);
+  console.warn("Browser tidak dapat memutar musik. Pilih On lagi untuk mencoba.",error);
  }
 }
 function stopMusic(){
- if(vocalTrack)vocalTrack.pause();
- musicOn=false;updateAudioButtons();
+ if(vocalTrack){vocalTrack.pause();vocalTrack.currentTime=0;}
+ setMusicState(false);
 }
-async function toggleMusic(){if(musicOn)stopMusic();else await startMusic();}
-vocalTrack.addEventListener("play",function(){musicOn=true;updateAudioButtons();});
-vocalTrack.addEventListener("pause",function(){musicOn=false;updateAudioButtons();});
-document.getElementById("musicToggle").addEventListener("click",toggleMusic);
-document.getElementById("itineraryMusicToggle").addEventListener("click",toggleMusic);
+if(musicChoice)musicChoice.addEventListener("change",function(){
+ if(musicChoice.value==="on")startMusic();else stopMusic();
+});
+if(vocalTrack){
+ vocalTrack.addEventListener("play",function(){setMusicState(true);});
+ vocalTrack.addEventListener("pause",function(){setMusicState(false);});
+}
 let activePopup=null;
 function openPopup(id){
  const modal=document.getElementById(id);if(!modal)return;
