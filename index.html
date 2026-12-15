@@ -168,9 +168,16 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
 #itineraryAudio button[aria-pressed="true"]{background:#d9827d;color:#fffaf4;border-color:#d9827d}
 .soundtrack-caption{color:#a48672;font:italic 11px Georgia,serif}
 .audio-toggle{min-width:150px}
+
+#vocalTrack{display:none}
+#itineraryAudio{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+#itineraryAudio button{border:1px solid #d9aaa0;border-radius:30px;background:#fff4e9;color:#9e625e;padding:9px 15px;font-size:10px;font-weight:900;cursor:pointer}
+#itineraryAudio button[aria-pressed="true"]{background:#d9827d;color:#fffaf4;border-color:#d9827d}
+.soundtrack-caption{color:#a48672;font:italic 11px Georgia,serif}
+.audio-toggle{min-width:165px}
 </style></head><body>
 <div id="invite">
- <button class="audio-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Putar original music</button>
+ <button class="audio-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Putar lagu dengan vokal</button>
  <section class="paper" id="envelopeScreen">
   <div class="envelope-art" aria-label="Amplop surat"><div class="envelope-mark">✉</div><div class="envelope-stamp">♡</div></div>
   <div class="recipient-label">UNTUK NAZHIFA <span>♡</span></div>
@@ -269,7 +276,8 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
   <h1 class="menu-title">A Day <em>Together</em></h1>
   <p class="menu-subtitle">Satu hari di Jakarta: mulai dari jogging pagi, window shopping, ngopi cantik, sampai jajan malam dan menikmati city lights.</p>
   <div class="menu-meta"><span class="meta-chip">08 AGENDA</span><span class="meta-chip">08.00 — TBA</span><span class="meta-chip">JAKARTA</span></div>
-  <div id="itineraryAudio"><button id="itineraryMusicToggle" type="button" aria-pressed="false">♫ Putar original music</button><span class="soundtrack-caption">Satu Hari Bersamamu · Original instrumental</span></div>
+  <div id="itineraryAudio"><button id="itineraryMusicToggle" type="button" aria-pressed="false">♫ Putar lagu dengan vokal</button><span class="soundtrack-caption">Satu Hari Bersamamu · Original vocal song</span></div>
+  <audio id="vocalTrack" src="./assets/satu-hari-bersamamu-vokal.mp3" preload="auto" loop></audio>
   <p class="click-hint">Tip: klik <strong>ASHTA District 8</strong> atau <strong>Blok M</strong> untuk membuka rekomendasi tempat dan menu. Klik <strong>Kurasu Kissaten</strong> untuk melihat pilihan minumannya.</p>
  </header>
  <section class="menu-sheet">
@@ -487,204 +495,33 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
 (function(){
 "use strict";
 const invite=document.getElementById("invite"),envelope=document.getElementById("envelopeScreen"),proposal=document.getElementById("proposalScreen"),declined=document.getElementById("declined"),itinerary=document.getElementById("itinerary");
-let audioContext=null,musicGain=null,musicScheduler=null,musicOn=false,musicEvents=[],musicLoopStart=0,musicEventIndex=0;
-const MUSIC_BPM=84,MUSIC_BEAT=60/MUSIC_BPM,MUSIC_BAR=MUSIC_BEAT*4,MUSIC_BARS=32,MUSIC_LENGTH=MUSIC_BAR*MUSIC_BARS;
-
-function setupAudio(){
- const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
- if(!audioContext){
-  audioContext=new C();
-  musicGain=audioContext.createGain();musicGain.gain.value=.0001;
-  const compressor=audioContext.createDynamicsCompressor();
-  compressor.threshold.value=-19;compressor.knee.value=18;compressor.ratio.value=3;compressor.attack.value=.012;compressor.release.value=.28;
-  musicGain.connect(compressor);
-  const convolver=audioContext.createConvolver(),reverbTime=2.35,samples=Math.floor(audioContext.sampleRate*reverbTime);
-  const impulse=audioContext.createBuffer(2,samples,audioContext.sampleRate);
-  for(let channel=0;channel<2;channel++){
-   const data=impulse.getChannelData(channel);
-   for(let i=0;i<samples;i++){const fade=Math.pow(1-i/samples,2.5);data[i]=(Math.random()*2-1)*fade*.22;}
-  }
-  convolver.buffer=impulse;
-  const wet=audioContext.createGain();wet.gain.value=.18;
-  musicGain.connect(convolver);convolver.connect(wet);wet.connect(compressor);
-  compressor.connect(audioContext.destination);
-  buildOriginalMusic();
- }
- return audioContext;
-}
-function midiHz(note){return 440*Math.pow(2,(note-69)/12);}
-function makeVoice(freq,when,duration,volume,shape,attack,release,partials,filterCutoff){
- const ctx=audioContext;
- const envelope=ctx.createGain(),filter=ctx.createBiquadFilter();
- filter.type="lowpass";filter.frequency.setValueAtTime(filterCutoff||5000,when);filter.Q.value=.55;
- envelope.gain.setValueAtTime(.0001,when);
- envelope.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),when+Math.max(.004,attack));
- envelope.gain.setTargetAtTime(.0001,when+duration,Math.max(.045,release));
- filter.connect(envelope);envelope.connect(musicGain);
- const voices=[{ratio:1,level:1,detune:0},...(partials||[])];
- voices.forEach(function(part){
-  const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type=shape||"sine";osc.frequency.setValueAtTime(freq*part.ratio,when);osc.detune.value=part.detune||0;gain.gain.value=part.level;
-  osc.connect(gain);gain.connect(filter);osc.start(when);osc.stop(when+duration+release*6+.1);
- });
-}
-function piano(midi,when,duration,velocity){
- makeVoice(midiHz(midi),when,duration,velocity,"triangle",.008,.28,[{ratio:2.01,level:.20},{ratio:3.92,level:.035}],4200);
-}
-function guitar(midi,when,duration,velocity){
- makeVoice(midiHz(midi),when,duration,velocity,"triangle",.012,.19,[{ratio:2.0,level:.12}],3100);
-}
-function strings(midi,when,duration,velocity){
- makeVoice(midiHz(midi),when,duration,velocity,"sine",.46,.68,[{ratio:1.004,level:.52,detune:-5},{ratio:.997,level:.48,detune:5}],1900);
-}
-function melody(midi,when,duration,velocity){
- makeVoice(midiHz(midi),when,duration,velocity,"sine",.035,.24,[{ratio:2,level:.10,detune:2}],2800);
-}
-function bass(midi,when,duration,velocity){
- makeVoice(midiHz(midi),when,duration,velocity,"sine",.018,.2,[{ratio:2,level:.075}],750);
-}
-function buildOriginalMusic(){
- const C=[
-  {bass:48,tones:[60,64,67,71]}, // Cmaj7
-  {bass:47,tones:[59,62,67,71]}, // G/B
-  {bass:45,tones:[57,60,64,67]}, // Am7
-  {bass:40,tones:[55,59,64,67]}, // Em7
-  {bass:41,tones:[53,57,60,64]}, // Fmaj7
-  {bass:40,tones:[52,55,60,64]}, // C/E
-  {bass:38,tones:[50,53,57,60]}, // Dm7
-  {bass:43,tones:[55,59,62,65]}, // G7
-  {bass:45,tones:[57,60,64,67]},
-  {bass:40,tones:[52,55,59,64]},
-  {bass:41,tones:[53,57,60,65]},
-  {bass:43,tones:[55,60,62,65]},
-  {bass:41,tones:[53,57,60,65]},
-  {bass:43,tones:[55,59,62,65]},
-  {bass:40,tones:[52,55,59,64]},
-  {bass:45,tones:[57,60,64,69]},
-  {bass:38,tones:[50,53,57,60]},
-  {bass:43,tones:[55,59,62,65]},
-  {bass:36,tones:[48,52,55,59]},
-  {bass:36,tones:[48,52,55,60]},
-  {bass:41,tones:[53,57,60,65]},
-  {bass:43,tones:[55,59,62,65]},
-  {bass:40,tones:[52,55,59,64]},
-  {bass:45,tones:[57,60,64,69]},
-  {bass:38,tones:[50,53,57,60]},
-  {bass:43,tones:[55,59,62,65]},
-  {bass:36,tones:[48,52,55,59]},
-  {bass:36,tones:[48,52,55,60]},
-  {bass:45,tones:[57,60,64,67]},
-  {bass:43,tones:[55,59,62,65]},
-  {bass:36,tones:[48,52,55,59]},
-  {bass:36,tones:[48,52,55,60]}
- ];
- const tune=[
-  [[0,76,1],[1,79,1],[2,83,1],[3,79,.8]],
-  [[0,74,1],[1,71,.8],[2,67,1],[3,71,.8]],
-  [[0,72,1],[1,76,1],[2,79,1],[3,76,.8]],
-  [[0,74,1],[1,72,1],[2,71,1],[3,67,1]],
-  [[0,76,.9],[1,77,.9],[2,81,1],[3,79,.8]],
-  [[0,76,1],[1,72,1],[2,71,1],[3,67,1]],
-  [[0,69,1],[1,74,1],[2,77,1],[3,74,.8]],
-  [[0,71,1],[1,74,.8],[2,79,1],[3,77,.7]],
-  [[0,76,1],[1,79,.8],[2,81,1],[3,79,.7]],
-  [[0,76,1],[1,79,.8],[2,83,1],[3,79,.7]],
-  [[0,77,1],[1,81,.8],[2,84,1],[3,81,.8]],
-  [[0,79,1],[1,77,.8],[2,74,1],[3,72,.8]],
-  [[0,81,.9],[1,84,.8],[2,86,1],[3,84,.7]],
-  [[0,83,.9],[1,81,.8],[2,79,1],[3,76,.8]],
-  [[0,79,.9],[1,83,.8],[2,84,1],[3,83,.7]],
-  [[0,81,1],[1,79,.8],[2,76,1],[3,72,1]],
-  [[0,81,.8],[.75,84,.8],[1.5,86,.8],[2.5,84,.7],[3.25,81,.6]],
-  [[0,83,.8],[.75,86,.8],[1.5,88,.8],[2.5,86,.7],[3.25,83,.6]],
-  [[0,79,.8],[.75,83,.8],[1.5,86,.8],[2.5,83,.7],[3.25,79,.6]],
-  [[0,81,.8],[.75,84,.8],[1.5,88,.8],[2.5,84,.7],[3.25,81,.6]],
-  [[0,77,.8],[.75,81,.8],[1.5,84,.8],[2.5,81,.7],[3.25,77,.6]],
-  [[0,79,.8],[.75,83,.8],[1.5,86,.8],[2.5,83,.7],[3.25,79,.6]],
-  [[0,76,.8],[.75,79,.8],[1.5,84,.8],[2.5,79,.7],[3.25,76,.6]],
-  [[0,79,.8],[.75,83,.8],[1.5,84,.8],[2.5,83,.7],[3.25,79,.6]],
-  [[0,81,.8],[.75,84,.8],[1.5,86,.8],[2.5,84,.7],[3.25,81,.6]],
-  [[0,83,.8],[.75,86,.8],[1.5,88,.8],[2.5,86,.7],[3.25,83,.6]],
-  [[0,79,.8],[.75,83,.8],[1.5,86,.8],[2.5,83,.7],[3.25,79,.6]],
-  [[0,81,.8],[.75,84,.8],[1.5,88,.8],[2.5,84,.7],[3.25,81,.6]],
-  [[0,77,1],[1,81,.8],[2,84,1],[3,81,.8]],
-  [[0,79,1],[1,83,.8],[2,86,1],[3,83,.8]],
-  [[0,76,1],[1,79,.8],[2,84,1],[3,79,.8]],
-  [[0,72,1.5],[1.5,76,1],[2.5,79,1.2]]
- ];
- const events=[];
- function add(t,type,n,d,v){events.push({t:t*MUSIC_BEAT,type:type,n:n,d:d*MUSIC_BEAT,v:v});}
- const arpPattern=[0,2,1,2,3,2,1,2];
- C.forEach(function(chord,bar){
-  const origin=bar*4;
-  chord.tones.forEach(function(n,i){add(origin,"pad",n,3.9,.013+(i===0?.003:0));});
-  add(origin,"bass",chord.bass,1.8,.065);
-  add(origin+2,"bass",chord.bass+7,1.2,.041);
-  for(let step=0;step<8;step++){
-   const tone=chord.tones[arpPattern[step]];
-   const octave=step===4?12:0;
-   add(origin+step*.5,"piano",tone+octave,.43,bar<4?.054:.047);
-  }
-  [1.5,3.5].forEach(function(beat){
-   const pick=chord.tones[beat===1.5?2:3]+12;
-   add(origin+beat,"guitar",pick,.55,.018);
-  });
-  (tune[bar]||[]).forEach(function(item){
-   const when=origin+item[0],noteNum=item[1],length=item[2];
-   add(when,"lead",noteNum,length,.026);
-  });
- });
- events.sort(function(a,b){return a.t-b.t;});
- musicEvents=events;
-}
-function scheduleMusicWindow(){
- if(!musicOn||!audioContext||audioContext.state!=="running")return;
- const horizon=audioContext.currentTime+.18;
- while(musicLoopStart+musicEvents[musicEventIndex].t<horizon){
-  const event=musicEvents[musicEventIndex],when=musicLoopStart+event.t;
-  if(when>audioContext.currentTime-.04){
-   if(event.type==="piano")piano(event.n,when,event.d,event.v);
-   else if(event.type==="guitar")guitar(event.n,when,event.d,event.v);
-   else if(event.type==="pad")strings(event.n,when,event.d,event.v);
-   else if(event.type==="bass")bass(event.n,when,event.d,event.v);
-   else if(event.type==="lead")melody(event.n,when,event.d,event.v);
-  }
-  musicEventIndex++;
-  if(musicEventIndex>=musicEvents.length){musicEventIndex=0;musicLoopStart+=MUSIC_LENGTH;}
- }
-}
+let musicOn=false;
+const vocalTrack=document.getElementById("vocalTrack");
 function updateAudioButtons(){
  ["musicToggle","itineraryMusicToggle"].forEach(function(id){
-  const b=document.getElementById(id);if(b){b.textContent=musicOn?"♫ Matikan musik":"♫ Putar original music";b.setAttribute("aria-pressed",String(musicOn));}
+  const b=document.getElementById(id);
+  if(b){b.textContent=musicOn?"♫ Jeda lagu":"♫ Putar lagu dengan vokal";b.setAttribute("aria-pressed",String(musicOn));}
  });
 }
 async function startMusic(){
+ if(!vocalTrack)return;
  try{
-  const ctx=setupAudio();if(!ctx)return;
-  if(ctx.state!=="running")await ctx.resume();
-  if(ctx.state!=="running")return;
+  vocalTrack.volume=.82;
+  await vocalTrack.play();
   musicOn=true;updateAudioButtons();
-  musicGain.gain.cancelScheduledValues(ctx.currentTime);
-  musicGain.gain.setTargetAtTime(.72,ctx.currentTime,.35);
-  if(!musicScheduler){
-   musicLoopStart=ctx.currentTime+.14;musicEventIndex=0;
-   scheduleMusicWindow();
-   musicScheduler=window.setInterval(scheduleMusicWindow,25);
-  }
- }catch(error){console.warn("Original music could not start:",error);}
+ }catch(error){
+  musicOn=false;updateAudioButtons();
+  console.warn("Browser memblokir pemutaran lagu; tekan tombol musik untuk mencoba lagi.",error);
+ }
 }
 function stopMusic(){
- musicOn=false;
- if(musicScheduler){window.clearInterval(musicScheduler);musicScheduler=null;}
- if(audioContext&&musicGain){
-  musicGain.gain.cancelScheduledValues(audioContext.currentTime);
-  musicGain.gain.setTargetAtTime(.0001,audioContext.currentTime,.15);
- }
- updateAudioButtons();
+ if(vocalTrack)vocalTrack.pause();
+ musicOn=false;updateAudioButtons();
 }
 async function toggleMusic(){if(musicOn)stopMusic();else await startMusic();}
+vocalTrack.addEventListener("play",function(){musicOn=true;updateAudioButtons();});
+vocalTrack.addEventListener("pause",function(){musicOn=false;updateAudioButtons();});
 document.getElementById("musicToggle").addEventListener("click",toggleMusic);
-
 document.getElementById("itineraryMusicToggle").addEventListener("click",toggleMusic);
 let activePopup=null;
 function openPopup(id){
