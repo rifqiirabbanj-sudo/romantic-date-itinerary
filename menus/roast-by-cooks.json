@@ -1,0 +1,45 @@
+{
+  "name": "ROAST by COOK'S",
+  "category": "Slow-roasted beef · roast chicken",
+  "intro": "Menu ROAST yang terlihat pada halaman menu di dokumen kamu. Nama hidangan dan harga ditranskripsikan dari gambar menu pada halaman 11.",
+  "photo": "https://images.openai.com/static-rsc-1/f8u_XUrDfdAeHP9Hd5j0Ejt8bGFeAtv5qdQpc9HbUtTeB6OVzlZfOTMcV2JemXVi0IUTsdLef98SngFwFmZZpoTFOAL09xmO08bZosnCiSDwGY2b63cDUVeFKj3mIXXs3m15iNsDBNfyQsn3ietGquG71snWAHTpTWwu6RBxobM",
+  "photoCredit": "Foto outlet ROAST by COOK'S · foto profil tempat",
+  "photoSource": "https://ashta.co.id/tenant/roast-by-cooks/",
+  "priceNote": "Harga yang tercantum pada gambar menu di dokumen ditampilkan dalam ribuan rupiah.",
+  "sections": [
+    {
+      "title": "Beef Menu",
+      "items": [
+        [
+          "01. Green Garlic Beef",
+          "Rp80.000"
+        ],
+        [
+          "02. Umami Beef",
+          "Rp80.000"
+        ],
+        [
+          "03. Golden Gravy Beef",
+          "Rp80.000"
+        ],
+        [
+          "04. Cheddar Beef Hero",
+          "Rp80.000"
+        ]
+      ]
+    },
+    {
+      "title": "Chicken Menu",
+      "items": [
+        [
+          "05. Criddle Chicken",
+          "Rp65.000"
+        ],
+        [
+          "06. Wild Chick Rice",
+          "Rp60.000"
+        ]
+      ]
+    }
+  ]
+}
