@@ -28,7 +28,7 @@ jobs:
       - name: Download and prepare Di Sudut Waktu
         run: |
           mkdir -p assets
-          /tmp/audio-venv/bin/gdown --fuzzy "https://drive.google.com/file/d/1zyOC3Eb_RUPTk2aGeUbUSrIjdeZz2_sw/view?usp=sharing" -O /tmp/di-sudut-waktu-source.mp3
+          /tmp/audio-venv/bin/gdown "1zyOC3Eb_RUPTk2aGeUbUSrIjdeZz2_sw" -O /tmp/di-sudut-waktu-source.mp3 --retries 5
           test -s /tmp/di-sudut-waktu-source.mp3
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 /tmp/di-sudut-waktu-source.mp3
           ffmpeg -y -hide_banner -loglevel error -i /tmp/di-sudut-waktu-source.mp3 -map 0:a:0 -c:a libopus -b:a 96k -vbr on -compression_level 10 -ac 2 -ar 48000 assets/di-sudut-waktu.ogg
