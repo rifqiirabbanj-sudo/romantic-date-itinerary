@@ -1,0 +1,57 @@
+{
+  "name": "Ayam Becek Legendaris",
+  "category": "Ayam panggang · paket nasi/kentang",
+  "intro": "Daftar paket yang terbaca pada foto menu di dokumen: empat kombinasi ayam becek dengan nasi atau kentang. Foto yang kamu kirim menjadi rujukan utama untuk menu ini.",
+  "photo": "https://assets.promediateknologi.id/crop/0x0%3A0x0/1200x0/webp/photo/p3/326/2025/12/14/Screenshot-2025-12-14-201013-3876875683.jpg",
+  "photoCredit": "Foto outlet Ayam Becek Legendaris · Wisataraya",
+  "photoSource": "https://www.wisataraya.id/kuliner/3262054482/ayam-becek-legendaris-blok-m-kolaborasi-gurih-western-roast-chicken-dan-kuah-kaldu-nusantara-yang-bikin-jonathan-liandi-untung-gila",
+  "priceNote": "Harga di sisi kanan foto menu pada dokumen kurang tajam untuk dibaca, jadi saya tidak menambahkan angka yang belum bisa dipastikan.",
+  "sections": [
+    {
+      "title": "Paket Menu",
+      "items": [
+        [
+          "Paket 1 — Nasi + Ayam Becek Legendaris Fillet",
+          "Harga tidak terbaca jelas pada foto."
+        ],
+        [
+          "Paket 2 — Nasi + Ayam Becek Legendaris Paha Jumbo",
+          "Harga tidak terbaca jelas pada foto."
+        ],
+        [
+          "Paket 3 — Kentang + Ayam Becek Legendaris Fillet",
+          "Harga tidak terbaca jelas pada foto."
+        ],
+        [
+          "Paket 4 — Kentang + Ayam Becek Legendaris Paha Jumbo",
+          "Harga tidak terbaca jelas pada foto."
+        ]
+      ]
+    },
+    {
+      "title": "Tambahan yang terlihat di foto menu",
+      "items": [
+        [
+          "Nasi putih",
+          "Harga tidak terbaca jelas pada foto."
+        ],
+        [
+          "Kentang goreng",
+          "Harga tidak terbaca jelas pada foto."
+        ],
+        [
+          "Telur dadar pecah",
+          "Harga tidak terbaca jelas pada foto."
+        ],
+        [
+          "Sambel rica-rica",
+          "Harga tidak terbaca jelas pada foto."
+        ],
+        [
+          "Sambel ketumbar",
+          "Harga tidak terbaca jelas pada foto."
+        ]
+      ]
+    }
+  ]
+}
