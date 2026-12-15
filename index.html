@@ -175,6 +175,30 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
 #itineraryAudio button[aria-pressed="true"]{background:#d9827d;color:#fffaf4;border-color:#d9827d}
 .soundtrack-caption{color:#a48672;font:italic 11px Georgia,serif}
 .audio-toggle{min-width:150px}
+
+.food-card-photo{display:block;width:100%;height:150px;margin:10px 0 4px;border-radius:12px;object-fit:cover;background:#f0dfd2}
+.food-card-credit{font-size:8px;line-height:1.4;color:#a48672}.food-card-credit a{color:#a48672;text-decoration:none}
+.menu-detail-button{padding:8px 11px;border:1px solid #d7827d;border-radius:24px;background:#d7827d;color:#fffaf3;font-size:9px;font-weight:900;cursor:pointer}
+.menu-detail-button:hover{background:#c66e6b}
+.menu-detail-hero{display:grid;grid-template-columns:minmax(125px,190px) minmax(0,1fr);gap:16px;align-items:center;margin:8px 0 18px;padding:12px;border:1px solid #e6d0bd;border-radius:17px;background:#fff7eb}
+.menu-detail-hero img{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;background:#f1dfd1}
+.menu-detail-category{color:#b87a70;font-size:8px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.menu-detail-hero h3{margin:7px 0 5px;color:#704c3e;font:500 24px/1.14 Georgia,serif}
+.menu-detail-hero p{margin:0;color:#907563;font:12px/1.55 Georgia,serif}
+.menu-detail-credit{display:block;margin-top:8px;color:#a48672;font-size:8px}
+.menu-detail-credit a{color:#a48672;text-decoration:none}
+.menu-detail-section{margin-top:17px;padding-top:13px;border-top:1px solid #ead8c7}
+.menu-detail-section h3{margin:0 0 10px;color:#765342;font:500 19px Georgia,serif}
+.menu-detail-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.menu-detail-item{min-width:0;padding:10px 11px;border:1px solid #e8d8c8;border-radius:11px;background:#fffaf2}
+.menu-detail-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+.menu-detail-item-name{color:#765442;font-size:10px;font-weight:800;line-height:1.45}
+.menu-detail-item-price{flex:0 0 auto;color:#a65f5c;font-size:9px;font-weight:900;text-align:right;line-height:1.5}
+.menu-detail-item-note{margin:6px 0 0;color:#967c69;font:10px/1.5 Georgia,serif}
+.menu-detail-note{margin-top:15px;padding:11px 12px;border-left:2px solid #dca49a;background:#f9ece2;color:#947966;font:11px/1.55 Georgia,serif}
+.menu-detail-loading{padding:28px 10px;text-align:center;color:#9b7a68;font:italic 13px Georgia,serif}
+@media(max-width:600px){.menu-detail-hero{grid-template-columns:1fr}.menu-detail-hero img{height:190px}.menu-detail-items{grid-template-columns:1fr}}
+
 </style></head><body>
 <div id="invite">
  <div class="audio-toggle"><span>♫ Musik</span><select id="musicChoice" aria-label="Musik"><option value="off" selected>Off</option><option value="on">On</option></select></div>
@@ -340,28 +364,31 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
   <p class="modal-intro">Pilihan makan dan minum yang bisa kamu pertimbangkan saat window shopping. Aku pilihkan menu yang memang ditemukan di menu outlet, direktori, atau publikasi tenant—bukan sekadar nama restorannya.</p>
   <div class="food-menu-grid">
    <article class="food-menu-card">
-    <div class="food-card-top"><span class="food-kind">JAPANESE TEISHOKU</span><span class="food-floor">UG · 01</span></div>
-    <h3>Hiyoko 2.0</h3><p class="food-blurb">Pilihan Japanese set meal dan donburi untuk makan siang yang lebih proper.</p>
-    <div class="food-menu-label">MENU PICKS</div>
-    <div class="food-chips"><span>Chicken Karaage Teishoku</span><span>Katsu & Teriyaki</span><span>Gyudon</span><span>Smoked Shortplate Teishoku</span><span>Salmon / King Prawn</span><span>Unagi</span></div>
-    <div class="food-card-note">Menu yang diangkat ASHTA termasuk 8 Hours Smoked Shortplate with Garlic Butter. <a target="_blank" rel="noopener" href="https://ashta.co.id/hiyoko-2-0-a-fresh-take-on-japanese-comfort/">Baca menu feature ↗</a></div>
-    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://msha.ke/hiyoko2.0/">Menu & reservasi ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hiyoko+2.0+ASHTA+District+8">Maps ↗</a></div>
+    <div class="food-card-top"><span class="food-kind">JAPANESE TEISHOKU</span><span class="food-floor">ASHTA · SCBD</span></div>
+    <img class="food-card-photo" src="https://image.idntimes.com/post/20250225/snapinstapp-440101826-455261616894642-2785682009715211785-n-1080-4e99c9153ffc58bc10ca9cd5bdccf58e-87362041e05fcacd76f156f6232b550d.jpg" alt="Area dining Hiyoko 2.0" loading="lazy">
+    <div class="food-card-credit"><a href="https://www.idntimes.com/food/dining-guide/5-tempat-makan-jepang-di-scbd-yang-wajib-dicoba-premium-01-kc8qq-nrvxd0" target="_blank" rel="noopener">Foto tenant · IDN Times</a></div>
+    <h3>Hiyoko 2.0</h3><p class="food-blurb">Japanese comfort food dengan pilihan donburi, teishoku, side dish, dessert, dan minuman.</p>
+    <div class="food-menu-label">MENU DARI DOKUMEN</div>
+    <p class="food-card-note">Tekan tombol di bawah untuk membuka daftar menu restoran ini secara lengkap.</p>
+    <div class="food-card-actions"><button type="button" class="menu-detail-button" data-menu-file="./menus/hiyoko-2.json">Lihat menu lengkap ↗</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hiyoko+2.0+ASHTA+District+8">Lokasi ↗</a></div>
    </article>
    <article class="food-menu-card">
-    <div class="food-card-top"><span class="food-kind">SLOW-ROASTED COMFORT FOOD</span><span class="food-floor">MARKETPLACE · L1</span></div>
-    <h3>ROAST by COOK’S</h3><p class="food-blurb">Roast beef wagyu dan roast chicken dengan pilihan side dan saus.</p>
-    <div class="food-menu-label">MENU PICKS</div>
-    <div class="food-chips"><span>Green Garlic Beef</span><span>Chipotle Chicken</span><span>Roast Beef Wagyu</span><span>Roast Chicken</span><span>Rice / Fries</span></div>
-    <div class="food-card-note">Pilihan saus: Green Garlic, Umami, Golden Gravy, Cheddar Bechamel, dan Hot Hot Shallot. <a target="_blank" rel="noopener" href="https://ashta.co.id/roast-by-cooks-slow-roast-big-flavour/">Lihat feature resmi ↗</a></div>
-    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://www.instagram.com/roastbycooks/">Menu / update tenant ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Roast+by+Cooks+ASHTA+District+8">Maps ↗</a></div>
+    <div class="food-card-top"><span class="food-kind">SLOW-ROASTED BEEF & CHICKEN</span><span class="food-floor">ASHTA · MARKETPLACE L1</span></div>
+    <img class="food-card-photo" src="https://images.openai.com/static-rsc-1/f8u_XUrDfdAeHP9Hd5j0Ejt8bGFeAtv5qdQpc9HbUtTeB6OVzlZfOTMcV2JemXVi0IUTsdLef98SngFwFmZZpoTFOAL09xmO08bZosnCiSDwGY2b63cDUVeFKj3mIXXs3m15iNsDBNfyQsn3ietGquG71snWAHTpTWwu6RBxobM" alt="Hidangan ROAST by COOK'S" loading="lazy">
+    <div class="food-card-credit"><a href="https://ashta.co.id/tenant/roast-by-cooks/" target="_blank" rel="noopener">Foto tempat · profil bisnis</a></div>
+    <h3>ROAST by COOK'S</h3><p class="food-blurb">Menu roast beef dan roast chicken. Daftar enam item dan harganya disalin dari gambar menu di dokumen.</p>
+    <div class="food-menu-label">MENU DARI DOKUMEN</div>
+    <p class="food-card-note">Tekan tombol di bawah untuk membuka daftar menu restoran ini secara lengkap.</p>
+    <div class="food-card-actions"><button type="button" class="menu-detail-button" data-menu-file="./menus/roast-by-cooks.json">Lihat menu lengkap ↗</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ROAST+by+COOKS+ASHTA+District+8">Lokasi ↗</a></div>
    </article>
    <article class="food-menu-card">
-    <div class="food-card-top"><span class="food-kind">JAPANESE SUSHI BAR</span><span class="food-floor">UG · 26</span></div>
-    <h3>Shori Sushi Bar</h3><p class="food-blurb">Menu Jepang yang lebih lengkap: sashimi, sushi, sukiyaki, donburi, dan grilled items.</p>
-    <div class="food-menu-label">MENU PICKS</div>
-    <div class="food-chips"><span>Shori Favorite Sashimi</span><span>Special Bomb</span><span>Sukiyaki</span><span>Beef Don with Steak Sauce</span><span>Mix Kushiyaki</span></div>
-    <div class="food-card-note">Sashimi picks mencakup otoro, hotate, kanpachi, uni, ikura, maguro, salmon, dan tamago.</div>
-    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://www.jittlada.com/shori">Menu resmi Shori ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shori+Sushi+Bar+ASHTA+District+8">Maps ↗</a></div>
+    <div class="food-card-top"><span class="food-kind">JAPANESE SUSHI BAR</span><span class="food-floor">ASHTA · UG 26</span></div>
+    <img class="food-card-photo" src="https://cdn.tatlerasia.com/tatlerasia/i/2023/08/08123327-shori-ashta-8_cover_1080x1350.JPG" alt="Interior Shori Sushi Bar" loading="lazy">
+    <div class="food-card-credit"><a href="https://www.tatlerasia.com/dining/food/shoris-artful-delight" target="_blank" rel="noopener">Foto interior · Tatler Asia</a></div>
+    <h3>Shori Sushi Bar</h3><p class="food-blurb">Sashimi dan sajian sushi Jepang. Menu porsi serta harga dari dokumen tersedia di daftar lengkap.</p>
+    <div class="food-menu-label">MENU DARI DOKUMEN</div>
+    <p class="food-card-note">Tekan tombol di bawah untuk membuka daftar menu restoran ini secara lengkap.</p>
+    <div class="food-card-actions"><button type="button" class="menu-detail-button" data-menu-file="./menus/shori-sushi-bar.json">Lihat menu lengkap ↗</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shori+Sushi+Bar+ASHTA+District+8">Lokasi ↗</a></div>
    </article>
    <article class="food-menu-card">
     <div class="food-card-top"><span class="food-kind">WAGYU SMASH BURGER</span><span class="food-floor">MARKETPLACE · L1</span></div>
@@ -432,12 +459,13 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
   <p class="modal-intro">Tujuh tempat yang kamu pilih, lengkap dengan menu yang bisa dijadikan patokan. Aku rapikan menjadi mini menu guide supaya gampang memilih mana yang mau dicoba dulu.</p>
   <div class="food-menu-grid">
    <article class="food-menu-card">
-    <div class="food-card-top"><span class="food-kind">JAPANESE RICE BOWL</span><span class="food-floor">MELAWAI 5</span></div>
-    <h3>Obihiro Nikudon</h3><p class="food-blurb">Pilihan donburi Jepang, unagi, dan hidangan panggang.</p>
-    <div class="food-menu-label">MENU PICKS</div>
-    <div class="food-chips"><span>Tori Kabayaki Don</span><span>Tori Truffle Don</span><span>Kabayaki Unagi Hitsumabushi</span><span>Gyu-niku Kushiyaki</span><span>Negi Yakitori</span><span>Niku Tamago Miso Soup</span><span>Caramel Milk Pudding</span><span>Kakigori</span></div>
-    <div class="food-card-note">Direkomendasikan untuk makan berat: rice bowl ayam atau unagi, lalu sharing side dish.</div>
-    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://obihironikudon.com/menu/">Katalog menu ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Obihiro+Nikudon+Melawai+5+Blok+M">Lokasi ↗</a></div>
+    <div class="food-card-top"><span class="food-kind">JAPANESE DONBURI & RAMEN</span><span class="food-floor">MELAWAI 5 · BLOK M</span></div>
+    <img class="food-card-photo" src="https://awsimages.detik.net.id/community/media/visual/2026/04/01/obihiro-nikudon-blok-m-1775016913903.jpeg?q=90&w=700" alt="Hidangan rice bowl Obihiro Nikudon" loading="lazy">
+    <div class="food-card-credit"><a href="https://food.detik.com/resto-dan-kafe/d-8424595/antre-jam-8-pagi-demi-obihiro-nikudon-yang-antreannya-gak-putus-putus" target="_blank" rel="noopener">Foto hidangan · detikFood</a></div>
+    <h3>Obihiro Ramen</h3><p class="food-blurb">Pilihan donburi, salmon & tuna, poke bowl, bibimbap, mentai mayo, mazesoba, hingga add-on.</p>
+    <div class="food-menu-label">MENU DARI DOKUMEN</div>
+    <p class="food-card-note">Tekan tombol di bawah untuk membuka daftar menu restoran ini secara lengkap.</p>
+    <div class="food-card-actions"><button type="button" class="menu-detail-button" data-menu-file="./menus/obihiro-ramen.json">Lihat menu lengkap ↗</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Obihiro+Nikudon+Melawai+5+Blok+M">Lokasi ↗</a></div>
    </article>
    <article class="food-menu-card">
     <div class="food-card-top"><span class="food-kind">MOCHI DONUT & DESSERT</span><span class="food-floor">SAMPIT I</span></div>
@@ -448,12 +476,13 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
     <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://cloudcakein.web.app/">Katalog resmi Cloudcakes ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cloudcakes+Blok+M+Jl+Sampit+I+59">Lokasi ↗</a></div>
    </article>
    <article class="food-menu-card">
-    <div class="food-card-top"><span class="food-kind">AYAM PANGGANG & SAMBAL</span><span class="food-floor">BLOK M HUB</span></div>
-    <h3>Ayam Becek Legendaris</h3><p class="food-blurb">Ayam panggang dengan pilihan sambal yang menjadi ciri khasnya.</p>
-    <div class="food-menu-label">MENU PICKS</div>
-    <div class="food-chips"><span>Ayam Paha Panggang</span><span>Ayam Fillet Panggang</span><span>Sambal Rica</span><span>Sambal Mayo Ketumbar</span><span>Sambal Hijau Mayo</span></div>
-    <div class="food-card-note">Menu guide publik menyoroti paha panggang jumbo dan sambal rica, mayo ketumbar, serta sambal hijau bermayones. Tempat dapat ramai saat jam makan.</div>
-    <div class="food-card-actions"><a target="_blank" rel="noopener" href="https://linktr.ee/AyamBecekLegendaris">Menu & GoFood resmi ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ayam+Becek+Legendaris+Blok+M+Hub">Lokasi ↗</a></div>
+    <div class="food-card-top"><span class="food-kind">AYAM PANGGANG & PAKET</span><span class="food-floor">BLOK M HUB · L1</span></div>
+    <img class="food-card-photo" src="https://assets.promediateknologi.id/crop/0x0%3A0x0/1200x0/webp/photo/p3/326/2025/12/14/Screenshot-2025-12-14-201013-3876875683.jpg" alt="Gerai Ayam Becek Legendaris di Blok M Hub" loading="lazy">
+    <div class="food-card-credit"><a href="https://www.wisataraya.id/kuliner/3262054482/ayam-becek-legendaris-blok-m-kolaborasi-gurih-western-roast-chicken-dan-kuah-kaldu-nusantara-yang-bikin-jonathan-liandi-untung-gila" target="_blank" rel="noopener">Foto gerai · Wisataraya</a></div>
+    <h3>Ayam Becek Legendaris</h3><p class="food-blurb">Menu paket ayam becek dengan pilihan fillet atau paha jumbo, disajikan bersama nasi atau kentang.</p>
+    <div class="food-menu-label">MENU DARI DOKUMEN</div>
+    <p class="food-card-note">Tekan tombol di bawah untuk membuka daftar menu restoran ini secara lengkap.</p>
+    <div class="food-card-actions"><button type="button" class="menu-detail-button" data-menu-file="./menus/ayam-becek-legendaris.json">Lihat menu lengkap ↗</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ayam+Becek+Legendaris+Blok+M+Hub">Lokasi ↗</a></div>
    </article>
    <article class="food-menu-card">
     <div class="food-card-top"><span class="food-kind">PUFF PASTRY & COFFEE</span><span class="food-floor">BLOK M MALL</span></div>
@@ -491,6 +520,14 @@ h1,h2{position:relative;z-index:1;color:#704c3e;font-family:Georgia,serif;font-w
   <p class="modal-footnote">Menu disusun dari katalog outlet, halaman GoFood/Linktree, dan publikasi kuliner yang berhasil ditemukan. Harga dan ketersediaan dapat berubah; periksa menu terbaru sebelum checkout.</p>
  </div>
 </div>
+
+<div class="modal-overlay" id="restaurantMenuModal" hidden role="dialog" aria-modal="true" aria-labelledby="restaurantMenuTitle">
+ <div class="destination-modal destination-modal-wide">
+  <button class="modal-close" type="button" data-close-popup aria-label="Tutup">×</button>
+  <div id="restaurantMenuContent"><div class="menu-detail-loading">Memuat menu restoran…</div></div>
+ </div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -633,6 +670,58 @@ document.getElementById("showItinerary").addEventListener("click",()=>{
 
 document.getElementById("declineDate").addEventListener("click",()=>{envelope.hidden=true;proposal.hidden=true;declined.classList.add("visible");});
 document.getElementById("returnLetter").addEventListener("click",()=>{declined.classList.remove("visible");proposal.hidden=false;});
+
+function menuEscape(value){
+ return String(value==null?"":value).replace(/[&<>"']/g,function(ch){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+ });
+}
+function renderRestaurantMenu(data){
+ const content=document.getElementById("restaurantMenuContent");
+ const sections=(data.sections||[]).map(function(section){
+  const items=(section.items||[]).map(function(item){
+   const name=menuEscape(item[0]||"");
+   const price=menuEscape(item[1]||"");
+   const note=menuEscape(item[2]||"");
+   return '<article class="menu-detail-item"><div class="menu-detail-item-head"><span class="menu-detail-item-name">'+name+'</span>'+(price?'<span class="menu-detail-item-price">'+price+'</span>':'')+'</div>'+(note?'<p class="menu-detail-item-note">'+note+'</p>':'')+'</article>';
+  }).join("");
+  return '<section class="menu-detail-section"><h3>'+menuEscape(section.title)+'</h3><div class="menu-detail-items">'+items+'</div></section>';
+ }).join("");
+ const photo=menuEscape(data.photo||"");
+ const source=menuEscape(data.photoSource||"#");
+ const credit=menuEscape(data.photoCredit||"Foto restoran");
+ content.innerHTML=
+  '<div class="modal-kicker">MENU RESTORAN · BERDASARKAN DOKUMEN</div>'+
+  '<h2 id="restaurantMenuTitle">'+menuEscape(data.name)+'</h2>'+
+  '<div class="menu-detail-hero">'+
+   (photo?'<img src="'+photo+'" alt="Foto '+menuEscape(data.name)+'" loading="lazy">':'')+
+   '<div><span class="menu-detail-category">'+menuEscape(data.category)+'</span><h3>'+menuEscape(data.name)+'</h3><p>'+menuEscape(data.intro)+'</p><small class="menu-detail-credit"><a href="'+source+'" target="_blank" rel="noopener">'+credit+'</a></small></div>'+
+  '</div>'+
+  sections+
+  (data.priceNote?'<div class="menu-detail-note">'+menuEscape(data.priceNote)+'</div>':'');
+}
+async function loadRestaurantMenu(file){
+ const content=document.getElementById("restaurantMenuContent");
+ openPopup("restaurantMenuModal");
+ content.innerHTML='<div class="menu-detail-loading">Memuat menu restoran…</div>';
+ try{
+  const response=await fetch(file,{cache:"no-store"});
+  if(!response.ok)throw new Error("Menu tidak ditemukan ("+response.status+")");
+  const data=await response.json();
+  renderRestaurantMenu(data);
+  const modal=document.getElementById("restaurantMenuModal");
+  if(modal)modal.scrollTop=0;
+ }catch(error){
+  content.innerHTML='<div class="menu-detail-loading">Menu belum dapat dimuat. Silakan coba lagi.<br><small>'+menuEscape(error.message)+'</small></div>';
+  console.error("Gagal memuat menu restoran",error);
+ }
+}
+document.querySelectorAll("[data-menu-file]").forEach(function(button){
+ button.addEventListener("click",function(){
+  loadRestaurantMenu(button.getAttribute("data-menu-file"));
+ });
+});
+
 })();
 </script>
 </body></html>
