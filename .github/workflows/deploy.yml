@@ -23,10 +23,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y espeak-ng ffmpeg
-          python3 -m venv .venv
-          .venv/bin/pip install --disable-pip-version-check numpy
+          python3 -m venv /tmp/vocal-venv
+          /tmp/vocal-venv/bin/pip install --disable-pip-version-check numpy
       - name: Generate original sung soundtrack
-        run: .venv/bin/python scripts/generate_vocal.py
+        run: /tmp/vocal-venv/bin/python scripts/generate_vocal.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
