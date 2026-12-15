@@ -1,0 +1,502 @@
+{
+  "name": "Hiyoko 2.0",
+  "category": "Japanese donburi · teishoku · drinks",
+  "intro": "Menu Hiyoko 2.0 sesuai dokumen kamu. Main course memiliki pilihan penyajian Donburi, Teishoku, dan Alacarte; harga di bawah ditulis dalam rupiah.",
+  "photo": "https://image.idntimes.com/post/20250225/snapinstapp-440101826-455261616894642-2785682009715211785-n-1080-4e99c9153ffc58bc10ca9cd5bdccf58e-87362041e05fcacd76f156f6232b550d.jpg",
+  "photoCredit": "Foto tenant Hiyoko · IDN Times",
+  "photoSource": "https://www.idntimes.com/food/dining-guide/5-tempat-makan-jepang-di-scbd-yang-wajib-dicoba-premium-01-kc8qq-nrvxd0",
+  "priceNote": "Format penyajian main course: Donburi = nasi Jepang, salad, & acar jahe; Teishoku = Donburi, chawanmushi, sup miso, dessert, serta ocha refill/kopi/mocktail; Alacarte = hidangan saja.",
+  "sections": [
+    {
+      "title": "Main Course",
+      "items": [
+        [
+          "Vegetable Curry",
+          "Donburi Rp75.000 · Teishoku Rp155.000 · Alacarte Rp60.000",
+          "Wortel, kentang, chestnut mushroom, bawang bombai cokelat, rempah, daun bawang, dan acar jahe."
+        ],
+        [
+          "Chicken Nanban",
+          "Donburi Rp105.000 · Teishoku Rp195.000 · Alacarte Rp85.000",
+          "Paha ayam marinasi berbalut tepung goreng, daun bawang, lacto tomato dust, bubuk plum mentah fermentasi, saus nanban, dan acar jahe."
+        ],
+        [
+          "Chicken Karage with Spicy Aioli",
+          "Donburi Rp105.000 · Teishoku Rp195.000 · Alacarte Rp85.000",
+          "Paha ayam marinasi berbalut tepung goreng dengan saus aioli pedas dan daun bawang."
+        ],
+        [
+          "Chicken Katsu",
+          "Donburi Rp105.000 · Teishoku Rp195.000 · Alacarte Rp85.000",
+          "Paha ayam berbalut tepung roti goreng dengan saus tonkatsu, mayones, daun bawang, lacto tomato dust, wijen putih sangrai, dan acar jahe."
+        ],
+        [
+          "Katsu Don",
+          "Donburi Rp105.000 · Teishoku Rp195.000 · Alacarte Rp85.000",
+          "Ayam berbalut tepung roti pan-seared yang direbus dalam saus kecap asin bersama telur dan irisan bawang bombai cokelat, daun bawang, lacto tomato dust, dan acar jahe."
+        ],
+        [
+          "Oyako Don",
+          "Donburi Rp105.000 · Teishoku Rp195.000 · Alacarte Rp85.000",
+          "Paha ayam marinasi brown koji pan-seared yang direbus dalam saus berbasis kecap asin bersama telur dan irisan bawang bombai cokelat, kuning telur, daun bawang, lacto tomato dust, dan acar jahe."
+        ],
+        [
+          "Chicken Teriyaki",
+          "Donburi Rp105.000 · Teishoku Rp195.000 · Alacarte Rp90.000",
+          "Paha ayam marinasi brown koji panggang dengan saus teriyaki, daun bawang, lacto tomato dust, wijen putih sangrai, dan acar jahe."
+        ],
+        [
+          "Chicken Curry",
+          "Donburi Rp105.000 · Teishoku Rp195.000 · Alacarte Rp95.000",
+          "Paha ayam marinasi brown koji panggang dengan kari sayuran, wijen putih sangrai, daun bawang, dan acar jahe."
+        ],
+        [
+          "Chicken Katsu Curry",
+          "Donburi Rp105.000 · Teishoku Rp195.000 · Alacarte Rp95.000",
+          "Paha ayam berbalut tepung roti goreng dengan kari sayuran, wijen putih sangrai, daun bawang, dan acar jahe."
+        ],
+        [
+          "Chicken Karage Curry",
+          "Donburi Rp105.000 · Teishoku Rp195.000 · Alacarte Rp95.000",
+          "Paha ayam marinasi berbalut tepung goreng dengan kari sayuran, daun bawang, dan acar jahe."
+        ],
+        [
+          "Tilapia Fish",
+          "Donburi Rp115.000 · Teishoku Rp195.000 · Alacarte Rp95.000",
+          "Ikan nila berbalut tepung pan-fried dengan saus lemon dan mentega, smoked garlic butter, lacto tomato dust, pea shoot, dan acar jahe."
+        ],
+        [
+          "King Prawn Don",
+          "Donburi Rp130.000 · Teishoku Rp205.000 · Alacarte Rp105.000",
+          "Udang raja pan-fried yang direbus dalam saus berbasis kecap asin bersama telur dan irisan bawang bombai cokelat, daun bawang, lacto tomato dust, kepala udang goreng, dan acar jahe."
+        ],
+        [
+          "Salmon Don",
+          "Donburi Rp165.000 · Teishoku Rp245.000 · Alacarte Rp130.000",
+          "Salmon pan-fried dengan saus teriyaki, lotus roots chips, lacto tomato dust, kizami nori, dan acar jahe."
+        ],
+        [
+          "Salmon Zuke Don",
+          "Donburi Rp165.000 · Teishoku Rp245.000 · Alacarte Rp150.000",
+          "Irisan salmon mentah dengan saus berbasis lada jeruk fermentasi, lotus roots chips, lacto tomato dust, kizami nori, wasabi, dan acar jahe."
+        ],
+        [
+          "Salmon Belly Don",
+          "Donburi Rp165.000 · Teishoku Rp245.000 · Alacarte Rp155.000",
+          "Potongan dadu perut salmon mentah dengan saus berbasis kecap manis wijen, lotus roots chips, lacto tomato dust, kuning telur, kizami nori, dan acar jahe."
+        ],
+        [
+          "Smoked Short Plate with Sambal Matah (Fatty Beef)",
+          "Donburi Rp165.000 · Teishoku Rp245.000 · Alacarte Rp155.000",
+          "Short plate asap 8 jam dengan sambal matah, lotus roots chips, truffle oil, lacto tomato dust, pea shoots, dan acar jahe."
+        ],
+        [
+          "Smoked Short Plate with Curry (Fatty Beef)",
+          "Donburi Rp165.000 · Teishoku Rp245.000 · Alacarte Rp155.000",
+          "Short plate asap 8 jam dengan kari sayuran, pea shoots, dan acar jahe."
+        ],
+        [
+          "Smoked Short Plate with Smoked Garlic Butter (Fatty Beef)",
+          "Donburi Rp165.000 · Teishoku Rp245.000 · Alacarte Rp155.000",
+          "Short plate asap 8 jam dengan smoked garlic butter, lotus roots chips, truffle oil, lacto tomato dust, pea shoots, dan acar jahe."
+        ],
+        [
+          "Wagyu Tounge with Sambal Matah",
+          "Donburi Rp170.000 · Teishoku Rp250.000 · Alacarte Rp155.000",
+          "Irisan lidah wagyu dengan sambal matah, truffle oil, lotus roots chips, lacto tomato dust, pea shoots, dan acar jahe."
+        ],
+        [
+          "Wagyu Hambagu",
+          "Donburi Rp170.000 · Teishoku Rp250.000 · Alacarte Rp160.000",
+          "Patty wagyu, saus red wine, bawang bombai karamel, biji labu, biji bunga matahari, wijen putih, daun bawang, lotus roots chips, dan acar jahe."
+        ],
+        [
+          "Wagyu Hambagu Curry",
+          "Donburi Rp170.000 · Teishoku Rp250.000 · Alacarte Rp160.000",
+          "Patty wagyu dengan kari sayuran, bawang bombai karamel, biji labu, biji bunga matahari, wijen putih, daun bawang, dan acar jahe."
+        ],
+        [
+          "Stingray Fin",
+          "Donburi Rp165.000 · Teishoku Rp255.000 · Alacarte Rp160.000",
+          "Sirip ikan pari panggang dengan wasabi mayo, lacto tomato dust, pea shoots, dan acar jahe."
+        ],
+        [
+          "Unagi Don",
+          "Donburi Rp280.000 · Teishoku Rp350.000 · Alacarte Rp250.000",
+          "Unagi kabayaki panggang dengan daun bawang, wijen sangrai, lacto tomato dust, kizami nori, dan acar jahe."
+        ]
+      ]
+    },
+    {
+      "title": "Sides",
+      "items": [
+        [
+          "Rice",
+          "Rp30.000",
+          "Nasi Jepang dengan topping wijen putih sangrai."
+        ],
+        [
+          "Miso Soup",
+          "Rp35.000",
+          "Sup miso dengan wakame dan tahu potong dadu."
+        ],
+        [
+          "Mix Salad",
+          "Rp35.000",
+          "Salad hydroponic mesclun dengan dressing gomae, lacto tomato dust, pea shoot, dan kizami nori."
+        ],
+        [
+          "Chawanmushi",
+          "Rp35.000",
+          "Egg custard dengan kaldu jamur, daun bawang, dan kani kamaboko."
+        ],
+        [
+          "Agedashi Tofu",
+          "Rp90.000",
+          "Tahu berbalut tepung goreng dengan kaldu jamur, wombok puree, daikon oroshi, kizami nori, irisan katsuo, dan daun bawang."
+        ],
+        [
+          "Nasu Dengaku",
+          "Rp90.000",
+          "Terong Jepang goreng dengan saus miso, wijen putih sangrai, biji labu, dan biji bunga matahari."
+        ]
+      ]
+    },
+    {
+      "title": "Dessert",
+      "items": [
+        [
+          "Houjicha Seasalt Panna Cota",
+          "Rp35.000"
+        ],
+        [
+          "Purin with Strawberry",
+          "Rp35.000"
+        ],
+        [
+          "Mini Chocolate Spring Roll",
+          "Rp40.000"
+        ],
+        [
+          "Yuzu Sorbet",
+          "Rp50.000",
+          "Sorbet berbasis yuzu dan teh hijau Thailand."
+        ]
+      ]
+    },
+    {
+      "title": "Non Coffee",
+      "items": [
+        [
+          "Iced / Hot Ocha (Refill)",
+          "Rp15.000"
+        ],
+        [
+          "Sparkling Water",
+          "Rp35.000"
+        ],
+        [
+          "Still Water",
+          "Rp35.000"
+        ],
+        [
+          "Peach Malt",
+          "Rp40.000"
+        ],
+        [
+          "Yuzu Malt",
+          "Rp40.000"
+        ],
+        [
+          "Apple Tea",
+          "Rp40.000"
+        ],
+        [
+          "Peach Tea",
+          "Rp40.000"
+        ],
+        [
+          "Lychee Tea",
+          "Rp40.000"
+        ],
+        [
+          "Berry Milk",
+          "Rp45.000"
+        ],
+        [
+          "Watermelon Yakult",
+          "Rp45.000"
+        ],
+        [
+          "Cinnamon Sour",
+          "Rp45.000"
+        ],
+        [
+          "Iced Chocolate",
+          "Rp45.000"
+        ],
+        [
+          "Chocolate (Hot)",
+          "Rp40.000"
+        ],
+        [
+          "Ginger Milk (Hot)",
+          "Rp40.000"
+        ]
+      ]
+    },
+    {
+      "title": "Coffee Based",
+      "items": [
+        [
+          "Iced Long Black",
+          "Rp35.000"
+        ],
+        [
+          "Iced Latte",
+          "Rp35.000"
+        ],
+        [
+          "Iced Caramel Latte",
+          "Rp40.000"
+        ],
+        [
+          "Iced Mocha",
+          "Rp40.000"
+        ],
+        [
+          "Espresso Tonic",
+          "Rp40.000"
+        ],
+        [
+          "Espresso (Hot)",
+          "Rp20.000"
+        ],
+        [
+          "Piccolo (Hot)",
+          "Rp30.000"
+        ],
+        [
+          "Long Black (Hot)",
+          "Rp30.000"
+        ],
+        [
+          "Cappucino (Hot)",
+          "Rp30.000"
+        ],
+        [
+          "Flat White (Hot)",
+          "Rp30.000"
+        ],
+        [
+          "Latte (Hot)",
+          "Rp30.000"
+        ],
+        [
+          "Mocha (Hot)",
+          "Rp35.000"
+        ],
+        [
+          "Barista's Breakfast (Hot)",
+          "Rp40.000"
+        ]
+      ]
+    },
+    {
+      "title": "Add-Ons",
+      "items": [
+        [
+          "Extra Shot",
+          "Rp10.000"
+        ],
+        [
+          "My Milky Milk",
+          "Rp15.000"
+        ]
+      ]
+    },
+    {
+      "title": "Cocktail",
+      "items": [
+        [
+          "Silky Rose",
+          "Rp130.000"
+        ],
+        [
+          "Grog of Dawn",
+          "Rp130.000"
+        ],
+        [
+          "Jas-Mint",
+          "Rp140.000"
+        ],
+        [
+          "Somewhat Black Russian",
+          "Rp140.000"
+        ],
+        [
+          "3 Days Negroni",
+          "Rp160.000"
+        ]
+      ]
+    },
+    {
+      "title": "Beer",
+      "items": [
+        [
+          "Beer Reguler — Bali Hai Premium",
+          "Rp50.000"
+        ],
+        [
+          "Beer Reguler — Sapporo Premium",
+          "Rp80.000"
+        ],
+        [
+          "Pilsner by Island Brewing",
+          "Rp60.000"
+        ],
+        [
+          "Small Hazy by Island Brewing",
+          "Rp90.000"
+        ],
+        [
+          "Madja by Kulturale",
+          "Rp100.000"
+        ],
+        [
+          "Aksen by Kulturale",
+          "Rp110.000"
+        ],
+        [
+          "Tall Tales by Kulturale",
+          "Rp125.000"
+        ],
+        [
+          "IPA by Kura-Kura",
+          "Rp120.000"
+        ]
+      ]
+    },
+    {
+      "title": "Whisky (Glass | Bottle)",
+      "items": [
+        [
+          "Dewar's 12 YO",
+          "Rp150.000 | Rp1.600.000"
+        ],
+        [
+          "Dewar's 15 YO",
+          "Rp210.000 | Rp2.200.000"
+        ],
+        [
+          "Dewar's 18 YO",
+          "Rp280.000 | Rp3.000.000"
+        ],
+        [
+          "John Jameson",
+          "Rp130.000 | Rp1.400.000"
+        ],
+        [
+          "John Jameson Caskmates Stout",
+          "Rp150.000 | Rp1.700.000"
+        ],
+        [
+          "John Jameson Black Barrel",
+          "Rp170.000 | Rp1.900.000"
+        ],
+        [
+          "Glenfiddich 12 YO",
+          "Rp200.000 | Rp2.500.000"
+        ],
+        [
+          "The Glenlivet 12 YO",
+          "Rp200.000 | Rp2.500.000"
+        ],
+        [
+          "Aultmore 12 YO",
+          "Rp300.000 | Rp3.000.000"
+        ],
+        [
+          "The Baveline 12 YO Double Wood",
+          "Rp320.000 | Rp3.500.000"
+        ]
+      ]
+    },
+    {
+      "title": "Liqueurs (Glass | Bottle)",
+      "items": [
+        [
+          "Kahlua",
+          "Rp100.000 | Rp1.300.000"
+        ],
+        [
+          "Cointreau",
+          "Rp110.000 | Rp1.400.000"
+        ],
+        [
+          "Midori Melon",
+          "Rp130.000 | Rp1.700.000"
+        ]
+      ]
+    },
+    {
+      "title": "Apperitive & Vermouth (Glass | Bottle)",
+      "items": [
+        [
+          "Martini Rosso",
+          "Rp100.000 | Rp1.300.000"
+        ],
+        [
+          "Martini Bianco",
+          "Rp100.000 | Rp1.300.000"
+        ],
+        [
+          "Martini Extra Dry",
+          "Rp100.000 | Rp1.300.000"
+        ],
+        [
+          "Campari",
+          "Rp110.000 | Rp1.400.000"
+        ]
+      ]
+    },
+    {
+      "title": "Sake (Bottle)",
+      "items": [
+        [
+          "Konishi Sesshu Otokoyama",
+          "Rp400.000"
+        ],
+        [
+          "Konishi Daiginjyo Hiyashibori",
+          "Rp550.000"
+        ],
+        [
+          "Hakkaisan Tokubetsu Junmai",
+          "Rp400.000"
+        ],
+        [
+          "Hakkaisan Junmai Daiginjo Snow Aged 8 Years",
+          "Rp850.000"
+        ]
+      ]
+    },
+    {
+      "title": "Shochu (Glass | Bottle)",
+      "items": [
+        [
+          "Shifuku No Kaori Plum Liqueur",
+          "Rp100.000 | Rp750.000"
+        ],
+        [
+          "Enma Red",
+          "Rp120.000 | Rp850.000"
+        ],
+        [
+          "Daiyame",
+          "Rp140.000 | Rp950.000"
+        ]
+      ]
+    }
+  ]
+}
